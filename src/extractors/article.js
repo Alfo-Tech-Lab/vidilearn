@@ -1,7 +1,4 @@
 import axios from 'axios';
-import * as cheerio from 'cheerio';
-import { Readability } from '@mozilla/readability';
-import { JSDOM } from 'jsdom';
 import { dynamicExtractor } from './dynamic.js';
 
 /**
@@ -17,59 +14,84 @@ export const articleExtractor = {
         timeout: 10000
       });
 
+      const [{ JSDOM }, { Readability }] = await Promise.all([import('jsdom'), import('@mozilla/readability')]);
       const dom = new JSDOM(response.data, { url });
-      const reader = new Readability(dom.window.document);
+      // Readability mutates the document, so read metadata from a clone first.
+      const doc = dom.window.document;
+      const meta = {
+        published_date: this.extractDate(doc),
+        headings: this.extractHeadings(doc),
+        images: this.extractImages(doc)
+      };
+      const reader = new Readability(doc.cloneNode(true));
       const article = reader.parse();
 
-      if (!article || article.textContent.length < 300) {
-        // Fallback to Dynamic if content is thin
-        return await dynamicExtractor.extract(url);
+      if (!article || article.textContent.trim().length < 300) {
+        // Thin content: try a headless browser (JS-rendered pages). If Playwright is not
+        // installed, keep whatever static text we have instead of failing.
+        try {
+          return await dynamicExtractor.extract(url);
+        } catch (dynErr) {
+          const thin = article?.textContent?.trim();
+          if (!thin) throw new Error(`No readable content at ${url} (${dynErr.message})`);
+          article.textContent = thin;
+        }
       }
-
-      const $ = cheerio.load(response.data);
 
       return {
         sourceType: 'article',
         source_url: url,
         title: article.title,
         byline: article.byline,
-        published_date: this.extractDate($),
+        published_date: meta.published_date,
         clean_text: article.textContent,
+        articleContent: article.textContent, // name read by ingestion/CLI
         word_count: article.textContent.split(/\s+/).length,
         metadata: {
           excerpt: article.excerpt,
           siteName: article.siteName,
           lang: article.lang,
-          headings: this.extractHeadings($),
-          images: this.extractImages($)
+          headings: meta.headings,
+          images: meta.images
         },
         extractedAt: new Date().toISOString()
       };
     } catch (error) {
-      // Automatic fallback on 403/Blocked
-      return await dynamicExtractor.extract(url);
+      // Only blocked/forbidden responses are worth retrying in a real browser. DNS failures,
+      // refused connections and timeouts are reported as they are, not hidden behind a
+      // Playwright launch error.
+      const status = error.response?.status;
+      if (status === 401 || status === 403 || status === 429 || status === 503) {
+        return await dynamicExtractor.extract(url);
+      }
+      if (error.code === 'ENOTFOUND' || error.code === 'EAI_AGAIN') {
+        throw new Error(`Could not resolve host for ${url}`);
+      }
+      if (error.code === 'ECONNREFUSED' || error.code === 'ECONNRESET') {
+        throw new Error(`Connection failed for ${url} (${error.code})`);
+      }
+      if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
+        throw new Error(`Timed out fetching ${url}`);
+      }
+      if (status) throw new Error(`HTTP ${status} fetching ${url}`);
+      throw error;
     }
   },
 
-  extractDate($) {
-    return $('meta[property="article:published_time"]').attr('content') || 
-           $('meta[name="publish-date"]').attr('content') || null;
+  extractDate(doc) {
+    return doc.querySelector('meta[property="article:published_time"]')?.getAttribute('content') ||
+           doc.querySelector('meta[name="publish-date"]')?.getAttribute('content') || null;
   },
 
-  extractHeadings($) {
-    const headings = [];
-    $('h1, h2, h3').each((i, el) => {
-      headings.push({ level: el.tagName.toLowerCase(), text: $(el).text().trim() });
-    });
-    return headings;
+  extractHeadings(doc) {
+    return [...doc.querySelectorAll('h1, h2, h3')]
+      .map(el => ({ level: el.tagName.toLowerCase(), text: el.textContent.trim() }));
   },
 
-  extractImages($) {
-    const images = [];
-    $('img').each((i, el) => {
-      const src = $(el).attr('src');
-      if (src?.startsWith('http')) images.push(src);
-    });
-    return images.slice(0, 10);
+  extractImages(doc) {
+    return [...doc.querySelectorAll('img')]
+      .map(el => el.getAttribute('src'))
+      .filter(src => src?.startsWith('http'))
+      .slice(0, 10);
   }
 };

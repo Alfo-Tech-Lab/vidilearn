@@ -1,12 +1,22 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
-import Parser from 'rss-parser';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const pdfModule = require('pdf-parse');
+
+// Parsers are loaded on first use: pdf-parse pulls in a native canvas module and, with mammoth
+// and rss-parser, added ~0.5 s and ~100 MB to every import of the package.
+let rssParser = null;
+function getRssParser() {
+  if (!rssParser) {
+    const Parser = require('rss-parser');
+    rssParser = new Parser();
+  }
+  return rssParser;
+}
 // pdf-parse v2 API: class-based with load()+getText(), v1 was a direct function
 async function parsePDF(buffer) {
+  const pdfModule = require('pdf-parse');
   const uint8 = new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
   const parser = new pdfModule.PDFParse({ data: uint8, verbosity: 0 });
   await parser.load(uint8);
@@ -14,14 +24,12 @@ async function parsePDF(buffer) {
   // result.pages is an array of { text: string }
   return { text: result.pages.map(p => p.text).join('\n') };
 }
-import mammoth from 'mammoth';
 import { articleExtractor } from '../extractors/article.js';
 import { embeddingService } from './embedding.js';
 import { dbService } from './db.js';
 import { pluginLoader } from './plugins.js';
 import os from 'os';
 
-const parser = new Parser();
 
 export const ingestionService = {
   // Safe helper to pause execution (rate limiting)
@@ -30,27 +38,67 @@ export const ingestionService = {
   },
 
   // Path Sanitization to prevent traversing outside workspace/home
-  sanitizePath(targetPath) {
-    const resolved = path.resolve(targetPath);
-    const workspaceRoot = process.cwd();
-    const userHome = os.homedir();
-    
-    if (!resolved.startsWith(workspaceRoot) && !resolved.startsWith(userHome)) {
-      throw new Error("SECURITY_ERROR: Access denied. Path is outside authorized workspace boundaries.");
+  /**
+   * Resolve a local path and refuse anything outside the allowed roots.
+   * - Real paths (symlinks resolved) are compared with path.relative, not string prefixes, so
+   *   "/home/user-evil" does not pass as inside "/home/user" and a symlink cannot escape.
+   * - Hidden files/folders (.ssh, .aws, .env, .git, ...) and common secret files are refused,
+   *   since anything ingested becomes readable by MCP clients. Opt out: VIDILEARN_ALLOW_HIDDEN=1.
+   * Allowed roots: the current directory and the home directory, or VIDILEARN_ALLOWED_ROOTS
+   * (path.delimiter-separated) when set.
+   */
+  sanitizePath(targetPath, { extraRoots = [] } = {}) {
+    const deny = (why) => { throw new Error(`SECURITY_ERROR: Access denied. ${why}`); };
+    const roots = [
+      ...(process.env.VIDILEARN_ALLOWED_ROOTS
+        ? process.env.VIDILEARN_ALLOWED_ROOTS.split(path.delimiter).filter(Boolean)
+        : [process.cwd(), os.homedir()]),
+      ...extraRoots
+    ].map(r => { try { return fs.realpathSync(path.resolve(r)); } catch { return path.resolve(r); } });
+
+    const isInside = (root, p) => {
+      const rel = path.relative(root, p);
+      return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
+    };
+    const outside = 'Path is outside authorized workspace boundaries.';
+
+    // Lexical check first, so paths outside the roots get the same answer whether or not they
+    // exist (no file-existence oracle).
+    const lexical = path.resolve(targetPath);
+    if (!roots.some(r => isInside(r, lexical) || isInside(path.resolve(r), lexical))) deny(outside);
+
+    let real;
+    try {
+      real = fs.realpathSync(lexical);
+    } catch (err) {
+      if (err.code === 'ENOENT') throw new Error(`File or directory not found: ${targetPath}`);
+      throw err;
     }
-    return resolved;
+    // Real path check: a symlink inside a root must not lead outside it.
+    const root = roots.find(r => isInside(r, real));
+    if (!root) deny(outside);
+
+    if (process.env.VIDILEARN_ALLOW_HIDDEN !== '1') {
+      const segments = path.relative(root, real).split(path.sep).filter(Boolean);
+      if (segments.some(seg => seg.startsWith('.'))) deny('Hidden files and folders (e.g. .ssh, .env, .git) are not ingested.');
+      const base = path.basename(real).toLowerCase();
+      if (/^(id_(rsa|dsa|ecdsa|ed25519)(\.pub)?|.*\.(pem|key|p12|pfx|kdbx|jks|keystore|ppk|asc|gpg)|credentials(\.json)?|secrets?\.(json|ya?ml|toml)|tokens?\.json|service[-_]?account.*\.json|client_secret.*\.json|kubeconfig|htpasswd|shadow)$/.test(base)) {
+        deny(`"${path.basename(real)}" looks like a credential file.`);
+      }
+    }
+    return real;
   },
 
   // Main ingest entry point
   async ingest(target, options = {}) {
     // Route to custom plugin driver if supported
+    await pluginLoader.ensureLoaded();
     const pluginDriver = pluginLoader.getDriverForTarget(target);
     if (pluginDriver) {
-      console.log(`[Plugin Ingest] Routing ingestion of ${target} to plugin: ${pluginDriver.name}`);
+      console.error(`[Plugin Ingest] Routing ingestion of ${target} to plugin: ${pluginDriver.name}`);
       const data = await pluginDriver.extract(target, options);
-      const docId = dbService.insertDocument(data.title, target, data.sourceType || 'plugin', data.metadata || {});
-      const chunks = await this.saveChunksToDb(docId, data.transcript || data.clean_text || '', options.embedProvider);
-      return [{ id: docId, title: data.title, url: target, sourceType: data.sourceType, chunksCount: chunks.length }];
+      const text = data.articleContent || data.clean_text || data.transcript || data.text || '';
+      return [await this.storeDocument(data.title || target, target, data.sourceType || 'plugin', data.metadata || {}, text, options)];
     }
 
     // AUDIT-01 / CWE-918: Reject non-http/https schemes to prevent SSRF, file://, ftp:// exploits
@@ -79,7 +127,7 @@ export const ingestionService = {
         // Smart fallback: try RSS parse first, if it has items treat as RSS feed
         let isRss = false;
         try {
-          const testFeed = await parser.parseURL(target);
+          const testFeed = await getRssParser().parseURL(target);
           if (testFeed && testFeed.items && testFeed.items.length > 0) {
             isRss = true;
             results = await this.ingestRss(target, options);
@@ -113,20 +161,23 @@ export const ingestionService = {
     const data = await extractor.extract(url, { lang: options.lang || 'en' });
 
     const title = data.title || 'Untitled Web Page';
-    const text = data.articleContent || data.transcript || '';
-    
-    const docId = dbService.insertDocument(title, url, type, {
-      author: data.author,
-      publishedDate: data.publishedDate,
-      extractedAt: new Date().toISOString()
-    });
+    // article extractor returns clean_text (articleContent is an alias); YouTube returns transcript
+    const text = data.articleContent || data.clean_text || data.transcript || '';
+    if (!text.trim()) {
+      throw new Error(type === 'youtube'
+        ? `No transcript available for ${url}`
+        : `No readable text extracted from ${url}`);
+    }
 
-    const chunks = await this.saveChunksToDb(docId, text, options.embedProvider);
-    return { id: docId, title, url, sourceType: type, chunksCount: chunks.length };
+    return this.storeDocument(title, url, type, {
+      author: data.author || data.byline || null,
+      publishedDate: data.publishedDate || data.published_date || null,
+      extractedAt: new Date().toISOString()
+    }, text, options);
   },
 
   async ingestFile(filePath, options = {}) {
-    const cleanPath = this.sanitizePath(filePath);
+    const cleanPath = this.sanitizePath(filePath, { extraRoots: options._extraRoots || [] });
     const ext = path.extname(cleanPath).toLowerCase();
     const title = path.basename(cleanPath, ext);
     let text = '';
@@ -146,6 +197,7 @@ export const ingestionService = {
       text = pdfData.text;
     } else if (ext === '.docx') {
       sourceType = 'docx';
+      const { default: mammoth } = await import('mammoth');
       const result = await mammoth.extractRawText({ path: cleanPath });
       text = result.value;
     } else if (ext === '.epub') {
@@ -162,14 +214,16 @@ export const ingestionService = {
       text = fs.readFileSync(cleanPath, 'utf8');
     }
 
-    const docId = dbService.insertDocument(title, cleanPath, sourceType, meta);
-    const chunks = await this.saveChunksToDb(docId, text, options.embedProvider);
+    if (!text || !text.trim()) {
+      throw new Error(`No extractable text in ${cleanPath}`);
+    }
 
-    return { id: docId, title, path: cleanPath, sourceType, chunksCount: chunks.length };
+    const result = await this.storeDocument(title, cleanPath, sourceType, meta, text, options);
+    return { ...result, path: cleanPath };
   },
 
   async ingestDirectory(dirPath, options = {}) {
-    const cleanDir = this.sanitizePath(dirPath);
+    const cleanDir = this.sanitizePath(dirPath, { extraRoots: options._extraRoots || [] });
     const files = this.walkDir(cleanDir);
     const results = [];
 
@@ -177,10 +231,9 @@ export const ingestionService = {
       try {
         const result = await this.ingestFile(file, options);
         results.push(result);
-        // Rate limit: 200ms delay to prevent locking I/O channels
-        await this.sleep(200);
       } catch (err) {
         console.warn(`Failed to ingest file ${file}:`, err.message);
+        results.push({ path: file, error: err.message, chunksCount: 0 });
       }
     }
 
@@ -188,10 +241,10 @@ export const ingestionService = {
   },
 
   async ingestRss(rssUrl, options = {}) {
-    const feed = await parser.parseURL(rssUrl);
+    const feed = await getRssParser().parseURL(rssUrl);
     const results = [];
 
-    console.log(`Ingesting RSS Feed: "${feed.title}" (${feed.items.length} items)...`);
+    console.error(`Ingesting RSS Feed: "${feed.title}" (${feed.items.length} items)...`);
 
     for (const item of feed.items) {
       if (!item.link && !item.content && !item.contentSnippet && !item.summary) continue;
@@ -203,7 +256,9 @@ export const ingestionService = {
       if (item.link) {
         try {
           const result = await this.ingestUrl(item.link, options);
-          articleChunks = result?.chunks || 0;
+          // ingestUrl returns chunksCount (the old check read `chunks`, which was always
+          // undefined, so every item was ingested a second time from the feed text).
+          articleChunks = result?.chunksCount || 0;
           if (articleChunks > 0) {
             results.push(result);
             await this.sleep(1000);
@@ -231,24 +286,15 @@ export const ingestionService = {
       try {
         const title = item.title || `Feed item from ${feed.title}`;
         const sourceUrl = item.link || rssUrl;
-        const docId = dbService.insertDocument(title, sourceUrl, 'article', {
+        const result = await this.storeDocument(title, sourceUrl, 'article', {
           feedUrl: rssUrl,
           feedTitle: feed.title,
           publishedDate: item.pubDate || item.isoDate || null,
           author: item.creator || item.author || null,
           extractedAt: new Date().toISOString(),
           source: 'rss_feed_content'
-        });
-
-        const chunks = await this.saveChunksToDb(docId, itemText, options.provider || 'transformers');
-        results.push({
-          id: docId,
-          title,
-          url: sourceUrl,
-          source_type: 'article',
-          chunks: chunks.length
-        });
-        await this.sleep(200);
+        }, itemText, options);
+        results.push(result);
       } catch (err) {
         console.warn(`Failed to ingest feed item "${item.title}":`, err.message);
       }
@@ -269,7 +315,7 @@ export const ingestionService = {
         stdio: 'ignore',
         timeout: 60000  // AUDIT-03 / CWE-400: Abort clone after 60 seconds (hangs prevention)
       });
-      const results = await this.ingestDirectory(tempDir, options);
+      const results = await this.ingestDirectory(tempDir, { ...options, _extraRoots: [tempDir] });
       return results;
     } finally {
       if (fs.existsSync(tempDir)) {
@@ -324,18 +370,60 @@ export const ingestionService = {
     }
   },
 
-  async saveChunksToDb(docId, text, embedProvider = null) {
-    const chunks = embeddingService.chunkText(text);
-    const saved = [];
+  /**
+   * Store a document and its chunks.
+   * - Same url/path, same text: no-op (reported as `unchanged`), nothing is re-embedded.
+   * - Same url/path, changed text: embeddings are computed first (unchanged chunks reuse their
+   *   stored vectors), then the old chunks are swapped for the new ones in one transaction. If
+   *   embedding fails, the previously stored version is left intact.
+   * - Identical text already stored under another path: reported as `duplicate`, no new row.
+   */
+  async storeDocument(title, url, sourceType, metadata, text, options = {}) {
+    const contentHash = dbService.hashText(text);
+    const existing = dbService.getDocumentByUrl(url);
 
-    for (let i = 0; i < chunks.length; i++) {
-      const chunkText = chunks[i];
-      const embeddingResult = await embeddingService.embed(chunkText, embedProvider);
-      const embedding = embeddingResult[0].embedding;
-      const chunkId = dbService.insertChunk(docId, chunkText, embedding, i);
-      saved.push({ id: chunkId, index: i });
+    if (existing && existing.metadata?.contentHash === contentHash && dbService.countChunksForDocument(existing.id) > 0) {
+      return { id: existing.id, title, url, sourceType, chunksCount: dbService.countChunksForDocument(existing.id), unchanged: true };
+    }
+    if (!existing) {
+      const dup = dbService.findDocumentByContentHash(contentHash, url);
+      if (dup) {
+        return { id: null, title, url, sourceType, chunksCount: 0, duplicate: true, duplicateOf: dup.id, duplicateOfUrl: dup.url };
+      }
     }
 
+    const chunks = await this.embedChunks(text, existing ? existing.id : null, options.embedProvider || options.provider);
+    const result = dbService.writeDocument({
+      existingId: existing ? existing.id : null,
+      title,
+      url,
+      sourceType,
+      metadata: { ...metadata, contentHash },
+      chunks
+    });
+    return { id: result.id, title, url, sourceType, chunksCount: result.chunksCount };
+  },
+
+  /** Chunk text and embed it in batches, reusing stored vectors of `reuseFromDocId`. */
+  async embedChunks(text, reuseFromDocId = null, embedProvider = null) {
+    const texts = embeddingService.chunkText(text);
+    const reuse = reuseFromDocId ? dbService.getChunkEmbeddingsForDocument(reuseFromDocId) : new Map();
+    const pending = texts.map((t, i) => (reuse.has(t) ? -1 : i)).filter(i => i >= 0);
+    const vectors = await embeddingService.embedBatch(pending.map(i => texts[i]), { provider: embedProvider });
+    const fresh = new Map(pending.map((idx, k) => [idx, vectors[k]]));
+    return texts.map((t, i) => ({ text: t, embedding: reuse.get(t) || fresh.get(i) }));
+  },
+
+  /** Kept for API compatibility: embed `text` and append its chunks to an existing document. */
+  async saveChunksToDb(docId, text, embedProvider = null) {
+    const chunks = await this.embedChunks(text, null, embedProvider);
+    const saved = [];
+    dbService.transaction(() => {
+      chunks.forEach((c, i) => {
+        const r = dbService.insertChunk(docId, c.text, c.embedding, i, {}, { returnInserted: true });
+        if (r) saved.push({ id: r.id, index: i, inserted: true });
+      });
+    });
     return saved;
   },
 

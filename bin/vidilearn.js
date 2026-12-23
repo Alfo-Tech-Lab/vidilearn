@@ -103,8 +103,11 @@ program
       
       console.log(chalk.bold('\nIngested Documents Summary:'));
       results.forEach(r => {
-        console.log(`- ${chalk.green(r.title)} (${chalk.cyan(r.sourceType || r.source_type)}: ${r.chunksCount} chunks)`);
+        if (r.error) console.log(`- ${chalk.red(r.path || r.url)}: ${chalk.red(r.error)}`);
+        else if (r.duplicate) console.log(`- ${chalk.yellow(r.title)} (duplicate of existing content, skipped)`);
+        else console.log(`- ${chalk.green(r.title)} (${chalk.cyan(r.sourceType || r.source_type)}: ${r.chunksCount} chunks)`);
       });
+      if (results.length > 0 && results.every(r => r.error)) process.exitCode = 1;
     } catch (error) {
       spinner.fail(`Ingestion Failed: ${chalk.red(error.message)}`);
       process.exit(1);
@@ -252,6 +255,7 @@ program
     } catch (err) {
       if (spinner) spinner.fail(`Search Failed: ${err.message}`);
       else console.error(`Search Failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -291,6 +295,7 @@ program
       }
     } catch (err) {
       spinner.fail(`Graph generation failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -317,6 +322,7 @@ program
       console.log(`Markdown report location: ${chalk.green(path.join(reportDir, 'markdown_report.md'))}`);
     } catch (err) {
       spinner.fail(`Research Mode failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -346,6 +352,7 @@ program
       }
     } catch (err) {
       spinner.fail(`Watcher failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -363,6 +370,7 @@ program
       console.log(`Created at: ${chalk.cyan(templatePath)}`);
     } catch (err) {
       spinner.fail(`Template bootstrap failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -397,6 +405,7 @@ program
         const transcript = await youtubeExtractor.getTranscript(url);
         if (!transcript || transcript.startsWith('Transcript unavailable')) {
           spinner.fail('No transcript available for this video.');
+          process.exitCode = 1;
           return;
         }
         const words = transcript.split(/\s+/);
@@ -429,6 +438,7 @@ program
       });
     } catch (err) {
       spinner.fail(`Clips generation failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -468,6 +478,7 @@ program
       console.log('\n' + summary);
     } catch (err) {
       spinner.fail(`Summarization failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -507,6 +518,7 @@ program
       console.log(`Obsidian Study notes: ${chalk.green(path.join(outputFolder, 'obsidian_notes.md'))}`);
     } catch (err) {
       spinner.fail(`Study mode failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -528,6 +540,7 @@ program
       console.log(`Saved ${result.count} video records to: ${chalk.cyan(result.outputFile)}`);
     } catch (err) {
       spinner.fail(`Dataset export failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -560,6 +573,7 @@ program
       console.log(`Fused report saved to: ${chalk.green(reportFile)}`);
     } catch (err) {
       spinner.fail(`Fusion failed: ${err.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -584,6 +598,7 @@ program
       await testingService.runTestSuite(datasetDir);
     } catch (err) {
       console.error(chalk.red(`Test suite run failed: ${err.message}`));
+      process.exitCode = 1;
     }
   });
 
@@ -599,6 +614,7 @@ program
       await testingService.runStressTest(parseFloat(options.hours));
     } catch (err) {
       console.error(chalk.red(`Stress test aborted: ${err.message}`));
+      process.exitCode = 1;
     }
   });
 
@@ -636,12 +652,12 @@ import os from 'os';
 program
   .command('metrics')
   .description('Display local database document counts, memory, and sizing telemetry metrics')
-  .action(() => {
+  .action(async () => {
     const docs = dbService.getAllDocuments();
     const stmtChunks = dbService.db.prepare("SELECT count(*) as count FROM chunks");
     const chunksCount = stmtChunks.get().count;
 
-    const DB_PATH = path.join(os.homedir(), '.vidilearn', 'vidilearn.db');
+    const { DB_PATH } = await import('../src/services/db.js');
     let dbSizeMb = 0;
     if (fs.existsSync(DB_PATH)) {
       const stats = fs.statSync(DB_PATH);
@@ -687,6 +703,7 @@ program
       console.log('================================================\n');
     } catch (e) {
       spinner.fail(`Doctor diagnostics failed: ${e.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -811,6 +828,7 @@ program
       const gtPath = path.join(process.cwd(), 'datasets/ground_truth/rag_ground_truth.json');
       if (!fs.existsSync(gtPath)) {
         spinner.fail('Ground truth dataset not found.');
+        process.exitCode = 1;
         return;
       }
       
@@ -864,6 +882,7 @@ program
       console.log('=============================================\n');
     } catch (e) {
       spinner.fail(`Evaluation failed: ${e.message}`);
+      process.exitCode = 1;
     }
   });
 
@@ -971,7 +990,7 @@ program
       console.error(chalk.red('Error: This command only supports YouTube URLs.'));
       process.exit(1);
     }
-    await runTask('Transcript', url, (u) => youtubeExtractor.getTranscript(u, { stream: options.stream, lang: options.lang }).then(t => ({ title: 'Transcript', transcript: t })), {
+    await runTask('Transcript', url, (u) => youtubeExtractor.getTranscript(u, { stream: options.stream, lang: options.lang }).then(t => { if (!t) throw new Error('No transcript available for this video'); return { title: 'Transcript', transcript: t }; }), {
       save: !options.print && !options.stream,
       print: options.print,
       format: 'txt'

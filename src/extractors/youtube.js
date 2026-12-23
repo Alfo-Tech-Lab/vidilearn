@@ -1,5 +1,13 @@
 import { YoutubeTranscript } from 'youtube-transcript';
-import ytDlp from 'yt-dlp-exec';
+import axios from 'axios';
+
+// yt-dlp-exec is optional at runtime: its postinstall binary download can fail silently (or be
+// blocked by npm's install-script policy). Load it lazily and fall back to YouTube oEmbed.
+let ytDlpPromise = null;
+async function getYtDlp() {
+  if (!ytDlpPromise) ytDlpPromise = import('yt-dlp-exec').then((m) => m.default || m);
+  return ytDlpPromise;
+}
 
 /**
  * YouTube Extractor
@@ -7,8 +15,13 @@ import ytDlp from 'yt-dlp-exec';
 export const youtubeExtractor = {
   async extract(url, options = {}) {
     try {
-      const metadata = await this.getMetadata(url);
-      
+      let metadata;
+      try {
+        metadata = await this.getMetadata(url);
+      } catch (metaErr) {
+        metadata = await this.getOEmbedMetadata(url, metaErr);
+      }
+
       let transcript = null;
       if (options.includeTranscript !== false) {
         transcript = await this.getTranscript(url, options);
@@ -25,7 +38,29 @@ export const youtubeExtractor = {
     }
   },
 
+  // Lightweight metadata without yt-dlp (title + channel only).
+  async getOEmbedMetadata(url, cause) {
+    const res = await axios.get('https://www.youtube.com/oembed', {
+      params: { url, format: 'json' },
+      timeout: 10000
+    }).catch((err) => {
+      throw new Error(`metadata unavailable (yt-dlp: ${cause?.message || 'n/a'}; oEmbed: ${err.message})`);
+    });
+    const d = res.data || {};
+    return {
+      sourceType: 'youtube',
+      url,
+      title: d.title,
+      channel: d.author_name,
+      author: d.author_name,
+      thumbnails: d.thumbnail_url ? [{ url: d.thumbnail_url }] : [],
+      isLive: false,
+      metadata: { metadataSource: 'oembed' }
+    };
+  },
+
   async getMetadata(url) {
+    const ytDlp = await getYtDlp();
     const data = await ytDlp(url, {
       dumpSingleJson: true,
       noCheckCertificates: true,
@@ -68,9 +103,12 @@ export const youtubeExtractor = {
         process.stdout.write('\n');
       }
 
-      return segments.map(s => s.text).join(' ');
+      const text = segments.map(s => s.text).join(' ').trim();
+      return text || null;
     } catch (err) {
-      return "Transcript unavailable through direct scraping.";
+      // Return null rather than a placeholder sentence, which used to be indexed as if it
+      // were the video's content.
+      return null;
     }
   },
 
@@ -82,6 +120,7 @@ export const youtubeExtractor = {
 
   async extractPlaylist(url) {
     try {
+      const ytDlp = await getYtDlp();
       const data = await ytDlp(url, {
         dumpSingleJson: true,
         flatPlaylist: true,

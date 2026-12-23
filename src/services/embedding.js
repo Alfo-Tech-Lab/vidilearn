@@ -1,4 +1,4 @@
-import { pipeline } from '@huggingface/transformers';
+import { loadPipeline, debugLog } from './transformers.js';
 import axios from 'axios';
 import { configService } from './config.js';
 
@@ -11,18 +11,64 @@ export const embeddingService = {
   ollamaUrl: configService.get('ollama.host') || 'http://127.0.0.1:11434',
   ollamaModel: configService.get('ollama.model') || 'nomic-embed-text',
 
-  async init() {
-    if (!this.extractor) {
-      try {
-        const modelName = configService.get('embedding.model') || 'Xenova/all-MiniLM-L6-v2';
-        this.extractor = await pipeline('feature-extraction', modelName, { dtype: 'fp32' });
-      } catch (err) {
-        console.warn("Transformers.js pipeline initialization warning:", err.message);
-      }
-    }
+  _initPromise: null,
+
+  get modelName() {
+    return configService.get('embedding.model') || 'Xenova/all-MiniLM-L6-v2';
   },
 
-  async embed(text, provider = null) {
+  // Throws if the model cannot be loaded, instead of leaving `extractor` null and failing later
+  // with "this.extractor is not a function".
+  async init() {
+    if (this.extractor) return;
+    if (!this._initPromise) {
+      this._initPromise = loadPipeline('feature-extraction', this.modelName)
+        .then((ex) => { this.extractor = ex; })
+        .catch((err) => {
+          this._initPromise = null;
+          throw new Error(`Embedding model "${this.modelName}" could not be loaded: ${err.message}`);
+        });
+    }
+    await this._initPromise;
+  },
+
+  _recordTelemetry(duration) {
+    if (process.env.VIDILEARN_TELEMETRY === '0') return;
+    import('./db.js')
+      .then(({ dbService }) => dbService.insertTelemetry('embedding', duration, Math.round(process.memoryUsage().heapUsed / 1024 / 1024)))
+      .catch(() => {});
+  },
+
+  /**
+   * Embed already-chunked texts in batches. Returns one 384-d normalized vector per input, in order.
+   * Batching amortizes ONNX call overhead and is several times faster than one call per chunk.
+   */
+  async embedBatch(texts, { batchSize = Number(process.env.VIDILEARN_EMBED_BATCH || 16), provider = null } = {}) {
+    if (!texts.length) return [];
+    const activeProvider = provider || configService.get('embedding.provider') || 'transformers';
+    if (activeProvider === 'ollama') {
+      const out = [];
+      for (const t of texts) out.push((await this.embed(t, 'ollama', { chunk: false }))[0].embedding);
+      return out;
+    }
+    await this.init();
+    const vectors = [];
+    for (let i = 0; i < texts.length; i += batchSize) {
+      const batch = texts.slice(i, i + batchSize);
+      const start = Date.now();
+      const output = await this.extractor(batch, { pooling: 'mean', normalize: true });
+      const [n, dim] = output.dims;
+      for (let r = 0; r < n; r++) {
+        vectors.push(Array.from(output.data.subarray(r * dim, (r + 1) * dim)));
+      }
+      const duration = Date.now() - start;
+      debugLog({ event: 'batch_embedded', size: batch.length, duration_ms: duration, model: this.modelName });
+      this._recordTelemetry(duration);
+    }
+    return vectors;
+  },
+
+  async embed(text, provider = null, { chunk = true } = {}) {
     const activeProvider = provider || configService.get('embedding.provider') || 'transformers';
     const startTime = Date.now();
     
@@ -36,17 +82,8 @@ export const embeddingService = {
           const duration = Date.now() - startTime;
           const tokens = Math.ceil(text.length / 4);
           
-          console.log(JSON.stringify({
-            event: "chunk_embedded",
-            duration_ms: duration,
-            tokens: tokens,
-            model: this.ollamaModel
-          }, null, 2));
-
-          try {
-            const { dbService } = await import('./db.js');
-            dbService.insertTelemetry("embedding", duration, Math.round(process.memoryUsage().heapUsed / 1024 / 1024));
-          } catch (dbErr) {}
+          debugLog({ event: 'chunk_embedded', duration_ms: duration, tokens, model: this.ollamaModel });
+          this._recordTelemetry(duration);
 
           return [{
             text,
@@ -54,13 +91,14 @@ export const embeddingService = {
           }];
         }
       } catch (err) {
-        console.warn(`Ollama embedding failed for model ${this.ollamaModel}, falling back to local. Error: ${err.message}`);
+        process.stderr.write(`Ollama embedding failed for model ${this.ollamaModel}, falling back to local. Error: ${err.message}\n`);
       }
     }
 
     // Default to local transformers.js
     await this.init();
-    const chunks = this.chunkText(text);
+    // Callers that already chunked (ingestion) pass { chunk: false } so text is not split twice.
+    const chunks = chunk ? this.chunkText(text) : (text ? [text] : []);
     const embeddings = [];
 
     for (const chunk of chunks) {
@@ -69,17 +107,8 @@ export const embeddingService = {
       const duration = Date.now() - chunkStart;
       const tokens = Math.ceil(chunk.length / 4);
 
-      console.log(JSON.stringify({
-        event: "chunk_embedded",
-        duration_ms: duration,
-        tokens: tokens,
-        model: "all-MiniLM-L6-v2"
-      }, null, 2));
-
-      try {
-        const { dbService } = await import('./db.js');
-        dbService.insertTelemetry("embedding", duration, Math.round(process.memoryUsage().heapUsed / 1024 / 1024));
-      } catch (dbErr) {}
+      debugLog({ event: 'chunk_embedded', duration_ms: duration, tokens, model: this.modelName });
+      this._recordTelemetry(duration);
 
       embeddings.push({
         text: chunk,

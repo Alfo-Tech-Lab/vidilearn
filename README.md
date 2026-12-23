@@ -11,12 +11,12 @@
 [![npm version](https://img.shields.io/npm/v/vidilearn.svg?style=flat-square&color=0f172a)](https://www.npmjs.com/package/vidilearn)
 [![npm downloads](https://img.shields.io/npm/dm/vidilearn.svg?style=flat-square&color=0f172a)](https://www.npmjs.com/package/vidilearn)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f172a.svg?style=flat-square)](LICENSE)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-0f172a.svg?style=flat-square)](package.json)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D22.22-0f172a.svg?style=flat-square)](package.json)
 [![MCP Protocol](https://img.shields.io/badge/mcp-compatible-0f172a.svg?style=flat-square)](https://modelcontextprotocol.io/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0f172a.svg?style=flat-square)](CONTRIBUTING.md)
 
 <p align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 1.05em; line-height: 1.6; max-width: 780px; color: #334155;">
-  Vidilearn is a production-grade, local-first knowledge retrieval engine designed for autonomous AI agents, coding environments, and developers. It ingests multi-modal documentation, web pages, and video transcripts into a unified SQLite database, delivering sub-100ms hybrid searches with zero external API dependencies.
+  Vidilearn is a production-grade, local-first knowledge retrieval engine designed for autonomous AI agents, coding environments, and developers. It ingests multi-modal documentation, web pages, and video transcripts into a unified SQLite database, with hybrid BM25 + vector search, optional cross-encoder reranking and zero external API dependencies.
 </p>
 
 <p align="center" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em; letter-spacing: 0.04em;">
@@ -34,9 +34,9 @@
 
 ## Key Capabilities
 
-- **Native C++ Vector Search**: Powered by `sqlite-vec` and `better-sqlite3`, querying 100,000+ vector chunks in under 60ms with zero memory leaks.
+- **Native Vector Search**: Powered by `sqlite-vec` and `better-sqlite3` (exact KNN inside SQLite). Measured numbers are in [Performance](#performance--scale).
 - **Hybrid Retrieval (RRF)**: Fuses Full-Text Search (`FTS5` BM25) with Approximate Nearest Neighbors (`ANN` vector search) using dynamic Reciprocal Rank Fusion.
-- **Batched Neural Reranker**: Integrates local cross-encoder models (`ms-marco-MiniLM-L-6-v2`) to re-score candidate chunks for maximum precision.
+- **Neural Reranker**: A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) re-scores the top 20 fused candidates, with load shedding and a circuit breaker so it never stalls concurrent queries.
 - **Native MCP Server**: Built on `@modelcontextprotocol/sdk` to serve live retrieval tools directly to AI coding agents (Claude Desktop, Cursor, Antigravity, OpenAI Codex).
 - **Universal Ingestion**: Ingests YouTube transcripts, dynamic web pages, PDF documents, DOCX files, Markdown trees, and RSS feeds.
 - **Offline & Privacy-First**: Zero cloud API keys required. All embeddings (`all-MiniLM-L6-v2`), parsing, and storage execute strictly within the local runtime environment.
@@ -94,7 +94,7 @@ flowchart TD
 | Source Type | Extractor Engine | Key Capabilities |
 |:---|:---|:---|
 | **YouTube Videos** | `youtube-transcript` / `yt-dlp-exec` | Timestamped captions, audio track fallback, chapter metadata |
-| **Web Pages & Articles** | `@mozilla/readability` / `cheerio` / `turndown` | Clean readability extraction, ad removal, clean Markdown conversion |
+| **Web Pages & Articles** | `@mozilla/readability` / `jsdom` / `turndown` | Clean readability extraction, ad removal, clean Markdown conversion |
 | **PDF Documents** | `pdf-parse` | Multi-page text streaming, whitespace normalization, header stripping |
 | **Word Documents** | `mammoth` | Structured `.docx` XML transformation to clean semantic Markdown |
 | **RSS / Atom Feeds** | `rss-parser` | Feed item crawling, publication date tracking, bulk content ingestion |
@@ -104,7 +104,7 @@ flowchart TD
 
 ## Installation
 
-Install globally via **npm**:
+Requires **Node.js 22.22+, 24.15+ or 26+**. Install globally via **npm**:
 
 ```bash
 npm install -g vidilearn
@@ -115,6 +115,31 @@ Or execute directly without global installation using **npx**:
 ```bash
 npx vidilearn --help
 ```
+
+npm 11+ may block dependency install scripts. If `vidilearn` reports a missing native binding, approve and rebuild them:
+
+```bash
+npm install-scripts approve better-sqlite3 onnxruntime-node protobufjs
+npm rebuild better-sqlite3 onnxruntime-node protobufjs
+```
+
+The two models (~175 MB) download on first use into `~/.cache/vidilearn/models` and then work offline.
+
+### Configuration (environment variables)
+
+| Variable | Default | Purpose |
+|:---|:---|:---|
+| `VIDILEARN_HOME` | `~/.vidilearn` | Folder for the database, config and plugins |
+| `VIDILEARN_DB_PATH` | `$VIDILEARN_HOME/vidilearn.db` | Database file |
+| `VIDILEARN_MODEL_CACHE` | `~/.cache/vidilearn/models` | Model cache |
+| `VIDILEARN_RERANK` | `1` | `0` disables cross-encoder reranking (much lower latency on CPU) |
+| `VIDILEARN_RERANK_POOL` | `20` | Candidates sent to the reranker per query |
+| `VIDILEARN_RERANK_CONCURRENCY` | `1` | Concurrent reranks before extra queries keep RRF order |
+| `VIDILEARN_EMBED_BATCH` | `16` | Embedding batch size during ingestion |
+| `VIDILEARN_OFFLINE` | unset | `1` never contacts the model hub |
+| `VIDILEARN_ALLOWED_ROOTS` | cwd + home | Folders local ingestion may read (separated by `:`) |
+| `VIDILEARN_ALLOW_HIDDEN` | unset | `1` allows hidden files/folders (refused by default: `.ssh`, `.env`, …) |
+| `VIDILEARN_DEBUG` | unset | `1` writes debug events to stderr |
 
 ---
 
@@ -187,23 +212,63 @@ Add to your agent settings or MCP manifest:
 ```
 
 #### Exposed MCP Tools:
-- `search_knowledge`: Execute high-precision semantic hybrid search against your indexed chunks.
-- `ingest_resource`: Dynamically ingest URLs or local files into the active agent context.
-- `get_document_metadata`: Inspect document titles, hashes, and source provenance.
+- `search_memory`: Hybrid search (BM25 + vector + reranker) over indexed chunks.
+- `retrieve_chunks`: Fetch chunks of a document.
+- `list_documents`: List indexed documents.
+- `trace_chunk`: Show a chunk's source document and metadata.
+- `summarize_document`: Summarize an indexed document.
+- `get_transcript`: Fetch a YouTube transcript.
+- `validate_retrieval`: Check retrieval results for a query.
+- `audit_vectors`: Check stored vectors for integrity.
+
+All server logs go to stderr; stdout carries only JSON-RPC.
 
 ---
 
 ## Performance & Scale
 
-Benchmarked against **100,000 synthetic chunks** (~205 MB SQLite Database):
+Measured on a 2014-class laptop CPU (Intel i5-5300U, 2 cores / 4 threads, 7.6 GiB RAM, **no GPU**), Node 26, `vidilearn` 3.0.0. Every number comes from a reproducible script with raw JSON output; latency percentiles use n = 300 distinct queries.
 
-| Metric | Measured Value | SLA Target | Status |
-|:---|:---:|:---:|:---:|
-| **Embedding Throughput** | `1,433 chunks/min` | `> 500 chunks/min` | `PASSED` |
-| **Search Latency (Warm)** | `53.5 ms` | `< 100 ms` | `PASSED` |
-| **First Search (Cold Boot)** | `336.9 ms` | `< 400 ms` | `PASSED` |
-| **RAM Idle Footprint** | `64.0 MB` | `< 300 MB` | `PASSED` |
-| **RAG Precision Accuracy** | `100% (3/3)` | `100%` | `PASSED` |
+### Retrieval quality (BEIR, shipped `dbService.search`)
+
+| Dataset | Config | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
+|:---|:---|:---:|:---:|:---:|:---:|
+| SciFact (5,183 docs, 300 queries) | default (hybrid + reranker) | **0.714** | **0.849** | **0.935** | **0.680** |
+| SciFact | `VIDILEARN_RERANK=0` (hybrid only) | 0.688 | 0.836 | 0.935 | 0.651 |
+| NFCorpus (3,593 docs, 323 queries) | default | **0.351** | 0.172 | 0.271 | 0.565 |
+| NFCorpus | `VIDILEARN_RERANK=0` | 0.340 | 0.170 | 0.271 | 0.549 |
+
+For reference, published BM25 scores are 0.665 (SciFact) and 0.325 (NFCorpus). Scored with `ir-measures` and cross-checked with `pytrec_eval`. Against 2.0.3 on SciFact, nDCG@10 rose from 0.636 to 0.714 (+0.078, 95% CI [+0.039, +0.118], paired bootstrap p = 0.0002).
+
+### Latency (query text → embedding → results, `limit=10`)
+
+| Corpus | `VIDILEARN_RERANK=0` p50 / p95 | default (reranker) p50 / p95 |
+|:---|:---:|:---:|
+| 1k docs (4.7k chunks) | 16 ms / 23 ms | 409 ms / 626 ms |
+| 5k docs (24k chunks) | 38 ms / 52 ms | 440 ms / 585 ms |
+| 51.8k docs (244k chunks) | 322 ms / 456 ms | 625 ms / 868 ms |
+
+The cross-encoder costs about 400 ms per query on this CPU; set `VIDILEARN_RERANK=0` when latency matters more than the last +0.026 nDCG@10. Throughput at 5k docs: with `VIDILEARN_RERANK=0`, about 36 queries/s at concurrency 1, 10 and 50 (0 errors); with the default reranker, 2.3 queries/s at concurrency 1. Under concurrent load the default config sheds reranking (one rerank at a time, other queries keep RRF order), so it holds about 35 queries/s at concurrency 10 and 50 with p99 of 294 ms and 1.47 s; in that mode most queries get hybrid-only quality.
+
+### Ingestion, startup and memory
+
+| Metric | Value |
+|:---|:---|
+| `vidilearn ingest <dir>`, 500 docs (2,333 chunks) | 74.5 s (6.7 docs/s, ~1,880 chunks/min) |
+| Same command again, files unchanged | 1.3 s (nothing re-embedded) |
+| Index size | ~25 MB per 1k docs (SciFact) |
+| `vidilearn --help` | 0.66 s |
+| `import('vidilearn')` | 0.33 s, 176 MB RSS |
+| RSS with embedder / embedder + reranker | 357 MB / 460 MB |
+| MCP handshake / `search_memory` p50 | 0.67 s / 404 ms |
+| 1,000 queries at concurrency 50 (default config, 996 shed to RRF order) | 35.9 queries/s, 0 errors, 1 slow query, RSS steady at ~650 MB |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+
+### Known limitations
+
+- CJK text without spaces is not matched by keyword search (SQLite `unicode61` tokenizer); vector search still finds it.
+- YouTube subtitles/playlists need the `yt-dlp` binary; plain `ingest` falls back to oEmbed metadata + captions.
+- SQLite queries run on the Node event loop, so throughput does not grow with concurrency on a single process.
 
 ---
 
@@ -231,20 +296,18 @@ Benchmarked against **100,000 synthetic chunks** (~205 MB SQLite Database):
 Vidilearn can be imported directly into Node.js / TypeScript applications:
 
 ```javascript
-import { IngestionEngine, HybridSearcher } from 'vidilearn';
+import { ingestionService, embeddingService, dbService } from 'vidilearn';
+// CommonJS works too: const { ingestionService } = require('vidilearn');
 
-// 1. Ingest content programmatically
-const engine = new IngestionEngine();
-await engine.ingest('https://www.youtube.com/watch?v=sal78ACtGTc');
+// 1. Ingest a file, folder, web page, RSS feed or YouTube URL
+await ingestionService.ingest('./docs');
 
-// 2. Perform hybrid retrieval
-const searcher = new HybridSearcher();
-const results = await searcher.query('How does reciprocal rank fusion work?', {
-  hybrid: true,
-  limit: 5
-});
+// 2. Hybrid retrieval: pass the query text and its embedding
+const question = 'How does reciprocal rank fusion work?';
+const [{ embedding }] = await embeddingService.embed(question);
+const results = await dbService.search(question, embedding, 5);
 
-console.log(results);
+console.log(results.map(r => ({ title: r.title, score: r.score, rerankScore: r.rerankScore })));
 ```
 
 ---
@@ -253,6 +316,7 @@ console.log(results);
 
 - **Zero Remote Telemetry**: Vidilearn sends zero tracking, analytics, or behavioral telemetry.
 - **Local Storage**: All vector embeddings and indexes remain in a local SQLite file on your disk.
+- **Path Safety**: Local ingestion only reads inside the current and home directories (real paths, symlinks resolved) and refuses hidden folders and credential files, since ingested text can be read back by MCP clients.
 - **No API Keys Needed**: Does not require OpenAI, Anthropic, or external embedding API keys to operate.
 - **Memory-Safe Concurrency**: Features built-in LRU caching and single-flight request coalescing to prevent thundering herd locks on Node.js worker threads.
 
@@ -269,7 +333,7 @@ git clone https://github.com/Alfo-Tech-Lab/vidilearn.git
 # Install dependencies
 npm install
 
-# Run tests
+# Run tests (node --test; downloads the models on first run)
 npm test
 ```
 

@@ -9,11 +9,47 @@ import { rerankerService } from './reranker.js';
 import { searchCache } from './cache.js';
 import { performanceMonitor } from './monitoring.js';
 
-const DB_DIR = path.join(os.homedir(), '.vidilearn');
-if (!fs.existsSync(DB_DIR)) {
-  fs.mkdirSync(DB_DIR, { recursive: true });
+// VIDILEARN_DB_PATH (file) or VIDILEARN_HOME (directory) override the default ~/.vidilearn/vidilearn.db
+const DB_DIR = process.env.VIDILEARN_HOME || path.join(os.homedir(), '.vidilearn');
+export const DB_PATH = process.env.VIDILEARN_DB_PATH || path.join(DB_DIR, 'vidilearn.db');
+fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+
+// Max candidates sent to the cross-encoder per query. Larger pools blow the CPU latency budget
+// and trip the circuit breaker; everything past the pool keeps its RRF order.
+const MAX_RERANK_POOL = Number(process.env.VIDILEARN_RERANK_POOL || 20);
+const MAX_FTS_TERMS = 32;
+
+/**
+ * Turn free text into a safe FTS5 MATCH expression.
+ * - Unicode-aware tokens (keeps CJK, accents, digits), not ASCII-only.
+ * - Each term is double-quoted, so FTS5 operators (AND/OR/NOT/NEAR, *, :, parentheses) in user
+ *   input are treated as literal words instead of raising syntax errors.
+ * - Terms are OR-joined: BM25 ranks documents matching more/rarer terms higher. An implicit AND
+ *   returns nothing for most natural-language questions.
+ */
+// Very common English words match most rows; with OR semantics they make FTS5 score nearly the
+// whole table (slow on large corpora) while adding almost nothing to BM25 ranking.
+const FTS_STOPWORDS = new Set(('a an and are as at be but by can do does for from has have how i if in into is it its ' +
+  'of on or so such than that the their then there these they this to was were what when where which who why will ' +
+  'with you your we our not no').split(' '));
+
+export function buildFtsQuery(query) {
+  if (!query) return '';
+  const all = query.normalize('NFKC').match(/[\p{L}\p{N}_]+/gu) || [];
+  const content = all.filter(t => !FTS_STOPWORDS.has(t.toLowerCase()));
+  // Keep stopwords only when the query has nothing else (e.g. "to be or not to be").
+  const tokens = content.length > 0 ? content : all;
+  const seen = new Set();
+  const terms = [];
+  for (const t of tokens) {
+    const key = t.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    terms.push(`"${t.replace(/"/g, '""')}"`);
+    if (terms.length >= MAX_FTS_TERMS) break;
+  }
+  return terms.join(' OR ');
 }
-const DB_PATH = path.join(DB_DIR, 'vidilearn.db');
 
 class DBService {
   constructor() {
@@ -119,6 +155,11 @@ class DBService {
         chunk_id TEXT UNIQUE,
         hash TEXT UNIQUE
       );
+
+      -- Lookups used on every ingest (url upsert, whole-document duplicate check)
+      CREATE INDEX IF NOT EXISTS idx_documents_url ON documents(url);
+      CREATE INDEX IF NOT EXISTS idx_documents_content_hash ON documents(json_extract(metadata, '$.contentHash'));
+      CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);
     `);
 
     // Create triggers to keep FTS and sqlite-vec in sync
@@ -154,7 +195,7 @@ class DBService {
       `).all();
 
       if (missing.length > 0) {
-        console.log(`Backfilling ${missing.length} existing chunk embeddings into sqlite-vec virtual table...`);
+        console.error(`Backfilling ${missing.length} existing chunk embeddings into sqlite-vec virtual table...`);
         const insertVec = this.db.prepare('INSERT INTO vec_chunks(rowid, embedding) VALUES(?, ?)');
         const backfillTransaction = this.db.transaction((rows) => {
           for (const row of rows) {
@@ -162,7 +203,7 @@ class DBService {
           }
         });
         backfillTransaction(missing);
-        console.log('sqlite-vec backfill complete!');
+        console.error('sqlite-vec backfill complete!');
       }
     } catch (err) {
       console.warn("Could not check or backfill sqlite-vec table:", err.message);
@@ -181,6 +222,90 @@ class DBService {
     return normalized;
   }
 
+  getDocumentByUrl(url) {
+    if (!url) return null;
+    const row = this.db.prepare('SELECT * FROM documents WHERE url = ? ORDER BY id LIMIT 1').get(url);
+    return row ? { ...row, metadata: JSON.parse(row.metadata || '{}') } : null;
+  }
+
+  /** Another document (different url/path) whose full text has this sha256, or null. */
+  findDocumentByContentHash(contentHash, excludeUrl = null) {
+    if (!contentHash) return null;
+    return this.db.prepare(`
+      SELECT id, title, url FROM documents
+      WHERE json_extract(metadata, '$.contentHash') = ? AND (? IS NULL OR url IS NOT ?)
+      ORDER BY id LIMIT 1
+    `).get(contentHash, excludeUrl, excludeUrl) || null;
+  }
+
+  /** Stored chunk embeddings of one document keyed by chunk text (to reuse on re-ingest). */
+  getChunkEmbeddingsForDocument(documentId) {
+    const map = new Map();
+    for (const row of this.db.prepare('SELECT text, embedding FROM chunks WHERE document_id = ?').all(documentId)) {
+      const buf = row.embedding;
+      map.set(row.text, new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
+    }
+    return map;
+  }
+
+  /**
+   * Atomically create or replace a document and all of its chunks. Embeddings are computed by
+   * the caller BEFORE this runs, so a failure while embedding never touches the stored version.
+   * chunks: [{ text, embedding }] in order. Returns { id, chunksCount }.
+   */
+  writeDocument({ existingId = null, title, url, sourceType, metadata = {}, chunks = [] }) {
+    const tx = this.db.transaction(() => {
+      let docId = existingId;
+      if (docId) {
+        this.db.prepare('DELETE FROM chunks WHERE document_id = ?').run(docId);
+        this.db.prepare('UPDATE documents SET title = ?, source_type = ?, metadata = ? WHERE id = ?')
+          .run(title, sourceType, JSON.stringify(metadata), docId);
+      } else {
+        docId = this.insertDocument(title, url, sourceType, metadata);
+      }
+      let stored = 0;
+      chunks.forEach((c, i) => {
+        if (this.insertChunk(docId, c.text, c.embedding, i, c.metadata || {}, { returnInserted: true })) stored++;
+      });
+      return { id: docId, chunksCount: stored };
+    });
+    const result = tx();
+    this._cacheDirty = true;
+    return result;
+  }
+
+  /** Insert-or-refresh by url (kept for API compatibility; prefer writeDocument). */
+  upsertDocument(title, url, sourceType, metadata = {}) {
+    const existing = this.getDocumentByUrl(url);
+    if (!existing) return this.insertDocument(title, url, sourceType, metadata);
+    return this.writeDocument({ existingId: existing.id, title, url, sourceType, metadata }).id;
+  }
+
+  deleteDocument(id) {
+    const changes = this.db.prepare('DELETE FROM documents WHERE id = ?').run(id).changes;
+    this._cacheDirty = true;
+    return changes;
+  }
+
+  countChunksForDocument(id) {
+    return this.db.prepare('SELECT count(*) AS n FROM chunks WHERE document_id = ?').get(id).n;
+  }
+
+  hashText(text) {
+    return crypto.createHash('sha256').update(text).digest('hex');
+  }
+
+  // Chunk identity is per document: the same passage in two documents is stored for both, so
+  // each document stays complete and search results attribute it to every source.
+  chunkHash(documentId, text) {
+    return crypto.createHash('sha256').update(`${documentId}\u0000${text}`).digest('hex');
+  }
+
+  /** Run fn inside one SQLite transaction (much faster bulk inserts). */
+  transaction(fn) {
+    return this.db.transaction(fn)();
+  }
+
   insertDocument(title, url, sourceType, metadata = {}) {
     const stmt = this.db.prepare(`
       INSERT INTO documents (title, url, source_type, metadata)
@@ -190,15 +315,15 @@ class DBService {
     return info.lastInsertRowid;
   }
 
-  insertChunk(documentId, text, embedding, chunkIndex, metadata = {}) {
-    const hash = crypto.createHash('sha256').update(text).digest('hex');
+  insertChunk(documentId, text, embedding, chunkIndex, metadata = {}, { returnInserted = false } = {}) {
+    const hash = this.chunkHash(documentId, text);
 
-    // Duplicate detection and prevention
+    // Same passage twice in one document is stored once (silent: stdout is the MCP channel)
     const existing = this.db.prepare("SELECT id FROM chunks WHERE hash = ?").get(hash);
     if (existing) {
-      console.log(`[Duplicate Prevention] SKIP DUPLICATE chunk with hash: ${hash.slice(0, 8)}...`);
-      return existing.id;
+      return returnInserted ? null : existing.id;
     }
+    this._cacheDirty = true;
 
     const uuid = crypto.randomUUID();
     const stmt = this.db.prepare(`
@@ -223,12 +348,14 @@ class DBService {
       console.warn("Failed to index vector in sqlite-vec:", err.message);
     }
 
-    return newChunkId;
+    return returnInserted ? { id: newChunkId } : newChunkId;
   }
 
   deleteDocumentByUrl(url) {
     const stmt = this.db.prepare('DELETE FROM documents WHERE url = ?');
-    return stmt.run(url).changes;
+    const changes = stmt.run(url).changes;
+    this._cacheDirty = true;
+    return changes;
   }
 
   getAllDocuments() {
@@ -258,6 +385,12 @@ class DBService {
     const startTime = performance.now();
     const cacheOptions = { hasEmbedding: !!queryEmbedding, limit };
 
+    // Writes only mark the cache dirty (cheap); it is cleared once before the next search.
+    if (this._cacheDirty) {
+      searchCache.clear();
+      this._cacheDirty = false;
+    }
+
     // 1. Check Query Cache (Instant <1ms response)
     const cached = searchCache.get(query, cacheOptions);
     if (cached) {
@@ -280,7 +413,7 @@ class DBService {
       let ftsResults = [];
       if (query && query.trim().length > 0) {
         try {
-          const cleanQuery = query.replace(/[^a-zA-Z0-9\s]/g, ' ').trim();
+          const cleanQuery = buildFtsQuery(query);
           if (cleanQuery.length > 0) {
             const stmt = this.db.prepare(`
               SELECT c.id, c.document_id, c.text, c.embedding, c.chunk_index, c.metadata, d.title, d.url, d.source_type, fts.rank
@@ -385,20 +518,22 @@ class DBService {
         });
       });
 
-      // Neural Cross-Encoder Reranking
-      const rerankCount = Math.max(10, limit * 2);
-      const topCandidates = Array.from(scored.values())
-        .sort((a, b) => b.score - a.score)
-        .slice(0, rerankCount);
+      // Neural cross-encoder reranking of the head of the RRF list only. The tail keeps RRF order,
+      // so asking for limit=100 still returns up to 100 results.
+      const fused = Array.from(scored.values()).sort((a, b) => b.score - a.score);
+      const poolSize = Math.min(fused.length, Math.max(limit, 10), MAX_RERANK_POOL);
+      const head = fused.slice(0, poolSize);
+      const tail = fused.slice(poolSize);
 
-      const reranked = await rerankerService.rerank(query, topCandidates, limit);
-      
-      const finalResults = reranked
-        .map(item => {
-          item.score = item.rerankScore || item.score;
-          return item;
-        })
-        .filter(r => r.score >= 0.015);
+      // Vector-only calls (no query text) have nothing for a cross-encoder to compare against.
+      const reranked = query && query.trim()
+        ? await rerankerService.rerank(query, head, head.length)
+        : head;
+
+      // No score threshold: RRF scores are rank-based (1/(60+r)), so a fixed cutoff silently drops
+      // results by position. Results keep their RRF score in `score`; `rerankScore` is added when
+      // the cross-encoder ran.
+      const finalResults = [...reranked, ...tail].slice(0, limit);
 
       // Save to cache
       searchCache.set(query, cacheOptions, finalResults);

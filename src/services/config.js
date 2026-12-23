@@ -5,7 +5,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const yaml = require('js-yaml');
 
-const CONFIG_DIR = path.join(os.homedir(), '.vidilearn');
+const CONFIG_DIR = process.env.VIDILEARN_HOME || path.join(os.homedir(), '.vidilearn');
 const CONFIG_JSON_PATH = path.join(CONFIG_DIR, 'config.json');
 const CONFIG_YAML_PATH = path.join(CONFIG_DIR, 'config.yaml');
 

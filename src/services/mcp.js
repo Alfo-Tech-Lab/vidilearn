@@ -9,12 +9,27 @@ import { articleExtractor } from "../extractors/article.js";
 import { dbService } from "./db.js";
 import { embeddingService } from "./embedding.js";
 import { summarizeService } from "./summarize.js";
+import { createRequire } from "module";
+
+const PKG_VERSION = createRequire(import.meta.url)("../../package.json").version;
+
+// stdout is the JSON-RPC channel for stdio MCP. Any console.log from a service (progress,
+// duplicate notices, plugin messages) would corrupt the stream, so route all console output
+// to stderr while the server runs.
+function routeConsoleToStderr() {
+  const toErr = (...args) => console.error(...args);
+  console.log = toErr;
+  console.info = toErr;
+  console.debug = toErr;
+  console.warn = toErr;
+}
 
 export async function startMcpServer() {
+  routeConsoleToStderr();
   const server = new Server(
     {
       name: "vidilearn",
-      version: "1.2.0",
+      version: PKG_VERSION,
     },
     {
       capabilities: {
@@ -134,7 +149,7 @@ export async function startMcpServer() {
       } else if (name === "get_transcript") {
         try {
           const transcript = await youtubeExtractor.getTranscript(args.url, { lang: args.lang });
-          if (transcript.startsWith("Transcript unavailable")) {
+          if (!transcript) {
             return {
               content: [{
                 type: "text",

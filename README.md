@@ -229,6 +229,69 @@ All server logs go to stderr; stdout carries only JSON-RPC.
 
 Measured on a 2014-class laptop CPU (Intel i5-5300U, 2 cores / 4 threads, 7.6 GiB RAM, **no GPU**), Node 26, `vidilearn` 3.0.0. Every number comes from a reproducible script with raw JSON output; latency percentiles use n = 300 distinct queries.
 
+### Before and after: 2.0.3 → 3.0.0
+
+Both versions were installed from npm tarballs into clean folders and measured on the same laptop with the same scripts, datasets and queries. "Reranker" means the default config; "no reranker" means `VIDILEARN_RERANK=0`.
+
+**What was broken in 2.0.3 and is fixed in 3.0.0**
+
+| Area | 2.0.3 (before) | 3.0.0 (after) |
+|:---|:---|:---|
+| Keyword (BM25) search | Words were AND-joined, so **298 of 300** SciFact queries got **0 keyword hits** (BM25 leg nDCG@10 0.007) | Quoted, OR-joined, stopword-aware queries; operators like `AND`/`NOT` no longer break search |
+| Score cutoff | A fixed `0.015` cutoff silently dropped relevant results (Recall@100 0.726) | Cutoff removed (Recall@100 0.935) |
+| Cross-encoder reranker | Every score was exactly **1.0** (softmax over a single-label model), so it never reordered anything | Raw logits (range about −11 to +9); +0.026 nDCG@10, p = 0.04 |
+| Reranker under load | Requests queued behind each other; p99 up to 11 s at 10 concurrent users | One rerank at a time, others fall back to RRF order; p99 294 ms |
+| Ingestion formats | 5 of 7 worked (web pages stored no text, YouTube failed) | 7 of 7 (text, Markdown, PDF, DOCX, web, RSS, YouTube) |
+| RSS / GitHub ingest | RSS items stored twice; GitHub repo ingest always failed | Fixed |
+| Re-ingesting a file | Duplicate document and full re-embed; a shared passage was dropped from the second document | Unchanged files skipped; changed files replaced atomically; shared passages kept in both |
+| Path security | String-prefix root check, symlinks followed, `.ssh` / `.env` / private keys could be ingested and read back over MCP | Real-path containment, hidden and credential files refused, no file-existence oracle; 13 of 13 attack cases blocked |
+| MCP server | Reported version `1.2.0`; 6 log lines on stdout broke JSON-RPC | Reports `3.0.0`; 0 non-protocol stdout lines |
+| CommonJS `require('vidilearn')` | Failed (`ERR_REQUIRE_ASYNC_MODULE`) | Works |
+| CLI exit codes | 5 failing commands exited with code 0 | All errors exit with code 1 |
+| Tests | Jest suite did not start on Node 26 | 33 `node --test` regression tests, all passing |
+| `npm audit --omit=dev` | 12 vulnerabilities (9 high, 3 moderate) | 0 |
+
+**Retrieval quality, BEIR SciFact (5,183 docs, 300 queries)**
+
+| Version | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
+|:---|:---:|:---:|:---:|:---:|
+| 2.0.3 | 0.636 | 0.721 | 0.726 | 0.613 |
+| 3.0.0, no reranker | 0.688 | 0.836 | 0.935 | 0.651 |
+| 3.0.0, reranker (default) | **0.714** | **0.849** | **0.935** | **0.680** |
+
+Paired significance against 2.0.3 (10,000 bootstrap resamples, plus a paired t-test): reranker **+0.078** nDCG@10, 95% CI [+0.039, +0.118], p = 0.0002; no reranker **+0.052**, 95% CI [+0.017, +0.086], p = 0.003.
+
+**Search latency, end to end (`limit=10`, p50 / p95, n = 300 queries)**
+
+| Corpus | 2.0.3 | 3.0.0, no reranker | 3.0.0, reranker |
+|:---|:---:|:---:|:---:|
+| 1k docs | 114 / 215 ms | **16 / 23 ms** | 409 / 626 ms |
+| 5k docs | 121 / 218 ms | **38 / 52 ms** | 440 / 585 ms |
+| 51.8k docs | 385 / 541 ms | **322 / 456 ms** | 625 / 868 ms |
+
+2.0.3 looked faster than 3.0.0 with the reranker only because its reranker did no useful work: the scores were all 1.0. In 3.0.0 the reranker really reorders results, which costs about 400 ms per query on this CPU.
+
+**Throughput at 5k docs (queries/s, p99)**
+
+| Concurrency | 2.0.3 | 3.0.0, no reranker | 3.0.0, reranker |
+|:---|:---:|:---:|:---:|
+| 1 | 8.4 q/s, p99 222 ms | **36.1 q/s, p99 43 ms** | 2.3 q/s, p99 684 ms |
+| 10 | 29.8 q/s, p99 **6,426 ms** | 36.1 q/s, p99 318 ms | 34.6 q/s, p99 **294 ms** |
+| 50 | 49.9 q/s, p99 1,015 ms* | 36.3 q/s, p99 1,452 ms | 34.7 q/s, p99 1,470 ms |
+
+\* At concurrency 50, 2.0.3's circuit breaker was stuck open, so it skipped reranking and returned results without it. Its queries/s is not comparable for quality.
+
+**Ingestion, startup and memory**
+
+| Metric | 2.0.3 | 3.0.0 | Change |
+|:---|:---:|:---:|:---:|
+| `vidilearn ingest <dir>`, 500 docs | 164.6 s | **74.5 s** | 2.2× faster |
+| Same folder again, unchanged | full re-ingest, duplicates | **1.3 s** | nothing re-embedded |
+| `vidilearn --help` | 1.98 s | **0.66 s** | 3.0× faster |
+| `import('vidilearn')` | 1.64 s, 426 MB RSS | **0.33 s, 176 MB RSS** | 5× faster, 2.4× smaller |
+| RSS with embedder + reranker | 736 MB | **460 MB** | −276 MB |
+| First search in a new process | 2.30 s | **1.43 s** | 1.6× faster |
+
 ### Retrieval quality (BEIR, shipped `dbService.search`)
 
 | Dataset | Config | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
@@ -238,7 +301,7 @@ Measured on a 2014-class laptop CPU (Intel i5-5300U, 2 cores / 4 threads, 7.6 Gi
 | NFCorpus (3,593 docs, 323 queries) | default | **0.351** | 0.172 | 0.271 | 0.565 |
 | NFCorpus | `VIDILEARN_RERANK=0` | 0.340 | 0.170 | 0.271 | 0.549 |
 
-For reference, published BM25 scores are 0.665 (SciFact) and 0.325 (NFCorpus). Scored with `ir-measures` and cross-checked with `pytrec_eval`. Against 2.0.3 on SciFact, nDCG@10 rose from 0.636 to 0.714 (+0.078, 95% CI [+0.039, +0.118], paired bootstrap p = 0.0002).
+For reference, published BM25 scores are 0.665 (SciFact) and 0.325 (NFCorpus). Scored with `ir-measures` and cross-checked with `pytrec_eval`.
 
 ### Latency (query text → embedding → results, `limit=10`)
 

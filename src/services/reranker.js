@@ -1,6 +1,8 @@
 import { loadTransformers } from './transformers.js';
 
-const RERANK_MODEL = 'Xenova/ms-marco-MiniLM-L-6-v2';
+const RERANK_MODEL = process.env.VIDILEARN_RERANK_MODEL || 'Xenova/ms-marco-MiniLM-L-6-v2';
+// q8 (int8) is several times faster on CPU than fp32; see README benchmarks.
+const RERANK_DTYPE = process.env.VIDILEARN_RERANK_DTYPE || 'fp32';
 import chalk from 'chalk';
 
 class RerankerService {
@@ -43,7 +45,7 @@ class RerankerService {
       // and "reranking" never changed the order.
       const { AutoTokenizer, AutoModelForSequenceClassification } = await loadTransformers();
       this.tokenizer = await AutoTokenizer.from_pretrained(RERANK_MODEL);
-      this.model = await AutoModelForSequenceClassification.from_pretrained(RERANK_MODEL, { dtype: 'fp32' });
+      this.model = await AutoModelForSequenceClassification.from_pretrained(RERANK_MODEL, { dtype: RERANK_DTYPE });
       return this.model;
     } catch (err) {
       process.stderr.write(`Reranker unavailable (${err.message}); falling back to RRF order.\n`);

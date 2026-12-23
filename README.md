@@ -212,6 +212,8 @@ The two models (about 175 MB) download on first use into `~/.cache/vidilearn/mod
 | `VIDILEARN_MODEL_CACHE` | `~/.cache/vidilearn/models` | Model cache |
 | `VIDILEARN_RERANK` | `1` | `0` turns off the cross-encoder (much lower latency on CPU) |
 | `VIDILEARN_RERANK_POOL` | `20` | Candidates sent to the reranker per query |
+| `VIDILEARN_RERANK_DTYPE` | `fp32` | `q8` uses the int8 reranker: nDCG@10 0.713 vs 0.714 on SciFact, faster on CPU |
+| `VIDILEARN_RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-6-v2` | Any transformers.js cross-encoder |
 | `VIDILEARN_RERANK_CONCURRENCY` | `1` | Reranks allowed at once; extra queries keep RRF order |
 | `VIDILEARN_EMBED_BATCH` | `16` | Embedding batch size during ingestion |
 | `VIDILEARN_OFFLINE` | unset | `1` never contacts the model hub |

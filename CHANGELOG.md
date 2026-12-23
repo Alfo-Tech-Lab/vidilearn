@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- `VIDILEARN_RERANK_DTYPE` (`fp32` default, `q8` for the int8 cross-encoder: SciFact nDCG@10 0.7131 vs 0.7138, same Recall@100) and `VIDILEARN_RERANK_MODEL`.
+
 ## [3.0.1] - 2026-12-23
 
 ### Documentation

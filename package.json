@@ -1,7 +1,7 @@
 {
   "name": "vidilearn",
-  "version": "3.0.0",
-  "description": "AI-native universal knowledge ingestion and semantic retrieval engine with hybrid BM25+vector search, MCP server integration, and offline embeddings",
+  "version": "3.0.1",
+  "description": "Local-first knowledge ingestion and hybrid retrieval (BM25 + vector search + cross-encoder reranker) for AI agents, with an MCP server, CLI and offline embeddings",
   "type": "module",
   "bin": {
     "vidilearn": "./bin/vidilearn.js"

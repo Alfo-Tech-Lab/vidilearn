@@ -1,233 +1,89 @@
-<div align="center">
+<h1 align="center">vidilearn</h1>
 
-<h1 style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 2.85em; margin-bottom: 0.1em; color: #0f172a;">
-  Vidilearn
-</h1>
-
-<p style="font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace; font-size: 0.9em; letter-spacing: 0.1em; text-transform: uppercase; color: #0284c7; font-weight: 600; margin-top: 0;">
-  AI-Native Knowledge Ingestion &amp; Semantic Hybrid Retrieval Engine
+<p align="center">
+  <strong>Local-first knowledge ingestion and hybrid retrieval for AI agents.</strong><br>
+  Ingest web pages, PDFs, DOCX, Markdown, RSS and YouTube into one SQLite file, then search it with BM25 + vector search + a cross-encoder reranker, from the CLI, from Node.js, or over MCP.
 </p>
 
-[![npm version](https://img.shields.io/npm/v/vidilearn.svg?style=flat-square&color=0f172a)](https://www.npmjs.com/package/vidilearn)
-[![npm downloads](https://img.shields.io/npm/dm/vidilearn.svg?style=flat-square&color=0f172a)](https://www.npmjs.com/package/vidilearn)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0f172a.svg?style=flat-square)](LICENSE)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D22.22-0f172a.svg?style=flat-square)](package.json)
-[![MCP Protocol](https://img.shields.io/badge/mcp-compatible-0f172a.svg?style=flat-square)](https://modelcontextprotocol.io/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-0f172a.svg?style=flat-square)](CONTRIBUTING.md)
-
-<p align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 1.05em; line-height: 1.6; max-width: 780px; color: #334155;">
-  Vidilearn is a production-grade, local-first knowledge retrieval engine designed for autonomous AI agents, coding environments, and developers. It ingests multi-modal documentation, web pages, and video transcripts into a unified SQLite database, with hybrid BM25 + vector search, optional cross-encoder reranking and zero external API dependencies.
+<p align="center">
+  <a href="https://www.npmjs.com/package/vidilearn"><img alt="npm version" src="https://img.shields.io/npm/v/vidilearn.svg?style=flat-square&color=0f172a"></a>
+  <a href="https://www.npmjs.com/package/vidilearn"><img alt="npm downloads" src="https://img.shields.io/npm/dm/vidilearn.svg?style=flat-square&color=0f172a"></a>
+  <a href="https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f172a.svg?style=flat-square"></a>
+  <a href="https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/package.json"><img alt="Node.js" src="https://img.shields.io/badge/node-%3E%3D22.22-0f172a.svg?style=flat-square"></a>
+  <a href="https://modelcontextprotocol.io/"><img alt="MCP compatible" src="https://img.shields.io/badge/MCP-compatible-0f172a.svg?style=flat-square"></a>
 </p>
 
-<p align="center" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em; letter-spacing: 0.04em;">
-  <a href="#key-capabilities">Capabilities</a> &bull;
-  <a href="#architecture">Architecture</a> &bull;
-  <a href="#quick-start">Quick Start</a> &bull;
-  <a href="#model-context-protocol-mcp">MCP Server</a> &bull;
-  <a href="#performance--scale">Benchmarks</a> &bull;
-  <a href="#command-reference">CLI Reference</a>
+<p align="center">
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#mcp-server">MCP server</a> ·
+  <a href="#programmatic-api">API</a> ·
+  <a href="#command-reference">CLI reference</a> ·
+  <a href="https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/CHANGELOG.md">Changelog</a>
 </p>
 
-</div>
+---
+
+## Highlights
+
+- **Measured retrieval quality.** nDCG@10 **0.714** and Recall@100 **0.935** on BEIR SciFact, above the published BM25 baseline (0.665), on a laptop CPU with no GPU.
+- **Hybrid search in one SQLite file.** FTS5 BM25 and `sqlite-vec` vector search fused with Reciprocal Rank Fusion (k = 60), then re-scored by a local cross-encoder.
+- **Fast when you need it.** 38 ms p50 per query over 5k documents with the reranker off; reranking adds about 400 ms on CPU for the last +0.026 nDCG@10.
+- **Built for agents.** A stdio MCP server exposes search and document tools to Claude Desktop, Cursor and other MCP clients; stdout carries only JSON-RPC.
+- **Fully local.** Embeddings (`all-MiniLM-L6-v2`) and reranking (`ms-marco-MiniLM-L-6-v2`) run in-process. No API keys, no telemetry, works offline after the first model download.
+- **Safe by default.** Local ingestion stays inside allowed folders (real paths, symlinks resolved) and refuses hidden and credential files, because MCP clients can read back anything that was ingested.
+
+### What's new in 3.0.0
+
+3.0.0 is a quality and reliability release built from an end-to-end audit of 2.0.3. Keyword search now works (2.0.3 matched nothing on 298 of 300 test queries), the reranker really reranks (2.0.3 scored every result 1.0), re-ingesting is incremental, and path handling is hardened. SciFact nDCG@10 went from **0.636 to 0.714** (p = 0.0002). See the [full before-and-after comparison](#before-and-after-203--300) and the [changelog](https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/CHANGELOG.md). Breaking: Node.js 22.22 or newer is required.
 
 ---
 
-## Key Capabilities
+## Benchmarks
 
-- **Native Vector Search**: Powered by `sqlite-vec` and `better-sqlite3` (exact KNN inside SQLite). Measured numbers are in [Performance](#performance--scale).
-- **Hybrid Retrieval (RRF)**: Fuses Full-Text Search (`FTS5` BM25) with Approximate Nearest Neighbors (`ANN` vector search) using dynamic Reciprocal Rank Fusion.
-- **Neural Reranker**: A local cross-encoder (`ms-marco-MiniLM-L-6-v2`) re-scores the top 20 fused candidates, with load shedding and a circuit breaker so it never stalls concurrent queries.
-- **Native MCP Server**: Built on `@modelcontextprotocol/sdk` to serve live retrieval tools directly to AI coding agents (Claude Desktop, Cursor, Antigravity, OpenAI Codex).
-- **Universal Ingestion**: Ingests YouTube transcripts, dynamic web pages, PDF documents, DOCX files, Markdown trees, and RSS feeds.
-- **Offline & Privacy-First**: Zero cloud API keys required. All embeddings (`all-MiniLM-L6-v2`), parsing, and storage execute strictly within the local runtime environment.
+All numbers were measured on a 2014-class laptop: Intel i5-5300U (2 cores / 4 threads), 7.6 GiB RAM, **no GPU**, Node.js 26, vidilearn 3.0.0 installed from the npm tarball. Every figure comes from a reproducible script with raw JSON output. Latency percentiles use 300 distinct queries. "Default" means hybrid search plus the reranker; `VIDILEARN_RERANK=0` means hybrid search only.
 
----
+### Retrieval quality (BEIR)
 
-## Architecture
+| Dataset | Config | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
+|:---|:---|:---:|:---:|:---:|:---:|
+| SciFact (5,183 docs, 300 queries) | default (hybrid + reranker) | **0.714** | **0.849** | **0.935** | **0.680** |
+| SciFact | `VIDILEARN_RERANK=0` (hybrid only) | 0.688 | 0.836 | 0.935 | 0.651 |
+| NFCorpus (3,593 docs, 323 queries) | default | **0.351** | 0.172 | 0.271 | 0.565 |
+| NFCorpus | `VIDILEARN_RERANK=0` | 0.340 | 0.170 | 0.271 | 0.549 |
 
-```mermaid
-flowchart TD
-    subgraph Ingestion ["1. Universal Ingestion"]
-        YT["YouTube Captions / yt-dlp"]
-        DOC["PDFs / DOCX / Markdown"]
-        WEB["Web URLs / RSS Feeds"]
-    end
+For reference, published BM25 scores are 0.665 (SciFact) and 0.325 (NFCorpus). Scored with `ir-measures` and cross-checked with `pytrec_eval`.
 
-    subgraph Processing ["2. Chunking & Embeddings"]
-        CH["Sliding Window Chunker"]
-        EMB["HuggingFace Transformers: all-MiniLM-L6-v2"]
-    end
+### Latency (query text → embedding → results, `limit=10`)
 
-    subgraph Storage ["3. Embedded Storage: SQLite"]
-        FTS[("FTS5 Full-Text Index")]
-        VEC[("sqlite-vec C++ Native Index")]
-    end
+| Corpus | `VIDILEARN_RERANK=0` p50 / p95 | default (reranker) p50 / p95 |
+|:---|:---:|:---:|
+| 1k docs (4.7k chunks) | 16 ms / 23 ms | 409 ms / 626 ms |
+| 5k docs (24k chunks) | 38 ms / 52 ms | 440 ms / 585 ms |
+| 51.8k docs (244k chunks) | 322 ms / 456 ms | 625 ms / 868 ms |
 
-    subgraph Retrieval ["4. Hybrid Retrieval Engine"]
-        BM25["BM25 Keyword Scoring"]
-        ANN["Cosine Similarity ANN"]
-        RRF["Reciprocal Rank Fusion (RRF)"]
-        RERANK["Cross-Encoder Reranker: ms-marco-MiniLM"]
-    end
+The cross-encoder costs about 400 ms per query on this CPU; set `VIDILEARN_RERANK=0` when latency matters more than the last +0.026 nDCG@10. Throughput at 5k docs: with `VIDILEARN_RERANK=0`, about 36 queries/s at concurrency 1, 10 and 50 (0 errors); with the default reranker, 2.3 queries/s at concurrency 1. Under concurrent load the default config sheds reranking (one rerank at a time, other queries keep RRF order), so it holds about 35 queries/s at concurrency 10 and 50 with p99 of 294 ms and 1.47 s; in that mode most queries get hybrid-only quality.
 
-    subgraph Consumers ["5. AI Agents & Consumers"]
-        MCP["Model Context Protocol (MCP)"]
-        CLI["CLI Interface"]
-        SYN["Local AI Synthesis: Ollama / Anki / Notes"]
-    end
+### Ingestion, startup and memory
 
-    Ingestion --> CH --> EMB
-    EMB --> VEC
-    CH --> FTS
-    FTS --> BM25 --> RRF
-    VEC --> ANN --> RRF
-    RRF --> RERANK
-    RERANK --> MCP
-    RERANK --> CLI
-    RERANK --> SYN
-```
+| Metric | Value |
+|:---|:---|
+| `vidilearn ingest <dir>`, 500 docs (2,333 chunks) | 74.5 s (6.7 docs/s, ~1,880 chunks/min) |
+| Same command again, files unchanged | 1.3 s (nothing re-embedded) |
+| Index size | ~25 MB per 1k docs (SciFact) |
+| `vidilearn --help` | 0.66 s |
+| `import('vidilearn')` | 0.33 s, 176 MB RSS |
+| RSS with embedder / embedder + reranker | 357 MB / 460 MB |
+| MCP handshake / `search_memory` p50 | 0.67 s / 404 ms |
+| 1,000 queries at concurrency 50 (default config, 996 shed to RRF order) | 35.9 queries/s, 0 errors, 1 slow query, RSS steady at ~650 MB |
+| `npm audit --omit=dev` | 0 vulnerabilities |
 
----
+### Known limitations
 
-## Ingestion Support Matrix
-
-| Source Type | Extractor Engine | Key Capabilities |
-|:---|:---|:---|
-| **YouTube Videos** | `youtube-transcript` / `yt-dlp-exec` | Timestamped captions, audio track fallback, chapter metadata |
-| **Web Pages & Articles** | `@mozilla/readability` / `jsdom` / `turndown` | Clean readability extraction, ad removal, clean Markdown conversion |
-| **PDF Documents** | `pdf-parse` | Multi-page text streaming, whitespace normalization, header stripping |
-| **Word Documents** | `mammoth` | Structured `.docx` XML transformation to clean semantic Markdown |
-| **RSS / Atom Feeds** | `rss-parser` | Feed item crawling, publication date tracking, bulk content ingestion |
-| **Local Directories** | Recursive file scanner | Batch ingestion of code repositories, documentation directories, notes |
-
----
-
-## Installation
-
-Requires **Node.js 22.22+, 24.15+ or 26+**. Install globally via **npm**:
-
-```bash
-npm install -g vidilearn
-```
-
-Or execute directly without global installation using **npx**:
-
-```bash
-npx vidilearn --help
-```
-
-npm 11+ may block dependency install scripts. If `vidilearn` reports a missing native binding, approve and rebuild them:
-
-```bash
-npm install-scripts approve better-sqlite3 onnxruntime-node protobufjs
-npm rebuild better-sqlite3 onnxruntime-node protobufjs
-```
-
-The two models (~175 MB) download on first use into `~/.cache/vidilearn/models` and then work offline.
-
-### Configuration (environment variables)
-
-| Variable | Default | Purpose |
-|:---|:---|:---|
-| `VIDILEARN_HOME` | `~/.vidilearn` | Folder for the database, config and plugins |
-| `VIDILEARN_DB_PATH` | `$VIDILEARN_HOME/vidilearn.db` | Database file |
-| `VIDILEARN_MODEL_CACHE` | `~/.cache/vidilearn/models` | Model cache |
-| `VIDILEARN_RERANK` | `1` | `0` disables cross-encoder reranking (much lower latency on CPU) |
-| `VIDILEARN_RERANK_POOL` | `20` | Candidates sent to the reranker per query |
-| `VIDILEARN_RERANK_CONCURRENCY` | `1` | Concurrent reranks before extra queries keep RRF order |
-| `VIDILEARN_EMBED_BATCH` | `16` | Embedding batch size during ingestion |
-| `VIDILEARN_OFFLINE` | unset | `1` never contacts the model hub |
-| `VIDILEARN_ALLOWED_ROOTS` | cwd + home | Folders local ingestion may read (separated by `:`) |
-| `VIDILEARN_ALLOW_HIDDEN` | unset | `1` allows hidden files/folders (refused by default: `.ssh`, `.env`, …) |
-| `VIDILEARN_DEBUG` | unset | `1` writes debug events to stderr |
-
----
-
-## Quick Start
-
-### 1. Ingest Knowledge
-Ingest a technical YouTube lecture, article, or local documentation:
-
-```bash
-# Ingest YouTube video transcripts
-vidilearn ingest https://www.youtube.com/watch?v=sal78ACtGTc
-
-# Ingest an article or documentation page
-vidilearn ingest https://developer.mozilla.org/en-US/docs/Web/API
-
-# Ingest local Markdown or PDF folder
-vidilearn ingest ./docs/architecture.pdf
-```
-
-### 2. Query with Hybrid Search
-Search across all ingested materials with semantic hybrid retrieval:
-
-```bash
-vidilearn search "agentic workflows and tool-calling patterns" --hybrid
-```
-
-### 3. Generate Study Notes & Flashcards
-Synthesize Cornell notes, flashcards (Anki TSV), and Obsidian markdown:
-
-```bash
-vidilearn study https://www.youtube.com/watch?v=sal78ACtGTc
-```
-
-### 4. Extract Hook Timestamps & Clips
-Detect high-density segments and pivotal topic transitions:
-
-```bash
-vidilearn clips https://www.youtube.com/watch?v=sal78ACtGTc
-```
-
----
-
-## Model Context Protocol (MCP)
-
-Vidilearn includes a native **Model Context Protocol (MCP)** server over `stdio`, allowing coding assistants to query your local knowledge base during generation.
-
-### Claude Desktop Configuration
-Add Vidilearn to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "vidilearn": {
-      "command": "npx",
-      "args": ["-y", "vidilearn", "mcp-server"]
-    }
-  }
-}
-```
-
-### Cursor / Antigravity / AI Agent Configuration
-Add to your agent settings or MCP manifest:
-
-```json
-{
-  "name": "vidilearn",
-  "command": "vidilearn",
-  "args": ["mcp-server"]
-}
-```
-
-#### Exposed MCP Tools:
-- `search_memory`: Hybrid search (BM25 + vector + reranker) over indexed chunks.
-- `retrieve_chunks`: Fetch chunks of a document.
-- `list_documents`: List indexed documents.
-- `trace_chunk`: Show a chunk's source document and metadata.
-- `summarize_document`: Summarize an indexed document.
-- `get_transcript`: Fetch a YouTube transcript.
-- `validate_retrieval`: Check retrieval results for a query.
-- `audit_vectors`: Check stored vectors for integrity.
-
-All server logs go to stderr; stdout carries only JSON-RPC.
-
----
-
-## Performance & Scale
-
-Measured on a 2014-class laptop CPU (Intel i5-5300U, 2 cores / 4 threads, 7.6 GiB RAM, **no GPU**), Node 26, `vidilearn` 3.0.0. Every number comes from a reproducible script with raw JSON output; latency percentiles use n = 300 distinct queries.
+- CJK text without spaces is not matched by keyword search (SQLite `unicode61` tokenizer); vector search still finds it.
+- YouTube subtitles and playlists need the `yt-dlp` binary; plain `ingest` falls back to oEmbed metadata and captions.
+- SQLite queries run on the Node.js event loop, so one process does not get faster with more concurrent queries.
 
 ### Before and after: 2.0.3 → 3.0.0
 
@@ -292,80 +148,152 @@ Paired significance against 2.0.3 (10,000 bootstrap resamples, plus a paired t-t
 | RSS with embedder + reranker | 736 MB | **460 MB** | −276 MB |
 | First search in a new process | 2.30 s | **1.43 s** | 1.6× faster |
 
-### Retrieval quality (BEIR, shipped `dbService.search`)
-
-| Dataset | Config | nDCG@10 | Recall@10 | Recall@100 | MRR@10 |
-|:---|:---|:---:|:---:|:---:|:---:|
-| SciFact (5,183 docs, 300 queries) | default (hybrid + reranker) | **0.714** | **0.849** | **0.935** | **0.680** |
-| SciFact | `VIDILEARN_RERANK=0` (hybrid only) | 0.688 | 0.836 | 0.935 | 0.651 |
-| NFCorpus (3,593 docs, 323 queries) | default | **0.351** | 0.172 | 0.271 | 0.565 |
-| NFCorpus | `VIDILEARN_RERANK=0` | 0.340 | 0.170 | 0.271 | 0.549 |
-
-For reference, published BM25 scores are 0.665 (SciFact) and 0.325 (NFCorpus). Scored with `ir-measures` and cross-checked with `pytrec_eval`.
-
-### Latency (query text → embedding → results, `limit=10`)
-
-| Corpus | `VIDILEARN_RERANK=0` p50 / p95 | default (reranker) p50 / p95 |
-|:---|:---:|:---:|
-| 1k docs (4.7k chunks) | 16 ms / 23 ms | 409 ms / 626 ms |
-| 5k docs (24k chunks) | 38 ms / 52 ms | 440 ms / 585 ms |
-| 51.8k docs (244k chunks) | 322 ms / 456 ms | 625 ms / 868 ms |
-
-The cross-encoder costs about 400 ms per query on this CPU; set `VIDILEARN_RERANK=0` when latency matters more than the last +0.026 nDCG@10. Throughput at 5k docs: with `VIDILEARN_RERANK=0`, about 36 queries/s at concurrency 1, 10 and 50 (0 errors); with the default reranker, 2.3 queries/s at concurrency 1. Under concurrent load the default config sheds reranking (one rerank at a time, other queries keep RRF order), so it holds about 35 queries/s at concurrency 10 and 50 with p99 of 294 ms and 1.47 s; in that mode most queries get hybrid-only quality.
-
-### Ingestion, startup and memory
-
-| Metric | Value |
-|:---|:---|
-| `vidilearn ingest <dir>`, 500 docs (2,333 chunks) | 74.5 s (6.7 docs/s, ~1,880 chunks/min) |
-| Same command again, files unchanged | 1.3 s (nothing re-embedded) |
-| Index size | ~25 MB per 1k docs (SciFact) |
-| `vidilearn --help` | 0.66 s |
-| `import('vidilearn')` | 0.33 s, 176 MB RSS |
-| RSS with embedder / embedder + reranker | 357 MB / 460 MB |
-| MCP handshake / `search_memory` p50 | 0.67 s / 404 ms |
-| 1,000 queries at concurrency 50 (default config, 996 shed to RRF order) | 35.9 queries/s, 0 errors, 1 slow query, RSS steady at ~650 MB |
-| `npm audit --omit=dev` | 0 vulnerabilities |
-
-### Known limitations
-
-- CJK text without spaces is not matched by keyword search (SQLite `unicode61` tokenizer); vector search still finds it.
-- YouTube subtitles/playlists need the `yt-dlp` binary; plain `ingest` falls back to oEmbed metadata + captions.
-- SQLite queries run on the Node event loop, so throughput does not grow with concurrency on a single process.
 
 ---
 
-## Command Reference
+## How it works
 
-| Command | Arguments / Flags | Description |
+```
+  Sources                    Index (one SQLite file)            Query
+  ───────                    ───────────────────────            ─────
+  Web pages, RSS             ┌──────────────────────┐   query ─► embed (MiniLM-L6)
+  PDF, DOCX, Markdown  ──►   │ chunks + metadata    │                │
+  Local folders, Git repos   │ FTS5 BM25 index      │ ◄── BM25 ──────┤
+  YouTube transcripts        │ sqlite-vec (384-d)   │ ◄── vector ────┘
+        │                    └──────────────────────┘          │
+        ▼                                                      ▼
+  chunk → embed in batches                         Reciprocal Rank Fusion (k = 60)
+  (content-hash dedup, unchanged                               │
+   files skipped, atomic re-ingest)                cross-encoder rerank of top 20
+                                                   (load shedding under concurrency)
+                                                               │
+                                                     CLI · Node.js API · MCP
+```
+
+## Supported sources
+
+| Source | Extractor | Notes |
 |:---|:---|:---|
-| `vidilearn ingest` | `<target>` | Ingest YouTube URL, web article, PDF, DOCX, or directory |
-| `vidilearn search` | `<query> [--hybrid] [--limit <n>]` | Hybrid FTS5 + `sqlite-vec` query with RRF ranking |
-| `vidilearn study` | `<target> [--format <tsv\|md>]` | Export Cornell notes, flashcards, and quizzes |
-| `vidilearn clips` | `<url>` | Identify top pacing and hook clip timestamps with deep links |
-| `vidilearn summarize`| `<target> [--type <blog\|thread>]` | Summarize content using local Ollama models |
-| `vidilearn graph` | `[--output <file>]` | Generate knowledge graph Mermaid diagram of entities |
-| `vidilearn doctor` | None | Run database integrity checks, corruptions, and schema audits |
-| `vidilearn audit` | None | Verify chunk hashes and duplicate detection metrics |
-| `vidilearn evaluate`| None | Test retrieval precision, recall, and cross-domain separation |
-| `vidilearn trace` | `<chunk-id>` | Trace chunk source text, document origin, and metadata |
-| `vidilearn metrics` | None | Display physical DB file size, chunk counts, and memory usage |
-| `vidilearn mcp-server`| None | Start stdio Model Context Protocol (MCP) server |
+| Web pages and articles | `@mozilla/readability`, `jsdom`, `turndown` | Clean article text as Markdown; optional Playwright fallback for blocked or script-rendered pages |
+| PDF | `pdf-parse` | Text layer only (no OCR) |
+| Word (`.docx`) | `mammoth` | Converted to Markdown |
+| Markdown and text | built in | Files and whole folders |
+| RSS / Atom feeds | `rss-parser` | Each item ingested as a document |
+| Git repositories | `git clone` | Cloned to a temporary folder, then ingested |
+| YouTube | `youtube-transcript`, `yt-dlp-exec` | Captions and metadata; `yt-dlp` needed for subtitles and playlists |
+
+---
+
+## Installation
+
+Requires **Node.js 22.22+, 24.15+ or 26+**.
+
+```bash
+npm install -g vidilearn
+# or run without installing
+npx vidilearn --help
+```
+
+npm 11 and newer can block dependency install scripts. If vidilearn reports a missing native binding, approve and rebuild them:
+
+```bash
+npm install-scripts approve better-sqlite3 onnxruntime-node protobufjs
+npm rebuild better-sqlite3 onnxruntime-node protobufjs
+```
+
+The two models (about 175 MB) download on first use into `~/.cache/vidilearn/models`; after that vidilearn works offline.
+
+### Configuration
+
+| Variable | Default | Purpose |
+|:---|:---|:---|
+| `VIDILEARN_HOME` | `~/.vidilearn` | Folder for the database, config and plugins |
+| `VIDILEARN_DB_PATH` | `$VIDILEARN_HOME/vidilearn.db` | Database file |
+| `VIDILEARN_MODEL_CACHE` | `~/.cache/vidilearn/models` | Model cache |
+| `VIDILEARN_RERANK` | `1` | `0` turns off the cross-encoder (much lower latency on CPU) |
+| `VIDILEARN_RERANK_POOL` | `20` | Candidates sent to the reranker per query |
+| `VIDILEARN_RERANK_CONCURRENCY` | `1` | Reranks allowed at once; extra queries keep RRF order |
+| `VIDILEARN_EMBED_BATCH` | `16` | Embedding batch size during ingestion |
+| `VIDILEARN_OFFLINE` | unset | `1` never contacts the model hub |
+| `VIDILEARN_ALLOWED_ROOTS` | current folder + home | Folders local ingestion may read (separated by `:`) |
+| `VIDILEARN_ALLOW_HIDDEN` | unset | `1` allows hidden files and folders (`.ssh`, `.env`, … are refused by default) |
+| `VIDILEARN_TELEMETRY` | unset | `0` stops recording embedding timings in the local database |
+| `VIDILEARN_DEBUG` | unset | `1` writes debug events to stderr |
+
+---
+
+## Quick start
+
+```bash
+# 1. Ingest a folder, a file, a web page, an RSS feed, a Git repo or a YouTube video
+vidilearn ingest ./docs
+vidilearn ingest https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+vidilearn ingest https://github.com/octocat/Hello-World
+
+# 2. Search (always hybrid; --hybrid also prints the BM25, vector and fused scores)
+vidilearn search "how does reciprocal rank fusion work" --limit 5
+vidilearn search "how does reciprocal rank fusion work" --hybrid
+
+# 3. Ask a question with a local Ollama model (optional)
+vidilearn ask "What are the trade-offs of cross-encoder reranking?" --ollama
+```
+
+Running the same `ingest` again only processes files that changed.
+
+---
+
+## MCP server
+
+vidilearn ships a Model Context Protocol server over stdio, so coding agents can search your local knowledge base while they work.
+
+**Claude Desktop** (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "vidilearn": {
+      "command": "npx",
+      "args": ["-y", "vidilearn", "mcp-server"]
+    }
+  }
+}
+```
+
+**Cursor and other MCP clients:**
+
+```json
+{
+  "name": "vidilearn",
+  "command": "vidilearn",
+  "args": ["mcp-server"]
+}
+```
+
+| Tool | What it does |
+|:---|:---|
+| `search_memory` | Hybrid search (BM25 + vector + reranker) over indexed chunks |
+| `retrieve_chunks` | Fetch the chunks of a document |
+| `list_documents` | List indexed documents |
+| `trace_chunk` | Show a chunk's source document and metadata |
+| `summarize_document` | Summarize an indexed document |
+| `get_transcript` | Fetch a YouTube transcript |
+| `validate_retrieval` | Check retrieval results for a query |
+| `audit_vectors` | Check stored vectors for integrity |
+
+All logs go to stderr; stdout carries only JSON-RPC. Measured handshake: 0.67 s; `search_memory` p50: 404 ms (default config).
 
 ---
 
 ## Programmatic API
 
-Vidilearn can be imported directly into Node.js / TypeScript applications:
-
 ```javascript
 import { ingestionService, embeddingService, dbService } from 'vidilearn';
-// CommonJS works too: const { ingestionService } = require('vidilearn');
+// CommonJS also works: const { ingestionService } = require('vidilearn');
 
-// 1. Ingest a file, folder, web page, RSS feed or YouTube URL
+// Ingest a file, folder, web page, RSS feed, Git repo or YouTube URL
 await ingestionService.ingest('./docs');
 
-// 2. Hybrid retrieval: pass the query text and its embedding
+// Hybrid retrieval: pass the query text and its embedding
 const question = 'How does reciprocal rank fusion work?';
 const [{ embedding }] = await embeddingService.embed(question);
 const results = await dbService.search(question, embedding, 5);
@@ -375,33 +303,65 @@ console.log(results.map(r => ({ title: r.title, score: r.score, rerankScore: r.r
 
 ---
 
-## Security & Privacy
+## Command reference
 
-- **Zero Remote Telemetry**: Vidilearn sends zero tracking, analytics, or behavioral telemetry.
-- **Local Storage**: All vector embeddings and indexes remain in a local SQLite file on your disk.
-- **Path Safety**: Local ingestion only reads inside the current and home directories (real paths, symlinks resolved) and refuses hidden folders and credential files, since ingested text can be read back by MCP clients.
-- **No API Keys Needed**: Does not require OpenAI, Anthropic, or external embedding API keys to operate.
-- **Memory-Safe Concurrency**: Features built-in LRU caching and single-flight request coalescing to prevent thundering herd locks on Node.js worker threads.
+Run `vidilearn <command> --help` for every option. Global flags: `--json`, `--debug`, `--ci`.
+
+**Core**
+
+| Command | Description |
+|:---|:---|
+| `ingest <target>` | Ingest a file, folder, RSS feed, Git repo or URL |
+| `search <query>` | Hybrid search (`--limit <n>`, `--hybrid` to show scores, `--json`) |
+| `ask <question>` | Retrieve context and optionally answer with a local Ollama model |
+| `mcp-server` | Start the MCP server (stdio) |
+
+**Content tools**
+
+| Command | Description |
+|:---|:---|
+| `extract <url>`, `article <url>`, `metadata <url>` | Extract content and metadata from a URL |
+| `transcript <url>`, `subtitles <url>` | YouTube transcript and subtitle metadata |
+| `summarize <target>` | Summaries (bullet, thread, blog, notes, podcast recap) |
+| `study <target>` | Flashcards, Cornell notes and quizzes; Anki and Obsidian export |
+| `clips <url>` | Find highlight moments in a video transcript |
+| `research <query>`, `fuse <topic>` | Compile Markdown reports from search results and memory |
+| `graph` | Knowledge graph of stored entities (Mermaid) |
+| `watch <channelUrl>`, `dataset <channelUrl>` | Follow a channel; build a JSON dataset from its transcripts |
+| `template <type>` | Scaffold a project (`rag`, `podcast`, `youtube-course`, `newsletter`) |
+
+**Maintenance and diagnostics**
+
+| Command | Description |
+|:---|:---|
+| `metrics` | Database size, document and chunk counts, memory |
+| `doctor`, `audit`, `validate`, `inspect` | Health, duplicate, embedding and chunk checks |
+| `trace <chunkId>` | Show where a chunk came from |
+| `evaluate`, `benchmark`, `rag-test` | Retrieval and embedding speed checks |
+
+---
+
+## Security and privacy
+
+- **Local only.** Documents, embeddings and indexes stay in a SQLite file on your disk. No API keys and no remote telemetry.
+- **Path safety.** Local ingestion reads only inside the allowed folders (`VIDILEARN_ALLOWED_ROOTS`, default: current folder and home), resolves symlinks before checking, refuses hidden folders and credential files (`id_*`, `*.pem`, `*.key`, `credentials.json`, `service-account*.json`, …), and answers the same way for missing and forbidden paths.
+- **Bounded load.** The reranker runs one query at a time by default; other queries return fused results instead of queueing, so latency stays bounded under concurrency.
+
+Please report vulnerabilities as described in [SECURITY.md](https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/SECURITY.md).
 
 ---
 
 ## Contributing
 
-Contributions are warmly welcomed. Please read our [CONTRIBUTING.md](CONTRIBUTING.md) guide and code of conduct before opening pull requests.
+Contributions are welcome. Please read [CONTRIBUTING.md](https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/CONTRIBUTING.md) before opening a pull request.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Alfo-Tech-Lab/vidilearn.git
-
-# Install dependencies
+cd vidilearn
 npm install
-
-# Run tests (node --test; downloads the models on first run)
-npm test
+npm test   # node --test; downloads the models on first run
 ```
-
----
 
 ## License
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
+[MIT](https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/LICENSE)

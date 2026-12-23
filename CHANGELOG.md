@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.1] - 2026-12-23
+
+### Documentation
+- Rewrote the README: highlights, measured benchmarks, full 2.0.3 → 3.0.0 before-and-after comparison, accurate CLI and MCP reference, and links that work on both GitHub and npm.
+- Clearer package description.
+
+No code changes.
+
 ## [3.0.0] - 2026-12-22
 
 Production fixes found by an end-to-end test of 2.0.3 on BEIR SciFact.

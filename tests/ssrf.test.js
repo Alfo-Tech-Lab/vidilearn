@@ -145,6 +145,27 @@ describe('SSRF: address classification', () => {
     }
   });
 
+  test('IPv6 outside global unicast (2000::/3) is blocked, including translated IPv4 forms', async () => {
+    const { netGuard } = await import('../src/services/netguard.js');
+    for (const ip of [
+      '64:ff9b:1::7f00:1',     // local-use NAT64 (RFC 8215) carrying 127.0.0.1
+      '::ffff:0:127.0.0.1',    // SIIT IPv4-translated (::ffff:0:0/96) carrying 127.0.0.1
+      '::ffff:0:8.8.8.8',      // same prefix, never a public destination
+      '64:ff9b:1::808:808',    // local-use NAT64 is site-local whatever it carries
+      '5f00::1',               // SRv6 SIDs (RFC 9602), outside 2000::/3
+      '4000::1', 'e000::1',    // unassigned space
+      '3fff::1',               // documentation (RFC 9637)
+      '2001:db8::1',           // documentation
+      '2001:20::1',            // ORCHIDv2, inside 2001::/23 (IETF protocol assignments)
+      '2002:a00:1::',          // 6to4 carrying 10.0.0.1
+    ]) {
+      assert.equal(netGuard.isBlockedAddress(ip), true, `${ip} should be blocked`);
+    }
+    for (const ip of ['2606:4700:4700::1111', '2a00:1450:4001:80b::200e', '2002:808:808::', '::ffff:8.8.8.8', '64:ff9b::808:808']) {
+      assert.equal(netGuard.isBlockedAddress(ip), false, `${ip} should be allowed`);
+    }
+  });
+
   test('metadata endpoint URL is refused before any connection', async () => {
     const { netGuard } = await import('../src/services/netguard.js');
     await assert.rejects(netGuard.fetch('http://169.254.169.254/latest/meta-data/'), /SSRF_BLOCKED/);

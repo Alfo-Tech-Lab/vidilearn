@@ -26,14 +26,23 @@ const V4_RANGES = [
   ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.88.99.0', 24], ['192.168.0.0', 16],
   ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 4], ['240.0.0.0', 4],
 ];
-const V6_RANGES = [
-  ['::', 128], ['::1', 128], ['100::', 64], ['2001:db8::', 32], ['2001::', 32], ['2001:10::', 28],
-  ['fc00::', 7], ['fe80::', 10], ['fec0::', 10], ['ff00::', 8],
+// IPv6 is an allowlist: only global unicast (2000::/3) may be fetched, minus the reserved ranges
+// inside it below. Two translated forms outside 2000::/3 are judged by the IPv4 address they
+// carry (see embeddedV4): IPv4-mapped ::ffff:0:0/96 and the well-known NAT64 prefix 64:ff9b::/96.
+// Everything else outside 2000::/3 is refused, including local-use NAT64 64:ff9b:1::/48 and
+// SIIT ::ffff:0:0:0/96, which could otherwise carry 127.0.0.1.
+const V6_GLOBAL_UNICAST = ['2000::', 3];
+const V6_RESERVED_IN_GLOBAL = [
+  ['2001::', 23],     // IETF protocol assignments (Teredo, ORCHID, benchmarking, ...)
+  ['2001:db8::', 32], // documentation
+  ['3fff::', 20],     // documentation (RFC 9637)
 ];
 
 const blockList = new net.BlockList();
 for (const [addr, prefix] of V4_RANGES) blockList.addSubnet(addr, prefix, 'ipv4');
-for (const [addr, prefix] of V6_RANGES) blockList.addSubnet(addr, prefix, 'ipv6');
+for (const [addr, prefix] of V6_RESERVED_IN_GLOBAL) blockList.addSubnet(addr, prefix, 'ipv6');
+const globalUnicast = new net.BlockList();
+globalUnicast.addSubnet(V6_GLOBAL_UNICAST[0], V6_GLOBAL_UNICAST[1], 'ipv6');
 
 const DEFAULT_MAX_BYTES = 10 * 1024 * 1024;
 const DEFAULT_MAX_REDIRECTS = 5;
@@ -70,14 +79,15 @@ function v4FromWords(hi, lo) {
   return `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
 }
 
-/** IPv4 address carried inside an IPv6 one (mapped, compatible, NAT64, 6to4), if any. */
+/** IPv4 address carried inside an IPv6 one that is judged by that IPv4 address, if any. */
 function embeddedV4(ip) {
   const w = expandV6(ip);
-  const zeros = (n) => w.slice(0, n).every((x) => x === 0);
-  if (zeros(5) && w[5] === 0xffff) return v4FromWords(w[6], w[7]); // ::ffff:a.b.c.d
-  if (zeros(6) && (w[6] || w[7])) return v4FromWords(w[6], w[7]); // ::a.b.c.d (deprecated)
-  if (w[0] === 0x64 && w[1] === 0xff9b && w.slice(2, 6).every((x) => x === 0)) return v4FromWords(w[6], w[7]); // NAT64
-  if (w[0] === 0x2002) return v4FromWords(w[1], w[2]); // 6to4
+  const zeros = (a, b) => w.slice(a, b).every((x) => x === 0);
+  // `translated`: the IPv6 address is only a wrapper, so the IPv4 address alone decides.
+  if (zeros(0, 5) && w[5] === 0xffff) return { v4: v4FromWords(w[6], w[7]), translated: true }; // ::ffff:a.b.c.d
+  if (w[0] === 0x64 && w[1] === 0xff9b && zeros(2, 6)) return { v4: v4FromWords(w[6], w[7]), translated: true }; // 64:ff9b::/96
+  // 6to4 is inside 2000::/3: refuse a private IPv4 tail, then apply the IPv6 rules as well.
+  if (w[0] === 0x2002) return { v4: v4FromWords(w[1], w[2]), translated: false };
   return null;
 }
 
@@ -86,9 +96,12 @@ function isBlockedAddress(ip) {
   const family = net.isIP(ip);
   if (family === 4) return blockList.check(ip, 'ipv4');
   if (family === 6) {
-    const v4 = embeddedV4(ip);
-    if (v4 && blockList.check(v4, 'ipv4')) return true;
-    return blockList.check(ip, 'ipv6');
+    const emb = embeddedV4(ip);
+    if (emb && blockList.check(emb.v4, 'ipv4')) return true;
+    if (emb?.translated) return false;
+    const addr = ip.split('%')[0];
+    if (!globalUnicast.check(addr, 'ipv6')) return true;
+    return blockList.check(addr, 'ipv6');
   }
   return true; // not an IP address at all: refuse rather than guess
 }

@@ -76,6 +76,38 @@ describe('yt-dlp binary', () => {
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
 
+  test('a bundled yt-dlp whose interpreter is missing is not used (npm 10 runs the download; python3 may be absent)', async () => {
+    const { deps } = await import('../src/services/deps.js');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ytdlp-bundled-'));
+    const bundled = path.join(dir, 'yt-dlp');
+    fs.writeFileSync(bundled, '#!/usr/bin/env python3\nprint(1)\n', { mode: 0o755 });
+    try {
+      assert.equal(deps.resolveYtDlpPath({ env: { PATH: nodeOnlyPath }, bundledPath: bundled }), null);
+      const withPy = fs.mkdtempSync(path.join(os.tmpdir(), 'py-'));
+      fs.writeFileSync(path.join(withPy, 'python3'), '#!/bin/sh\n', { mode: 0o755 });
+      assert.equal(deps.resolveYtDlpPath({ env: { PATH: withPy }, bundledPath: bundled }), bundled);
+      fs.rmSync(withPy, { recursive: true, force: true });
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  test('yt-dlp-exec is an optional dependency, so a failed binary download does not fail the install', () => {
+    const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    assert.ok(pkg.optionalDependencies?.['yt-dlp-exec'], 'yt-dlp-exec should be in optionalDependencies');
+    assert.equal(pkg.dependencies['yt-dlp-exec'], undefined);
+  });
+
+  test('without the yt-dlp-exec package, a yt-dlp on PATH still runs (same arguments and JSON parsing)', async () => {
+    const { deps } = await import('../src/services/deps.js');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ytdlp-run-'));
+    const fake = path.join(dir, 'yt-dlp');
+    fs.writeFileSync(fake, '#!/bin/sh\nprintf \'{"args":"%s"}\' "$*"\n', { mode: 0o755 });
+    try {
+      const run = deps.spawnRunner(fake);
+      const out = await run('https://example.com/v', { dumpSingleJson: true, noWarnings: true, userAgent: 'ua x', playlistEnd: 3, skipDownload: false });
+      assert.deepEqual(out, { args: 'https://example.com/v --dump-single-json --no-warnings --user-agent ua x --playlist-end 3 --no-skip-download' });
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  });
+
   test('doctor reports yt-dlp status', () => {
     const r = cli(['doctor'], { env: { PATH: nodeOnlyPath, VIDILEARN_YTDLP_PATH: '' } });
     assert.match(r.out, /yt-dlp.*(MISSING|not found)/i, r.out);

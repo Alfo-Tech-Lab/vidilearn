@@ -6,11 +6,15 @@
 // - better-sqlite3 builds or downloads its native binding in `install` (required);
 // - yt-dlp-exec downloads the yt-dlp binary in `postinstall` (YouTube subtitles, playlists,
 //   channels, search). vidilearn does not need that download: it also uses a yt-dlp found on
-//   PATH or set with VIDILEARN_YTDLP_PATH.
+//   PATH or set with VIDILEARN_YTDLP_PATH. It is an optional dependency because that postinstall
+//   can fail (npm 10, global install: `npx bin-version-check-cli` not found), and a failed
+//   optional dependency does not fail the install. Its download is a Python zipapp, used only
+//   when python3 is available.
 // onnxruntime-node's postinstall only fetches optional CUDA libraries on Linux x64, and
 // protobufjs's only prints a version warning, so neither is needed.
 
 import fs from 'node:fs';
+import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { USER_AGENT } from './useragent.js';
@@ -61,6 +65,25 @@ function bundledYtDlpPath() {
   } catch { return null; }
 }
 
+// yt-dlp-exec downloads the zipapp build, a Python script (`#!/usr/bin/env python3`). Running it
+// without that interpreter fails with a bare "env: 'python3': No such file or directory".
+function interpreterAvailable(file, env) {
+  let head = '';
+  try {
+    const fd = fs.openSync(file, 'r');
+    const buf = Buffer.alloc(128);
+    const n = fs.readSync(fd, buf, 0, 128, 0);
+    fs.closeSync(fd);
+    head = buf.subarray(0, n).toString('latin1');
+  } catch { return false; }
+  if (!head.startsWith('#!')) return true; // a native binary
+  const parts = head.slice(2).split('\n')[0].trim().split(/\s+/);
+  const interp = path.basename(parts[0]) === 'env' ? parts[1] : parts[0];
+  if (!interp) return false;
+  if (path.isAbsolute(interp)) return isExecutable(interp);
+  return String(env.PATH || '').split(path.delimiter).filter(Boolean).some((dir) => isExecutable(path.join(dir, interp)));
+}
+
 /**
  * Find a yt-dlp binary: VIDILEARN_YTDLP_PATH, then the one yt-dlp-exec downloads (if its
  * postinstall ran), then `yt-dlp` on PATH. Returns null when none exists.
@@ -71,7 +94,7 @@ function resolveYtDlpPath({ env = process.env, bundledPath = bundledYtDlpPath() 
     if (!isExecutable(explicit)) throw new DependencyError(`VIDILEARN_YTDLP_PATH is set to ${explicit}, which does not exist or is not executable.`, YTDLP_FIX);
     return explicit;
   }
-  if (bundledPath && isExecutable(bundledPath)) return bundledPath;
+  if (bundledPath && isExecutable(bundledPath) && interpreterAvailable(bundledPath, env)) return bundledPath;
   const names = process.platform === 'win32' ? ['yt-dlp.exe', 'yt-dlp'] : ['yt-dlp'];
   for (const dir of String(env.PATH || '').split(path.delimiter).filter(Boolean)) {
     for (const name of names) {
@@ -82,15 +105,46 @@ function resolveYtDlpPath({ env = process.env, bundledPath = bundledYtDlpPath() 
   return null;
 }
 
+// Used when the optional yt-dlp-exec package is not installed: the same call shape and argument
+// rules as yt-dlp-exec (dargs defaults: camelCase -> --kebab-case, true -> --flag,
+// false -> --no-flag, arrays repeat), with JSON output parsed.
+function toArgs(url, flags = {}) {
+  const args = [url];
+  for (const [key, value] of Object.entries(flags)) {
+    if (value === undefined || value === null) continue;
+    const name = `--${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+    for (const v of Array.isArray(value) ? value : [value]) {
+      if (v === true) args.push(name);
+      else if (v === false) args.push(`--no-${name.slice(2)}`);
+      else args.push(name, String(v));
+    }
+  }
+  return args.filter(Boolean);
+}
+
+function spawnRunner(binary) {
+  return (url, flags, opts = {}) => new Promise((resolve, reject) => {
+    execFile(binary, toArgs(url, flags), { maxBuffer: 256 * 1024 * 1024, ...opts }, (err, stdout, stderr) => {
+      if (err) { err.message = `${err.message}${stderr ? `\n${stderr}` : ''}`; return reject(err); }
+      const out = String(stdout);
+      resolve(out.startsWith('{') ? JSON.parse(out) : out);
+    });
+  });
+}
+
 let ytDlpCache = null;
 /** yt-dlp-exec bound to the resolved binary; throws one clear error when there is none. */
 async function getYtDlp() {
   const binary = resolveYtDlpPath();
   if (!binary) throw new DependencyError('yt-dlp is not installed (needed for YouTube subtitles, playlists, channels and search).', YTDLP_FIX);
   if (ytDlpCache?.binary === binary) return ytDlpCache.run;
-  const mod = await import('yt-dlp-exec');
-  const create = mod.create || mod.default?.create;
-  const raw = create(binary);
+  let raw;
+  try {
+    const mod = await import('yt-dlp-exec');
+    raw = (mod.create || mod.default?.create)(binary);
+  } catch {
+    raw = spawnRunner(binary); // optional package not installed
+  }
   // Every yt-dlp call identifies itself honestly; certificate checks stay on (yt-dlp's default).
   const run = (url, flags = {}, opts) => raw(url, { userAgent: USER_AGENT, ...flags }, opts);
   ytDlpCache = { binary, run };
@@ -124,4 +178,4 @@ async function checkAll() {
   return results;
 }
 
-export const deps = { resolveYtDlpPath, getYtDlp, checkAll, isNativeBindingError, nativeBindingError };
+export const deps = { resolveYtDlpPath, getYtDlp, spawnRunner, checkAll, isNativeBindingError, nativeBindingError };

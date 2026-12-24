@@ -362,6 +362,7 @@ Run `vidilearn <command> --help` for every option. Global flags: `--json`, `--de
 - **Local only.** Documents, embeddings and indexes stay in a SQLite file on your disk. No API keys and no remote telemetry.
 - **Path safety.** Local ingestion reads only inside the allowed folders (`VIDILEARN_ALLOWED_ROOTS`, default: current folder and home), resolves symlinks before checking, refuses hidden folders and credential files (`id_*`, `*.pem`, `*.key`, `credentials.json`, `service-account*.json`, …), and answers the same way for missing and forbidden paths.
 - **No requests to private networks.** Web pages, feeds and the Playwright fallback refuse loopback, private, link-local (including the cloud metadata address 169.254.169.254), unique-local IPv6 and other reserved addresses. The address is checked at connection time, so DNS rebinding does not get around it, and every redirect is checked again. Browser sub-requests go through the same check. Downloads are capped at 10 MB and 5 redirects. Set `VIDILEARN_ALLOW_PRIVATE_URLS=1` to ingest an intranet page on purpose.
+- **Honest requests.** Web, feed, oEmbed and yt-dlp requests identify themselves as `vidilearn/<version> (+https://github.com/Alfo-Tech-Lab/vidilearn)`, and TLS certificates are always verified.
 - **Bounded load.** The reranker runs one query at a time by default; other queries return fused results instead of queueing, so latency stays bounded under concurrency.
 
 Please report vulnerabilities as described in [SECURITY.md](https://github.com/Alfo-Tech-Lab/vidilearn/blob/main/SECURITY.md).

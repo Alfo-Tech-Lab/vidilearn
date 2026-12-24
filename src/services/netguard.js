@@ -19,6 +19,7 @@ import net from 'node:net';
 import dns from 'node:dns';
 import http from 'node:http';
 import https from 'node:https';
+import { USER_AGENT } from './useragent.js';
 
 const V4_RANGES = [
   ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16],
@@ -159,7 +160,7 @@ async function guardedFetch(input, options = {}) {
         url: current,
         method: options.method || 'GET',
         data: options.data,
-        headers: options.headers,
+        headers: { 'User-Agent': USER_AGENT, ...options.headers },
         timeout: options.timeout ?? 10000,
         responseType: options.responseType,
         maxRedirects: 0,

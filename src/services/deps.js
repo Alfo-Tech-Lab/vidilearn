@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { USER_AGENT } from './useragent.js';
 
 const require = createRequire(import.meta.url);
 
@@ -89,7 +90,9 @@ async function getYtDlp() {
   if (ytDlpCache?.binary === binary) return ytDlpCache.run;
   const mod = await import('yt-dlp-exec');
   const create = mod.create || mod.default?.create;
-  const run = create(binary);
+  const raw = create(binary);
+  // Every yt-dlp call identifies itself honestly; certificate checks stay on (yt-dlp's default).
+  const run = (url, flags = {}, opts) => raw(url, { userAgent: USER_AGENT, ...flags }, opts);
   ytDlpCache = { binary, run };
   return run;
 }

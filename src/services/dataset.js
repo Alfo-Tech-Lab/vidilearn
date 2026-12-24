@@ -13,7 +13,6 @@ export const datasetService = {
       playlistData = await (await deps.getYtDlp())(channelUrl, {
         dumpSingleJson: true,
         flatPlaylist: true,
-        noCheckCertificates: true,
         noWarnings: true,
         playlistEnd: options.limit || 5
       });

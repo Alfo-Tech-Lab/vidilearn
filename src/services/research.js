@@ -24,7 +24,6 @@ export const researchService = {
     const searchResults = await (await deps.getYtDlp())(searchUrl, {
       dumpSingleJson: true,
       flatPlaylist: true,
-      noCheckCertificates: true,
       noWarnings: true
     });
 

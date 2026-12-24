@@ -1,5 +1,6 @@
 import { YoutubeTranscript } from 'youtube-transcript';
 import axios from 'axios';
+import { USER_AGENT } from '../services/useragent.js';
 
 // yt-dlp-exec is optional at runtime: its postinstall binary download can fail silently (or be
 // blocked by npm's install-script policy). Load it lazily and fall back to YouTube oEmbed.
@@ -44,6 +45,7 @@ export const youtubeExtractor = {
   async getOEmbedMetadata(url, cause) {
     const res = await axios.get('https://www.youtube.com/oembed', {
       params: { url, format: 'json' },
+      headers: { 'User-Agent': USER_AGENT },
       timeout: 10000
     }).catch((err) => {
       throw new Error(`metadata unavailable (yt-dlp: ${cause?.message || 'n/a'}; oEmbed: ${err.message})`);
@@ -65,9 +67,7 @@ export const youtubeExtractor = {
     const ytDlp = await getYtDlp();
     const data = await ytDlp(url, {
       dumpSingleJson: true,
-      noCheckCertificates: true,
-      noWarnings: true,
-      addHeader: ['referer:youtube.com', 'user-agent:googlebot']
+      noWarnings: true
     });
 
     return {
@@ -126,7 +126,6 @@ export const youtubeExtractor = {
       const data = await ytDlp(url, {
         dumpSingleJson: true,
         flatPlaylist: true,
-        noCheckCertificates: true,
         noWarnings: true
       });
 

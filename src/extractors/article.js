@@ -9,12 +9,8 @@ export const articleExtractor = {
     try {
       // netGuard refuses loopback/private/reserved targets, re-checks every redirect, checks the
       // DNS answer at connection time and caps the response size (SSRF protection).
-      const response = await netGuard.fetch(url, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-        },
-        timeout: 10000
-      });
+      // netGuard sends the honest vidilearn User-Agent.
+      const response = await netGuard.fetch(url, { timeout: 10000 });
 
       const [{ JSDOM }, { Readability }] = await Promise.all([import('jsdom'), import('@mozilla/readability')]);
       const dom = new JSDOM(response.data, { url: response.finalUrl || url });

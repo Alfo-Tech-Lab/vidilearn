@@ -19,6 +19,10 @@ Measures the velocity of the local embedding tokenizer and vector layer.
 * **Command**: `vidilearn benchmark`
 * **Output**: Embedding throughput (chunks/min), embedding and search latency, process RSS (current and peak) and, separately, JS heap used.
 
+### B2. Retrieval evaluation (`evaluate`)
+For each query in a ground-truth file, finds the rank of the first result whose title contains `expected_document` and reports Hit@1, Hit@5, Hit@10 and MRR@10 with the number of queries. The default file is a 3-query sample in the repo; pass your own for meaningful numbers.
+* **Command**: `vidilearn evaluate [--ground-truth <file>]`
+
 ### C. RAG check (`rag-test`, deprecated)
 Checks 3 fixed queries: a query passes when the expected document is in the top 3 and the top chunk contains an expected keyword. Prints a pass rate (not precision) and exits 1 if any query fails. The default queries are about specific videos, so they fail unless those are ingested. To be replaced by a proper evaluation.
 * **Command**: `vidilearn rag-test [--ground-truth <file>]`

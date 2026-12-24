@@ -832,67 +832,13 @@ program
 
 program
   .command('evaluate')
-  .description('Run evaluation of retrieval precision, recall, false positive rates, and cross-domain leakage metrics')
-  .action(async () => {
-    const spinner = ora('Evaluating retrieval metrics...').start();
+  .description('Retrieval metrics (Hit@1/5/10, MRR@10) over a ground-truth file of queries and expected documents')
+  .option('--ground-truth <file>', 'JSON file of {query, expected_document}; default: the 3-query sample in the repo')
+  .action(async (options) => {
     try {
-      const gtPath = path.join(process.cwd(), 'datasets/ground_truth/rag_ground_truth.json');
-      if (!fs.existsSync(gtPath)) {
-        spinner.fail('Ground truth dataset not found.');
-        process.exitCode = 1;
-        return;
-      }
-      
-      const testSuite = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
-      let top5Hits = 0;
-      let top10Hits = 0;
-      let falsePositives = 0;
-      let leakageHits = 0;
-
-      for (let testCase of testSuite) {
-        const queryEmbedArr = await embeddingService.embed(testCase.query);
-        const results = await dbService.search(testCase.query, queryEmbedArr[0].embedding, 10);
-        
-        // Precision@5 Check
-        const top5 = results.slice(0, 5);
-        if (top5.some(r => r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()))) {
-          top5Hits++;
-        }
-
-        // Recall@10 Check
-        if (results.some(r => r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()))) {
-          top10Hits++;
-        }
-
-        // False Positive check: irrelevant results with score above 0.15 threshold
-        results.forEach(r => {
-          if (!r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()) && r.score > 0.15) {
-            falsePositives++;
-          }
-        });
-
-        // Cross-domain leakage: query from domain gets different domain document
-        const firstHit = results[0];
-        if (firstHit && !firstHit.title.toLowerCase().includes(testCase.expected_document.toLowerCase())) {
-          leakageHits++;
-        }
-      }
-
-      const precisionAt5 = (top5Hits / testSuite.length);
-      const recallAt10 = (top10Hits / testSuite.length);
-      const fpr = falsePositives / (testSuite.length * 10);
-      const leakage = (leakageHits / testSuite.length) * 100;
-
-      spinner.succeed('Evaluation complete.');
-
-      console.log(chalk.bold('\n=== VIDILEARN RETRIEVAL PRECISION METRICS ==='));
-      console.log(`Precision@5          : ${precisionAt5.toFixed(2)}`);
-      console.log(`Recall@10            : ${recallAt10.toFixed(2)}`);
-      console.log(`False Positive Rate  : ${fpr.toFixed(2)}`);
-      console.log(`Cross-Domain Leakage : ${leakage.toFixed(0)}%`);
-      console.log('=============================================\n');
+      await testingService.runEvaluate({ groundTruth: options.groundTruth });
     } catch (e) {
-      spinner.fail(`Evaluation failed: ${e.message}`);
+      console.error(chalk.red(`Evaluation failed: ${e.message}`));
       process.exitCode = 1;
     }
   });

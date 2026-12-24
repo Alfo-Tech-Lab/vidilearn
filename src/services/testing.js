@@ -9,7 +9,59 @@ import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
 import chalk from 'chalk';
 
+// Ground truth for `evaluate` and `rag-test`: a file given by the user, else the sample file in the
+// repo (resolved from this module, so it works from any folder; it is not in the npm package).
+// Returns the parsed array, or null after printing a clear error.
+function loadGroundTruth(file) {
+  const gtPath = file ? path.resolve(file) : fileURLToPath(new URL('../../datasets/ground_truth/rag_ground_truth.json', import.meta.url));
+  if (!fs.existsSync(gtPath)) {
+    console.error(chalk.red(`Ground truth file not found: ${gtPath}`));
+    console.error('Pass one with --ground-truth <file> (a JSON array of {query, expected_document, expected_keywords}).');
+    process.exitCode = 1;
+    return null;
+  }
+  const cases = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
+  if (!Array.isArray(cases) || cases.length === 0) {
+    console.error(chalk.red(`Ground truth file is not a non-empty JSON array: ${gtPath}`));
+    process.exitCode = 1;
+    return null;
+  }
+  return { gtPath, cases, isDefault: !file };
+}
+
 export const testingService = {
+  /**
+   * Retrieval metrics over a ground truth: for each query, the rank of the first result whose
+   * title contains expected_document. Hit@k = share of queries with that rank <= k; MRR@10 = mean
+   * of 1/rank (0 when not in the top 10).
+   */
+  async runEvaluate({ groundTruth } = {}) {
+    const gt = loadGroundTruth(groundTruth);
+    if (!gt) return null;
+    if (gt.isDefault) console.warn(chalk.yellow(`Using the 3-query sample ground truth (${gt.gtPath}); its documents are specific videos, so expect 0 unless you ingested them. Pass --ground-truth for your own.`));
+    const ranks = [];
+    for (const c of gt.cases) {
+      const emb = await embeddingService.embed(c.query);
+      const results = await dbService.search(c.query, emb[0].embedding, 10);
+      const want = String(c.expected_document).toLowerCase();
+      const i = results.findIndex(r => String(r.title || '').toLowerCase().includes(want));
+      ranks.push(i >= 0 ? i + 1 : null);
+    }
+    const n = ranks.length;
+    const hit = (k) => ranks.filter(r => r !== null && r <= k).length / n;
+    const metrics = { queries: n, hit1: hit(1), hit5: hit(5), hit10: hit(10), mrr10: ranks.reduce((s, r) => s + (r ? 1 / r : 0), 0) / n };
+    console.log(chalk.bold('\n=== VIDILEARN RETRIEVAL EVALUATION ==='));
+    console.log(`Ground truth : ${gt.gtPath}`);
+    console.log(`Queries      : ${n}`);
+    console.log(`Hit@1        : ${metrics.hit1.toFixed(2)}`);
+    console.log(`Hit@5        : ${metrics.hit5.toFixed(2)}`);
+    console.log(`Hit@10       : ${metrics.hit10.toFixed(2)}`);
+    console.log(`MRR@10       : ${metrics.mrr10.toFixed(2)}`);
+    console.log('A hit is a result whose title contains expected_document.');
+    console.log('======================================\n');
+    return metrics;
+  },
+
   // 1. Mass testing suite
   async runTestSuite(datasetDir) {
     if (!fs.existsSync(datasetDir)) {
@@ -198,20 +250,12 @@ export const testingService = {
   // Returns { passed, total } and sets process.exitCode = 1 when any query fails.
   async runRagPipelineTest({ groundTruth } = {}) {
     console.warn(chalk.yellow('rag-test is deprecated: it checks 3 fixed queries against videos you may not have ingested. It will be replaced by a proper evaluation; use `vidilearn evaluate` for retrieval metrics.'));
-    // Resolved from the package, not the current folder, so it works from anywhere. The default
-    // file lives in the repo (it is not in the npm package); pass --ground-truth to use your own.
-    const gtPath = groundTruth
-      ? path.resolve(groundTruth)
-      : fileURLToPath(new URL('../../datasets/ground_truth/rag_ground_truth.json', import.meta.url));
-    if (!fs.existsSync(gtPath)) {
-      console.error(chalk.red(`Ground truth file not found: ${gtPath}`));
-      console.error('Pass one with --ground-truth <file> (a JSON array of {query, expected_document, expected_keywords}).');
-      process.exitCode = 1;
-      return { passed: 0, total: 0 };
-    }
+    const gt = loadGroundTruth(groundTruth);
+    if (!gt) return { passed: 0, total: 0 };
+    const gtPath = gt.gtPath;
     console.log(`Ground truth: ${gtPath}`);
 
-    const testSuite = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
+    const testSuite = gt.cases;
     let totalPassed = 0;
 
     console.log(`\nEvaluating ${testSuite.length} Ground Truth queries...`);

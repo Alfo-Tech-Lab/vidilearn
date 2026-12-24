@@ -1072,9 +1072,17 @@ program
 
 program
   .command('mcp-server')
-  .description('Start MCP server (stdio)')
-  .action(async () => {
-    await startMcpServer();
+  .description('Start the MCP server (stdio; --http for Streamable HTTP with a bearer token)')
+  .option('--http', 'Serve Streamable HTTP at /mcp instead of stdio')
+  .option('--host <host>', 'HTTP bind address (default 127.0.0.1, or VIDILEARN_MCP_HOST)')
+  .option('--port <port>', 'HTTP port (default 8765, or VIDILEARN_MCP_PORT; 0 picks a free port)')
+  .action(async (options) => {
+    if (options.http) {
+      const { runMcpHttpServer } = await import('../src/services/mcpHttp.js');
+      await runMcpHttpServer({ host: options.host, port: options.port });
+    } else {
+      await startMcpServer();
+    }
   });
 
 // One place for errors no command handled itself: print the message (with its fix, for a missing

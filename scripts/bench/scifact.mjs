@@ -71,13 +71,17 @@ async function main() {
   const WORK = arg('work');
   const OUT = arg('out');
   if (!DATA || !WORK || !OUT) {
-    console.error('usage: scifact.mjs --data <dir> --work <dir> --out <file.json> [--ingest] [--rerank 1|0] [--code <dir>] [--label <name>]');
+    console.error('usage: scifact.mjs --data <dir> --work <dir> --out <file.json> [--ingest] [--rerank 1|0] [--limit 100] [--code <dir>] [--label <name>]');
     process.exit(2);
   }
   const CODE = path.resolve(arg('code', path.join(import.meta.dirname, '..', '..')));
   const RERANK = String(arg('rerank', '1'));
   const LABEL = arg('label', RERANK === '1' ? 'default' : 'no_rerank');
   const INGEST = arg('ingest', false) === true;
+  // limit is passed to dbService.search. It also sets the reranker pool (min(fused, max(limit, 10), 20)
+  // in db.js), so quality and latency must always be reported for the same limit.
+  const LIMIT = Number(arg('limit', '100'));
+  if (!Number.isInteger(LIMIT) || LIMIT < 1) throw new Error('--limit must be a positive integer');
 
   process.env.VIDILEARN_HOME = path.resolve(WORK, 'home');
   process.env.VIDILEARN_RERANK = RERANK;
@@ -128,16 +132,17 @@ async function main() {
   await embeddingService.embed('warm up', null, { chunk: false });
   if (RERANK === '1') await rerankerService.init();
   const statsBefore = { ...(rerankerService.stats || {}) };
-  const run = {}; const embMs = []; const searchMs = []; const e2eMs = [];
+  const run = {}; const embMs = []; const searchMs = []; const e2eMs = []; const timings = {};
   for (let i = 0; i < queries.length; i++) {
     const q = queries[i];
     searchCache.clear();
     const t0 = performance.now();
     const emb = await embeddingService.embed(q.text, null, { chunk: false });
     const t1 = performance.now();
-    const hits = await dbService.search(q.text, emb[0].embedding, 100);
+    const hits = await dbService.search(q.text, emb[0].embedding, LIMIT);
     const t2 = performance.now();
     embMs.push(t1 - t0); searchMs.push(t2 - t1); e2eMs.push(t2 - t0);
+    timings[String(q._id)] = { embed_ms: Number((t1 - t0).toFixed(2)), search_ms: Number((t2 - t1).toFixed(2)), end_to_end_ms: Number((t2 - t0).toFixed(2)), hits: hits.length };
     const seen = new Set(); const ranked = [];
     for (const h of hits) { const id = String(h.url).replace(/^beir:/, ''); if (!seen.has(id)) { seen.add(id); ranked.push(id); } }
     run[String(q._id)] = ranked;
@@ -162,7 +167,7 @@ async function main() {
     valid,
     date: new Date().toISOString(),
     code: { path: CODE === path.resolve(import.meta.dirname, '..', '..') ? '<repo>' : '<other>', commit: git(CODE, 'rev-parse', 'HEAD'), dirty: Boolean(git(CODE, 'status', '--porcelain', '--untracked-files=no')) },
-    config: { VIDILEARN_RERANK: RERANK, rerank_model: process.env.VIDILEARN_RERANK_MODEL || 'default', rerank_dtype: process.env.VIDILEARN_RERANK_DTYPE || 'default' },
+    config: { limit: LIMIT, VIDILEARN_RERANK: RERANK, rerank_model: process.env.VIDILEARN_RERANK_MODEL || 'default', rerank_dtype: process.env.VIDILEARN_RERANK_DTYPE || 'default', rerank_slow_ms: process.env.VIDILEARN_RERANK_SLOW_MS || 'default (1200)' },
     machine: { cpu: cpus[0]?.model, logical_cores: cpus.length, ram_gb: Number((os.totalmem() / 2 ** 30).toFixed(1)), node: process.version, platform: `${os.platform()} ${os.release()}`, loadavg_at_end: os.loadavg().map((x) => Number(x.toFixed(2))) },
     dataset: { name: 'BEIR SciFact (test split)', docs: dbDocs, chunks: dbChunks, queries: queries.length, sha256: { corpus: sha256(files.corpus), queries: sha256(files.queries), qrels: sha256(files.qrels) } },
     ingest,
@@ -170,11 +175,12 @@ async function main() {
     latency_ms: { query_embed: stats(embMs), search: stats(searchMs), end_to_end: stats(e2eMs) },
     reranker,
     per_query: metrics.per_query,
+    per_query_timings_ms: timings,
     run,
   };
   fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
-  console.log(JSON.stringify({ label: out.label, valid, metrics: out.metrics, latency_p50_ms: out.latency_ms.end_to_end.p50, reranker, ingest }, null, 2));
+  console.log(JSON.stringify({ label: out.label, limit: LIMIT, valid, metrics: out.metrics, latency_p50_ms: out.latency_ms.end_to_end.p50, reranker, ingest }, null, 2));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

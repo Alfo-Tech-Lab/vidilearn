@@ -10,6 +10,7 @@ node scripts/bench/scifact.mjs --data /path/to/data/scifact --work /path/to/work
      --out result.json --ingest --rerank 1               # ingest, then score with the reranker
 node scripts/bench/scifact.mjs --data /path/to/data/scifact --work /path/to/work \
      --out result_no_rerank.json --rerank 0              # same database, reranker off
+# add --limit 10 (or any value; default 100) to set how many results each query asks for
 node scripts/bench/compare.mjs baseline.json candidate.json   # paired difference with 95% CIs
 ```
 
@@ -19,31 +20,36 @@ Scoring follows BEIR / pytrec_eval (nDCG@10 with gain 2^rel − 1, Recall@k, MRR
 
 ## Machine
 
-Intel Core i5-5300U (2 cores, 4 threads), 7.6 GB RAM, no GPU, Linux 7.3.8, Node.js 26.15.0. Measured 2026-12-24. A browser was open during the runs (about 15% CPU); load average at the end of each run was 1.7 to 2.3.
+Intel Core i5-5300U (2 cores, 4 threads), 7.6 GB RAM, no GPU, Linux 7.3.8, Node.js 26.15.0. Measured 2026-12-24, one run at a time. Chrome stayed open with no page of ours loaded; sampled every 15 s during the runs it used 5 to 7% CPU on average; load average at the end of each run was 2.1 to 2.3 (`machine.loadavg_at_end` in each file).
 
-## Retrieval quality: BEIR SciFact (test split)
+## Why `limit` matters
 
-5,183 documents, 24,404 chunks, 300 queries. Embeddings `Xenova/all-MiniLM-L6-v2`; reranker `Xenova/ms-marco-MiniLM-L-6-v2` (fp32), top 20 candidates.
+`dbService.search(query, embedding, limit)` reranks `min(fused, max(limit, 10), 20)` candidates (`src/services/db.js`), and SciFact documents are split into several chunks, so a larger `limit` gives the reranker more candidates and lets Recall reach further. Quality must therefore be reported with its `limit`, and latency from the same run. Earlier README figures paired `limit=100` quality (nDCG@10 0.714) with `limit=10` latency (440 ms); this page corrects that.
 
-| Configuration | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | Valid | Raw |
-|:---|---:|---:|---:|---:|:---:|:---|
-| Default (hybrid + reranker) | **0.7138** | 0.8494 | 0.9353 | 0.6798 | yes: 300 reranked, 0 shed, 0 bypassed | [scifact_head_default.json](benchmarks/raw/scifact_head_default.json) |
-| `VIDILEARN_RERANK=0` (hybrid only) | 0.6880 | 0.8360 | 0.9353 | 0.6505 | yes | [scifact_head_no_rerank.json](benchmarks/raw/scifact_head_no_rerank.json) |
+## Retrieval quality and latency: BEIR SciFact (test split)
+
+5,183 documents, 24,404 chunks, 300 queries. Embeddings `Xenova/all-MiniLM-L6-v2`; reranker `Xenova/ms-marco-MiniLM-L-6-v2` (fp32). Latency is per query, end to end (query embedding + search + reranking), warm models, cache cleared before each query; per-query timings are in `per_query_timings_ms`.
+
+| Configuration | `limit` | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | p50 / p95 | Reranked / shed / bypassed | Raw |
+|:---|:---:|---:|---:|---:|---:|---:|:---|:---|
+| Default (hybrid + reranker) | 10 | 0.6876 | 0.7860 | n/a ¹ | 0.6660 | 429 / 586 ms | 300 / 0 / 0 | [json](benchmarks/raw/scifact_head_default_limit10.json) |
+| `VIDILEARN_RERANK=0` | 10 | 0.6732 | 0.7860 | n/a ¹ | 0.6468 | 36 / 51 ms | – | [json](benchmarks/raw/scifact_head_no_rerank_limit10.json) |
+| Default, `VIDILEARN_RERANK_SLOW_MS=60000` ² | 100 | **0.7138** | 0.8494 | 0.9353 | 0.6798 | 976 / 1,398 ms | 300 / 0 / 0 | [json](benchmarks/raw/scifact_head_default_limit100.json) |
+| `VIDILEARN_RERANK=0` | 100 | 0.6880 | 0.8360 | 0.9353 | 0.6505 | 74 / 97 ms | – | [json](benchmarks/raw/scifact_head_no_rerank_limit100.json) |
+
+¹ With 10 results, Recall@100 equals Recall@10.
+
+² **Breaker finding.** The reranker's circuit breaker counts a rerank slower than `VIDILEARN_RERANK_SLOW_MS` (default 1,200 ms) as a failure and turns reranking off for 30 s after three in a row. At `limit=100`, 27 of 300 queries took over 1.2 s on this CPU. With the default threshold the breaker opened and 194 of 300 queries skipped reranking: nDCG@10 0.6817, an invalid run ([json](benchmarks/raw/scifact_head_default_limit100_INVALID_breaker_open.json)). The valid `limit=100` row was therefore measured with the threshold raised; search code was not changed. At `limit=10` no query took over 1.2 s and the default threshold was used.
 
 For reference, the published BM25 baseline for SciFact is nDCG@10 0.665 (BEIR paper); not re-measured here.
-
-## Latency (same runs, per query, warm models, cache cleared before each query)
-
-| Configuration | Query embedding p50 | Search p50 / p95 | End to end p50 / p95 |
-|:---|---:|---:|---:|
-| Default (reranker) | 10.7 ms | 927 / 1,342 ms | **938 / 1,359 ms** |
-| `VIDILEARN_RERANK=0` | 10.5 ms | 66 / 82 ms | **76 / 98 ms** |
 
 ## Ingest
 
 SciFact through `ingestionService.storeDocument` (the path `vidilearn ingest` uses): 5,183 documents, 24,404 chunks in 1,036 s, that is 5.0 documents/s or 23.6 chunks/s; peak RSS 640 MB. Source: `ingest` in [scifact_head_default.json](benchmarks/raw/scifact_head_default.json).
 
-## 3.1.0 (Phase 1) against 3.0.1 code (`5ae8ef1`)
+## 3.1.0 (Phase 1) against 3.0.1 code (`5ae8ef1`), `limit=100`
+
+"3.1.0" here is commit 139d74f; the `limit` runs above used b1eeadd plus the uncommitted `--limit` option in the benchmark script, and no search, storage, embedding or reranker file changed between them (`git diff 139d74f b1eeadd` on those files is empty; the later yt-dlp commit does not touch them either). These four runs were made earlier the same day, before `--limit` existed (the script then always used `limit=100`), with the default breaker threshold; none of them hit the breaker (all 300 reranked, 0 bypassed).
 
 Both versions were scored on copies of the same database. That is fair because the code that decides what is stored did not change: `chunkText`, `embedBatch`, `embedChunks`, `storeDocument`, `saveChunksToDb`, `writeDocument`, `insertChunk`, `insertDocument`, `hashText` and `normalizeVector` are byte-identical in both versions, and ingesting the first 50 SciFact documents with each version stored the same 236 chunks with identical text, hashes and vectors ([ingest_sample_base.json](benchmarks/raw/ingest_sample_base.json), [ingest_sample_head.json](benchmarks/raw/ingest_sample_head.json)).
 
@@ -62,9 +68,11 @@ Latency, end to end p50 / p95: default 910 / 1,341 ms (5ae8ef1) and 938 / 1,359 
 
 - Ollama answer mode (`ask --ollama`, `fuse --ollama`): no Ollama server on this machine.
 - Corpora other than SciFact, and throughput under concurrent load, for 3.1.0.
-- `VIDILEARN_RERANK_DTYPE=q8` speed.
+- `VIDILEARN_RERANK_DTYPE=q8` quality and speed.
+- `limit=5` (the CLI and MCP default); it reranks the same 10 candidates as `limit=10`.
+- Startup time, memory and MCP timings.
 - Any GPU.
 
 ## Earlier figures
 
-Earlier README figures (for example 440 ms p50 with the reranker and 38 ms without at 5k documents) came from scripts outside this repo, on a different day and corpus build, and are not reproduced here. On this machine on 2026-12-24 the same SciFact runs measured 938 ms and 76 ms.
+The README published with 3.0.0 paired `limit=100` quality with `limit=10` latency and listed figures from scripts outside this repo (NFCorpus, 1k and 51.8k-document corpora, concurrency, startup, memory, MCP timings, the 2.0.3 comparison). Those are removed from the README; only numbers on this page, each with its raw JSON, are published.

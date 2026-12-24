@@ -4,13 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ## [3.1.0] - unreleased (draft)
 
-Security, install and honesty release from the Phase 1 audit. Everything that worked without an API key still does. Search results are unchanged: on BEIR SciFact all 300 queries return the same ranked lists as 3.0.1 (nDCG@10 0.7138, Recall@100 0.9353; `docs/BENCHMARKS.md`).
+Security, install and honesty release from the Phase 1 audit. Everything that worked without an API key still does. Search results are unchanged: on BEIR SciFact at `limit=100` all 300 queries return the same ranked lists as 3.0.1 (`docs/BENCHMARKS.md`).
+
+### Correction: benchmark figures
+- **The 3.0.x README paired quality and latency from different settings.** nDCG@10 0.714 was measured with `limit=100`; the 440 ms latency next to it was measured with `limit=10`. `limit` also sets how many candidates the reranker re-scores, so quality depends on it. Measured again with `scripts/bench/scifact.mjs`, each pair from the same run (i5-5300U, no GPU):
+  - `limit=10`: nDCG@10 **0.688** with the reranker, p50 429 ms; 0.673 without, p50 36 ms.
+  - `limit=100`: nDCG@10 **0.714** with the reranker, p50 976 ms; 0.688 without, p50 74 ms.
+- At `limit=100` on this CPU some reranks exceed the circuit breaker's 1.2 s threshold, and with the default setting the breaker turned reranking off for 194 of 300 queries (nDCG@10 0.682). The 0.714 figure needs `VIDILEARN_RERANK_SLOW_MS` raised. Search behaviour is unchanged in 3.1.0; Phase 2 will make the rerank pool independent of `limit`.
+- Figures that no script in this repo reproduces (NFCorpus, 1k and 51.8k-document latency, concurrency, startup, memory, MCP timings, the 2.0.3 comparison, q8 quality) are removed from the README.
 
 ### Important: install on npm 10 (Node 22's bundled npm)
 - **`npm install -g vidilearn` failed on npm 10** (3.0.1 included): yt-dlp-exec's postinstall runs `npx bin-version-check-cli`, which is not found, and npm aborted the whole install (exit 127, nothing installed). yt-dlp-exec is now an optional dependency, so its download can fail without failing the install. Reproduced with Node 22.24.0 / npm 10.9.9, clean cache, scratch prefix.
 - npm 10 runs that download, which is a Python script; without `python3` every YouTube subtitle call failed with `env: 'python3': No such file or directory`. The downloaded yt-dlp is now used only when its interpreter exists, otherwise vidilearn reports yt-dlp as missing with the fix.
 
 ### Security
+- **yt-dlp only receives https YouTube URLs.** yt-dlp downloads with its own client, outside the private-network guard, and any URL containing "youtube.com" reached it, for example `https://youtube.com.evil.com/`, `http://127.0.0.1/youtube.com/` or `https://10.0.0.5/youtube.com/`. A value starting with `-` (for example `--exec=...`) was read by yt-dlp as an option. Now only `https` URLs on exact YouTube hosts are accepted (no credentials, default port), the normalised URL is passed after `--`, and option values are passed as `--option=value`. This covers `metadata`, `subtitles`, `transcript`, playlists, `watch`, `dataset`, `research` and MCP `get_transcript`.
+- **`watch --webhook`** posts through the same private-address guard, without following redirects.
 - **No requests to private networks (SSRF).** Article extraction, RSS feeds and the Playwright fallback refuse loopback, private, link-local (including 169.254.169.254), unique-local IPv6 and other reserved addresses. The check runs at connection time, so DNS rebinding does not get around it; every redirect is re-checked; browser sub-requests go through the same guard; downloads are capped at 10 MB and 5 redirects. `VIDILEARN_ALLOW_PRIVATE_URLS=1` allows intranet pages on purpose.
 - **TLS certificates are always verified.** Removed `--no-check-certificates` from all five yt-dlp calls.
 - **Honest user agent.** Requests identify themselves as `vidilearn/<version> (+https://github.com/Alfo-Tech-Lab/vidilearn)` instead of Googlebot.

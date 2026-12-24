@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: test (Node ${{ matrix.node }}, npm ${{ matrix.npm }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.60 does not support ubuntu-latest (26.04) yet
     strategy:
       fail-fast: false
       matrix:
@@ -38,7 +38,7 @@ jobs:
     # What someone installing the published package gets: the packed tarball, in a clean folder,
     # following the README. The package's own allowScripts does not apply to them.
     name: user install (npm 12)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.60 does not support ubuntu-latest (26.04) yet
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

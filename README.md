@@ -93,8 +93,9 @@ Keyword search matched almost nothing (words were AND-joined); a fixed score cut
         ▼                                                      ▼
   chunk → embed in batches                         Reciprocal Rank Fusion (k = 60)
   (content-hash dedup, unchanged                               │
-   files skipped, atomic re-ingest)                cross-encoder rerank of top 20
-                                                   (load shedding under concurrency)
+   files skipped, atomic re-ingest)          cross-encoder rerank of the top 10-20
+                                             (max(limit, 10), at most 20; load
+                                              shedding under concurrency)
                                                                │
                                                      CLI · Node.js API · MCP
 ```
@@ -150,7 +151,7 @@ The two models (about 175 MB) download on first use into `~/.cache/vidilearn/mod
 | `VIDILEARN_DB_PATH` | `$VIDILEARN_HOME/vidilearn.db` | Database file |
 | `VIDILEARN_MODEL_CACHE` | `~/.cache/vidilearn/models` | Model cache |
 | `VIDILEARN_RERANK` | `1` | `0` turns off the cross-encoder (much lower latency on CPU) |
-| `VIDILEARN_RERANK_POOL` | `20` | Candidates sent to the reranker per query |
+| `VIDILEARN_RERANK_POOL` | `20` | Upper bound on candidates sent to the reranker per query; the pool is `max(limit, 10)`, at most this |
 | `VIDILEARN_RERANK_DTYPE` | `fp32` | `q8` uses the int8 cross-encoder (quality and speed not measured with the repo script) |
 | `VIDILEARN_RERANK_MODEL` | `Xenova/ms-marco-MiniLM-L-6-v2` | Any transformers.js cross-encoder |
 | `VIDILEARN_RERANK_CONCURRENCY` | `1` | Reranks allowed at once; extra queries keep RRF order |

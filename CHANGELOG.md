@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - Phase 2 (draft, on top of 3.1.0)
+
+Search quality and an MCP server that agents can cite from. Everything still works with no API key.
+
+### Search
+- **The rerank pool no longer depends on `limit`.** The cross-encoder re-scores the top `VIDILEARN_RERANK_POOL` fused candidates (default 30, chosen on the SciFact train split) for every limit. Before, it re-scored `min(max(limit, 10), 20)`, so `limit=10` and `limit=100` returned different top 10s.
+- **The candidate depth no longer depends on `limit` either** (up to 100). Each retriever contributes the same candidates to the fusion for every limit, so a smaller limit only truncates the list: the top 10 at `limit=10` are the top 10 at `limit=100`.
+- **Results at a large limit lost their vector half** (3.0.x, 3.1.0 draft). At `limit` 683 and above, the requested sqlite-vec k (`limit × 6`) passed its 4,096 cap. The vector query then failed (logged to stderr), and only BM25 results came back. k is now capped at 4,096, and a test covers it.
+- **Optional grouping by document.** With grouping, results are one per document (its best chunk), so 10 results are 10 documents. Without it, 10 chunks covered about 6.5 documents on SciFact. Default: on for `vidilearn search` and MCP `search_memory` (chosen on the SciFact train split), off in the `dbService.search()` library call and inside a single document. Set it with `VIDILEARN_GROUP_BY_DOCUMENT`, `groupByDocument` in the API and MCP, or `--no-group` in the CLI.
+- **Filters and paging:** `sourceType`, `documentId` and `offset` in `dbService.searchDetailed`, MCP `search_memory` and the CLI (`--source-type`, `--document`, `--offset`).
+- **Circuit breaker: a slow rerank that succeeds is no longer a failure.** Before, three reranks slower than 1.2 s in a row turned reranking off for 30 s. On a 2-core CPU at `limit=100` that skipped 194 of 300 SciFact queries, and callers were not told. Now only errors open the breaker. A slow rerank (over `VIDILEARN_RERANK_SLOW_MS`, default 2500 ms, the train p99 at pool 30 rounded up) is logged and counted.
+- **Never degraded silently.** `dbService.searchDetailed()` returns `rerank: { reranked, reason, pool, ms }`. MCP `search_memory` and `search --json` return `reranked` and `rerankSkippedReason` (`disabled`, `busy`, `circuit_open`, `model_unavailable` or `error`). The CLI prints a note when results were not reranked. `dbService.search()` still returns an array, with the same status on `.rerank`. Fallback results (busy, breaker open, error) are no longer cached.
+- Settings chosen on SciFact **train** queries only (`scripts/bench/choose-defaults.mjs`, raw runs in `docs/benchmarks/raw/train/`). Test split measured once at limits 5, 10 and 100: see `docs/BENCHMARKS.md`.
+
+### Measured (BEIR SciFact test, 300 queries, i5-5300U, no GPU; `docs/BENCHMARKS.md`)
+- `limit=10`, defaults: nDCG@10 0.708, Recall@10 0.832, p50 1,416 ms. Phase 1 code in the same session: 0.688, 0.786, 435 ms. Paired nDCG@10 +0.021 (95% CI +0.001 to +0.040).
+- **Trade-off: `limit=10` is 3.3× slower** (30 candidates reranked instead of 10). The pool default is pending the maintainer's choice; `VIDILEARN_RERANK_POOL=10` gives 479 ms p50 on train.
+- `limit=5`: 0.688 at 1,384 ms; `limit=100`: same top 10 as `limit=10`, Recall@100 0.949, 1,427 ms. All 900 test queries were reranked.
+
+### MCP server
+- **Citable results.** `search_memory` returns `chunkId`, `documentId`, `title`, `url`, `sourceType`, `chunkIndex`, `score` (and `rerankScore`), plus the text.
+- **Filters and paging:** `search_memory` takes `sourceType`, `documentId`, `offset` and `groupByDocument`. `list_documents` and `retrieve_chunks` are paged (`limit`, `offset`, `total`, `nextOffset`).
+- **No raw embedding bytes.** `retrieve_chunks` and `trace_chunk` returned whole chunk rows, embedding blob included.
+- **Write tools, off by default.** `ingest_url` and `ingest_text` exist only with `VIDILEARN_MCP_WRITE=1`. Calling one while it is off returns `WRITE_TOOLS_DISABLED`. `ingest_url` uses the same private-network guard as `ingest`.
+- **Tool annotations:** `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` on every tool.
+- **Untrusted text is labelled.** Every chunk, transcript and summary is wrapped in `<<<UNTRUSTED_TEXT source="…">>> … <<<END_UNTRUSTED_TEXT>>>`, with a notice to treat it as data. Look-alike delimiters inside documents are defused. The README explains the prompt-injection risk.
+- **Streamable HTTP transport:** `vidilearn mcp-server --http`.
+  - Binds to 127.0.0.1 by default.
+  - Bearer token required (`VIDILEARN_MCP_TOKEN`, or one generated per run).
+  - Host and Origin checks.
+  - Per-client rate limit (`VIDILEARN_MCP_RATE_LIMIT`).
+  - 1 MB body cap.
+  - Stateless.
+  - Uses the MCP SDK already in the dependencies and `node:http`; no new dependency.
+- **The vector size comes from the configuration.** It was hard-coded to 384: the index is created with `embedding.dimensions`, and `validate_retrieval` checks vectors against the index's declared dimension.
+- Integration tests use the MCP SDK's own client over stdio and HTTP: list tools, search, cite, page and trace, write tools on and off, and the HTTP refusals.
+
 ## [3.1.0] - unreleased (draft)
 
 Security, install and honesty release from the Phase 1 audit. Everything that worked without an API key still does. Search results are unchanged: on BEIR SciFact at `limit=100` all 300 queries return the same ranked lists as 3.0.1 (`docs/BENCHMARKS.md`).

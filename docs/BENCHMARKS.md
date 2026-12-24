@@ -22,7 +22,44 @@ Scoring follows BEIR / pytrec_eval (nDCG@10 with gain 2^rel − 1, Recall@k, MRR
 
 Intel Core i5-5300U (2 cores, 4 threads), 7.6 GB RAM, no GPU, Linux 7.3.8, Node.js 26.15.0. Measured 2026-12-24, one run at a time. Chrome stayed open with no page of ours loaded; sampled every 15 s during the runs it used 5 to 7% CPU on average; load average at the end of each run was 2.1 to 2.3 (`machine.loadavg_at_end` in each file).
 
-## Why `limit` matters
+## Phase 2: settings chosen on train, measured once on test
+
+**Train (809 queries, `qrels/train.tsv`).** One ungrouped run per rerank pool (off, 10, 20, 30, 40) at `limit=100`, `VIDILEARN_RERANK_SLOW_MS=60000` so no query skipped reranking, code at c5d6ebb ([raw](benchmarks/raw/train/)). Results at `limit` 5 and 10, grouped and ungrouped, are derived from those runs: since 9738908 the candidate depth is the same for every `limit` up to 100, so a smaller limit is an exact prefix and a grouped page is the first L distinct documents. `scripts/bench/choose-defaults.mjs` applied rules written before scoring ([choose_defaults.json](benchmarks/raw/train/choose_defaults.json)):
+
+- pool: the smallest pool within 0.005 nDCG@10 (limit 10) of the best gave **30** (0.7266 against 0.7303 for pool 40; pool 20 was 0.7229);
+- grouping: grouped 0.7266 > ungrouped 0.7193 at pool 30, so **on** (for CLI search and MCP; the library call stays ungrouped);
+- slow threshold: train p99 rerank time at pool 30 was 2,314 ms, rounded up to **2,500 ms**.
+
+| Pool | Group | nDCG@10 (limit 10) | Recall@10 | Search p50 / p95 |
+|:---:|:---:|---:|---:|---:|
+| off | yes | 0.6977 | 0.8287 | 63 / 91 ms |
+| 10 | yes | 0.7149 | 0.8287 | 479 / 759 ms |
+| 20 | yes | 0.7229 | 0.8387 | 932 / 1,333 ms |
+| 30 | yes | 0.7266 | 0.8490 | 1,406 / 2,025 ms |
+| 40 | yes | 0.7303 | 0.8544 | 1,916 / 2,685 ms |
+| 30 | no | 0.7193 | 0.8271 | 1,406 / 2,025 ms |
+
+**Test (300 queries), once per `limit`, default settings** (no settings in the environment, clean code at 6694ada):
+
+| `limit` | nDCG@10 | Recall@10 | Recall@100 | MRR@10 | p50 / p95 / p99 | Reranked | Raw |
+|:---:|---:|---:|---:|---:|---:|:---:|:---|
+| 5 | 0.6883 | 0.7748 | n/a | 0.6708 | 1,384 / 1,981 / 2,311 ms | 300 / 300 | [json](benchmarks/raw/scifact_p2_6694ada_test_default_limit5.json) |
+| 10 | 0.7081 | 0.8321 | n/a | 0.6774 | 1,416 / 2,032 / 2,358 ms | 300 / 300 | [json](benchmarks/raw/scifact_p2_6694ada_test_default_limit10.json) |
+| 100 | 0.7081 | 0.8321 | 0.9493 | 0.6774 | 1,427 / 2,005 / 2,378 ms | 300 / 300 | [json](benchmarks/raw/scifact_p2_6694ada_test_default_limit100.json) |
+
+Phase 1 code (f65f070) rerun at `limit=10` in the same session as a latency baseline: nDCG@10 0.6876, p50 / p95 435 / 593 ms ([json](benchmarks/raw/scifact_p1_f65f070_test_default_limit10_rerun.json)); its earlier run gave 0.6876 and 418 ms. Paired difference at `limit=10`, Phase 2 minus Phase 1 ([json](benchmarks/raw/compare_p1_f65f070_vs_p2_6694ada_limit10.json)):
+
+| Metric | Phase 1 | Phase 2 | Difference (95% CI) | p (randomization) |
+|:---|---:|---:|:---|---:|
+| nDCG@10 | 0.6876 | 0.7081 | +0.0205 [+0.0011, +0.0399] | 0.038 |
+| Recall@10 | 0.7860 | 0.8321 | +0.0461 [+0.0138, +0.0784] | 0.006 |
+| MRR@10 | 0.6660 | 0.6774 | +0.0114 [−0.0071, +0.0299] | 0.23 |
+
+The cost: `limit=10` p50 went from 435 ms to 1,416 ms (3.3×). Pools other than 30 were not run on test. One test query (at `limit=10`) took longer than the 2,500 ms slow threshold; it was logged as slow and still reranked, and the breaker stayed closed. The p99 stayed under 2,500 ms in all three runs.
+
+The Phase 1 section below is kept as it was measured.
+
+## Why `limit` mattered (Phase 1)
 
 `dbService.search(query, embedding, limit)` reranks `min(fused, max(limit, 10), 20)` candidates (`src/services/db.js`), and SciFact documents are split into several chunks, so a larger `limit` gives the reranker more candidates and lets Recall reach further. Quality must therefore be reported with its `limit`, and latency from the same run. Earlier README figures paired `limit=100` quality (nDCG@10 0.714) with `limit=10` latency (440 ms); this page corrects that.
 

@@ -58,7 +58,7 @@ export const tuiService = {
           rl.question('\nEnter question: ', async (q) => {
             if (q.trim()) {
               const queryEmbedArr = await embeddingService.embed(q);
-              const results = await dbService.search(q, queryEmbedArr[0].embedding, 4);
+              const results = await dbService.search(q, queryEmbedArr[0].embedding, 4, { groupByDocument: false });
               console.log(chalk.bold('\n--- Retrieved Context ---'));
               results.forEach((r, idx) => {
                 console.log(`[${idx+1}] ${r.title}: ${r.text.slice(0, 150)}...`);

@@ -14,7 +14,7 @@ export const fusionService = {
     const queryEmbedding = queryEmbedArr[0].embedding;
 
     // 2. Retrieve top matching chunks from multiple sources
-    const results = await dbService.search(topic, queryEmbedding, 15);
+    const results = await dbService.search(topic, queryEmbedding, 15, { groupByDocument: false }); // context for synthesis: keep several chunks per source
     
     if (results.length === 0) {
       throw new Error(`No matching local memory assets found for topic: "${topic}". Ingest related materials first.`);

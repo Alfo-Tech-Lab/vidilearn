@@ -16,7 +16,7 @@ import { storageService } from '../src/services/storage.js';
 import { detectionService } from '../src/services/detection.js';
 import { startMcpServer } from '../src/services/mcp.js';
 import { embeddingService } from '../src/services/embedding.js';
-import { dbService } from '../src/services/db.js';
+import { dbService, searchGroupingDefault } from '../src/services/db.js';
 import { ingestionService } from '../src/services/ingestion.js';
 import { graphService } from '../src/services/graph.js';
 import { researchService } from '../src/services/research.js';
@@ -148,8 +148,12 @@ program
 
       // 2. Search DB
       const limit = parseInt(options.limit);
-      const results = await dbService.search(question, queryEmbedding, limit);
+      // LLM context: several chunks of one document are useful, so no grouping.
+      const results = await dbService.search(question, queryEmbedding, limit, { groupByDocument: false });
       spinner.succeed(`Retrieved ${results.length} relevant context chunk(s).`);
+      if (results.rerank && !results.rerank.reranked && results.rerank.reason !== 'disabled') {
+        console.error(chalk.yellow(`Note: context is in hybrid (RRF) order, not reranked (reason: ${results.rerank.reason}).`));
+      }
 
       if (results.length === 0) {
         console.log(chalk.yellow('\nNo relevant context found in local memory. Ingest some resources first!'));
@@ -204,17 +208,29 @@ program
   .option('--json', 'Output results as clean JSON matching spec')
   .option('--debug', 'Print detailed semantic retrieval debugging trace')
   .option('--hybrid', 'Display detailed BM25 and vector fusion scores')
+  .option('--source-type <type>', 'Only documents of this source type (e.g. article, youtube, md, pdf)')
+  .option('--document <id>', 'Only chunks of this document ID')
+  .option('--offset <n>', 'Skip this many results (next page)', '0')
+  .option('--no-group', 'Return several chunks per document instead of the best one')
   .action(async (query, options) => {
     const isDebug = options.debug || program.opts().debug;
     const isHybrid = options.hybrid;
     const spinner = (options.json || isDebug || isHybrid) ? null : ora(`Searching for: ${chalk.blue(query)}`).start();
     try {
       const queryEmbedArr = await embeddingService.embed(query);
-      const results = await dbService.search(query, queryEmbedArr[0].embedding, parseInt(options.limit));
+      const { results, rerank } = await dbService.searchDetailed(query, queryEmbedArr[0].embedding, parseInt(options.limit), {
+        groupByDocument: options.group === false ? false : searchGroupingDefault({ documentId: options.document ?? null }),
+        sourceType: options.sourceType ?? null,
+        documentId: options.document !== undefined ? parseInt(options.document) : null,
+        offset: parseInt(options.offset) || 0,
+      });
+      // Never degrade silently: say when the cross-encoder did not rerank these results.
+      const rerankNote = rerank.reranked || rerank.reason === 'disabled' ? null : `Note: results are in hybrid (RRF) order, not reranked (reason: ${rerank.reason}).`;
+      if (rerankNote && !options.json) console.error(chalk.yellow(rerankNote));
       
       if (results.length === 0) {
         if (options.json) {
-          console.log(JSON.stringify({ query: query, results: [], message: "No relevant semantic matches found" }, null, 2));
+          console.log(JSON.stringify({ query: query, reranked: rerank.reranked, rerankSkippedReason: rerank.reason, results: [], message: "No relevant semantic matches found" }, null, 2));
         } else {
           if (spinner) spinner.fail("Search complete: No relevant semantic matches found");
           else console.log(chalk.yellow("No relevant semantic matches found"));
@@ -236,8 +252,14 @@ program
       if (options.json) {
         const specOutput = {
           query: query,
+          reranked: rerank.reranked,
+          ...(rerank.reranked ? {} : { rerankSkippedReason: rerank.reason }),
           results: results.map(r => ({
+            chunkId: r.id,
             documentId: r.document_id,
+            title: r.title,
+            url: r.url,
+            sourceType: r.source_type,
             score: parseFloat(r.score.toFixed(4)),
             chunk: r.text,
             timestamp: r.metadata.timestamp || 0

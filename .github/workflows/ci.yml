@@ -31,6 +31,23 @@ jobs:
       # only better-sqlite3's build script.
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Tests that ingest or search skip when the models are not on disk, so download them first
+      # (about 175 MB, cached between runs). The step fails the job if the download fails.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/vidilearn/models
+          key: vidilearn-models-minilm-l6-v2-msmarco-l6-v1
+      - name: Download embedding and reranker models
+        run: |
+          node --input-type=module -e "
+            const { embeddingService } = await import('./src/services/embedding.js');
+            await embeddingService.embed('warm up', null, { chunk: false });
+            const { rerankerService } = await import('./src/services/reranker.js');
+            await rerankerService.init();
+            if (!rerankerService.model) throw new Error('reranker model did not load');
+            process.exit(0);
+          "
+          test -d ~/.cache/vidilearn/models/Xenova/all-MiniLM-L6-v2
       - run: npm test
       - run: npm audit --omit=dev
 

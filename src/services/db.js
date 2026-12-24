@@ -15,9 +15,42 @@ const DB_DIR = process.env.VIDILEARN_HOME || path.join(os.homedir(), '.vidilearn
 export const DB_PATH = process.env.VIDILEARN_DB_PATH || path.join(DB_DIR, 'vidilearn.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
-// Max candidates sent to the cross-encoder per query. Larger pools blow the CPU latency budget
-// and trip the circuit breaker; everything past the pool keeps its RRF order.
-const MAX_RERANK_POOL = Number(process.env.VIDILEARN_RERANK_POOL || 20);
+// Number of fused candidates the cross-encoder re-scores. Independent of `limit` since 3.2
+// (before, the pool was min(max(limit, 10), 20), so asking for fewer results also reranked fewer
+// candidates and lowered quality). Chosen on the SciFact train split; see docs/BENCHMARKS.md.
+// Train result (809 queries): pool 30 is the smallest within 0.005 nDCG@10 of pool 40.
+const DEFAULT_RERANK_POOL = 30;
+function rerankPoolSize() {
+  const n = Number(process.env.VIDILEARN_RERANK_POOL || DEFAULT_RERANK_POOL);
+  return Number.isInteger(n) && n > 0 ? n : DEFAULT_RERANK_POOL;
+}
+// Group results by document (best chunk per document) unless VIDILEARN_GROUP_BY_DOCUMENT=0.
+// Vector size of the index, from the embedding config (embedding.dimensions, default 384 for
+// all-MiniLM-L6-v2). An existing index keeps the size it was created with.
+function embeddingDimensions() {
+  const n = Number(configService.get('embedding.dimensions'));
+  return Number.isInteger(n) && n > 0 ? n : 384;
+}
+// Candidate depth floor. 100 gives 400 FTS and 600 vector candidates, the depths 3.1.0 used at
+// limit=100 (its best-scoring setting), now for every limit up to 100. Even grouped, 100 documents
+// need about 155 fused chunks on SciFact (10 chunks cover about 6.5 documents).
+const CANDIDATE_DEPTH_FLOOR = 100;
+// sqlite-vec refuses a KNN query with k above 4096.
+const SQLITE_VEC_MAX_K = 4096;
+/**
+ * Grouping default for the user-facing searches (`vidilearn search`, MCP `search_memory`),
+ * chosen on SciFact train queries (scripts/bench/choose-defaults.mjs). VIDILEARN_GROUP_BY_DOCUMENT
+ * overrides it. Searching inside one document (documentId) is never grouped by default.
+ * The library calls dbService.search()/searchDetailed() stay ungrouped unless asked, as before.
+ */
+export function searchGroupingDefault({ documentId = null } = {}) {
+  if (documentId !== null && documentId !== undefined) return false;
+  const env = process.env.VIDILEARN_GROUP_BY_DOCUMENT;
+  if (env === '0' || env === '1') return env === '1';
+  return GROUP_BY_DOCUMENT_DEFAULT;
+}
+// Chosen on SciFact train: grouped nDCG@10 at limit 10 was 0.7266 vs 0.7193 ungrouped (pool 30).
+const GROUP_BY_DOCUMENT_DEFAULT = true;
 const MAX_FTS_TERMS = 32;
 
 /**
@@ -130,7 +163,7 @@ class DBService {
 
       -- sqlite-vec virtual table for ANN vector indexing
       CREATE VIRTUAL TABLE IF NOT EXISTS vec_chunks USING vec0(
-        embedding float[384]
+        embedding float[${embeddingDimensions()}]
       );
 
       CREATE TABLE IF NOT EXISTS extraction_runs (
@@ -395,10 +428,34 @@ class DBService {
     return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
   }
 
-  // Hybrid search: FTS5 + Semantic Vector Search (via sqlite-vec) + Request Coalescing (Single Flight) + Query Cache
-  async search(query, queryEmbedding = null, limit = 10) {
+  /** Hybrid search; returns the result array (see searchDetailed for rerank status and options). */
+  async search(query, queryEmbedding = null, limit = 10, options = {}) {
+    const { results, rerank } = await this.searchDetailed(query, queryEmbedding, limit, options);
+    // Also available on the array, for callers that only use search().
+    Object.defineProperty(results, 'rerank', { value: rerank, enumerable: false, configurable: true });
+    return results;
+  }
+
+  /**
+   * Hybrid search: FTS5 + sqlite-vec, fused with RRF, head re-scored by the cross-encoder.
+   * options:
+   *   groupByDocument  one result per document (its best chunk); default false (see searchGroupingDefault)
+   *   sourceType       only documents of this source type
+   *   documentId       only chunks of this document
+   *   offset           skip this many results (pagination)
+   * Returns { results, rerank: { reranked, reason, pool, ms }, groupByDocument }. reranked is false (with a reason)
+   * whenever the cross-encoder did not run, so callers can tell results kept RRF order.
+   */
+  async searchDetailed(query, queryEmbedding = null, limit = 10, options = {}) {
     const startTime = performance.now();
-    const cacheOptions = { hasEmbedding: !!queryEmbedding, limit };
+    const sourceType = options.sourceType ?? null;
+    const documentId = options.documentId ?? null;
+    const groupByDocument = options.groupByDocument ?? false;
+    const offset = Math.max(0, Number(options.offset) || 0);
+    const pool = rerankPoolSize();
+    const want = limit + offset;
+    const filtered = sourceType !== null || documentId !== null;
+    const cacheOptions = { hasEmbedding: !!queryEmbedding, limit, groupByDocument, sourceType, documentId, offset, pool };
 
     // Writes only mark the cache dirty (cheap); it is cleared once before the next search.
     if (this._cacheDirty) {
@@ -410,35 +467,43 @@ class DBService {
     const cached = searchCache.get(query, cacheOptions);
     if (cached) {
       const duration = performance.now() - startTime;
-      performanceMonitor.recordSearch(query, duration, cached.results.length, 'cache');
+      performanceMonitor.recordSearch(query, duration, cached.results.results.length, 'cache');
       return cached.results;
     }
 
     // 2. Request Coalescing (Single Flight) to prevent Cache Stampedes under concurrent spikes
     const coalescingKey = `search:${query}:${JSON.stringify(cacheOptions)}`;
     if (this.inProgressSearches.has(coalescingKey)) {
-      const results = await this.inProgressSearches.get(coalescingKey);
+      const out = await this.inProgressSearches.get(coalescingKey);
       const duration = performance.now() - startTime;
-      performanceMonitor.recordSearch(query, duration, results.length, 'coalesced');
-      return results;
+      performanceMonitor.recordSearch(query, duration, out.results.length, 'coalesced');
+      return out;
     }
 
     // Create the search execution promise
     const searchPromise = (async () => {
+      // Candidate depth: FTS contributes depth*4 chunks and the vector index depth*6 to the fusion.
+      // It is the same for every limit up to 100 (and with or without grouping), so a smaller limit
+      // only truncates the ranked list: the top 10 at limit 10 are the top 10 at limit 100.
+      const depth = Math.max(CANDIDATE_DEPTH_FLOOR, want);
+      const ftsK = depth * 4;
+      const denseK = Math.min(SQLITE_VEC_MAX_K, depth * 6);
+      const filterSql = `${sourceType !== null ? ' AND d.source_type = @sourceType' : ''}${documentId !== null ? ' AND c.document_id = @documentId' : ''}`;
+      const filterParams = { ...(sourceType !== null ? { sourceType } : {}), ...(documentId !== null ? { documentId } : {}) };
       let ftsResults = [];
       if (query && query.trim().length > 0) {
         try {
           const cleanQuery = buildFtsQuery(query);
           if (cleanQuery.length > 0) {
             const stmt = this.db.prepare(`
-              SELECT c.id, c.document_id, c.text, c.embedding, c.chunk_index, c.metadata, d.title, d.url, d.source_type, fts.rank
+              SELECT c.id, c.document_id, c.text, c.chunk_index, c.metadata, d.title, d.url, d.source_type, fts.rank
               FROM chunks_fts fts
               JOIN chunks c ON c.id = fts.rowid
               JOIN documents d ON d.id = c.document_id
-              WHERE chunks_fts MATCH ?
-              ORDER BY rank LIMIT ?
+              WHERE chunks_fts MATCH @q${filterSql}
+              ORDER BY rank LIMIT @k
             `);
-            ftsResults = stmt.all(cleanQuery, Math.max(50, limit * 4));
+            ftsResults = stmt.all({ q: cleanQuery, k: ftsK, ...filterParams });
           }
         } catch (err) {
           console.error("FTS search error:", err.message);
@@ -451,24 +516,27 @@ class DBService {
         try {
           const normalized = this.normalizeVector(queryEmbedding);
           const queryBuf = Buffer.from(normalized.buffer);
-          const stmt = this.db.prepare(`
-            SELECT 
-              c.id, 
-              c.document_id, 
-              c.text, 
-              c.embedding, 
-              c.chunk_index, 
-              c.metadata, 
-              d.title, 
-              d.url, 
-              d.source_type,
-              v.distance
-            FROM vec_chunks v
-            JOIN chunks c ON c.id = v.rowid
-            JOIN documents d ON d.id = c.document_id
-            WHERE v.embedding MATCH ? AND k = ?
-          `);
-          denseResults = stmt.all(queryBuf, Math.max(100, limit * 6));
+          if (filtered) {
+            // Exact distances over the filtered chunks: an ANN top-k followed by a filter could
+            // return nothing for a small document or source type.
+            denseResults = this.db.prepare(`
+              SELECT c.id, c.document_id, c.text, c.chunk_index, c.metadata, d.title, d.url, d.source_type,
+                     vec_distance_l2(v.embedding, @v) AS distance
+              FROM vec_chunks v
+              JOIN chunks c ON c.id = v.rowid
+              JOIN documents d ON d.id = c.document_id
+              WHERE 1 = 1${filterSql}
+              ORDER BY distance LIMIT @k
+            `).all({ v: queryBuf, k: denseK, ...filterParams });
+          } else {
+            denseResults = this.db.prepare(`
+              SELECT c.id, c.document_id, c.text, c.chunk_index, c.metadata, d.title, d.url, d.source_type, v.distance
+              FROM vec_chunks v
+              JOIN chunks c ON c.id = v.rowid
+              JOIN documents d ON d.id = c.document_id
+              WHERE v.embedding MATCH ? AND k = ?
+            `).all(queryBuf, denseK);
+          }
         } catch (err) {
           console.error("sqlite-vec search error:", err.message);
         }
@@ -533,36 +601,44 @@ class DBService {
         });
       });
 
-      // Neural cross-encoder reranking of the head of the RRF list only. The tail keeps RRF order,
-      // so asking for limit=100 still returns up to 100 results.
+      // Cross-encoder reranking of the head of the RRF list (a fixed number of chunks, whatever the
+      // limit). The tail keeps RRF order, so limit=100 still returns up to 100 results.
       const fused = Array.from(scored.values()).sort((a, b) => b.score - a.score);
-      const poolSize = Math.min(fused.length, Math.max(limit, 10), MAX_RERANK_POOL);
-      const head = fused.slice(0, poolSize);
-      const tail = fused.slice(poolSize);
+      const head = fused.slice(0, pool);
+      const tail = fused.slice(pool);
 
       // Vector-only calls (no query text) have nothing for a cross-encoder to compare against.
-      const reranked = query && query.trim()
-        ? await rerankerService.rerank(query, head, head.length)
-        : head;
+      const rr = query && query.trim()
+        ? await rerankerService.rerankDetailed(query, head, head.length)
+        : { results: head, reranked: false, reason: 'no_query_text', ms: 0 };
 
       // No score threshold: RRF scores are rank-based (1/(60+r)), so a fixed cutoff silently drops
       // results by position. Results keep their RRF score in `score`; `rerankScore` is added when
       // the cross-encoder ran.
-      const finalResults = [...reranked, ...tail].slice(0, limit);
+      let ordered = [...rr.results, ...tail];
+      if (groupByDocument) {
+        const seen = new Set();
+        ordered = ordered.filter((r) => (seen.has(r.document_id) ? false : (seen.add(r.document_id), true)));
+      }
+      const out = {
+        results: ordered.slice(offset, offset + limit),
+        rerank: { reranked: rr.reranked, reason: rr.reason, pool: head.length, ms: rr.ms },
+        groupByDocument,
+      };
 
-      // Save to cache
-      searchCache.set(query, cacheOptions, finalResults);
-      return finalResults;
+      // Cache, except a transient fallback: the next identical query should get reranked results.
+      if (!['busy', 'circuit_open', 'error', 'model_unavailable'].includes(rr.reason)) searchCache.set(query, cacheOptions, out);
+      return out;
     })();
 
     // Register query in progress
     this.inProgressSearches.set(coalescingKey, searchPromise);
 
     try {
-      const results = await searchPromise;
+      const out = await searchPromise;
       const duration = performance.now() - startTime;
-      performanceMonitor.recordSearch(query, duration, results.length, 'live');
-      return results;
+      performanceMonitor.recordSearch(query, duration, out.results.length, 'live');
+      return out;
     } finally {
       // Remove promise from progress map once executed
       this.inProgressSearches.delete(coalescingKey);

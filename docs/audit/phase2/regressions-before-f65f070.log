@@ -1,0 +1,237 @@
+$ git rev-parse HEAD: f65f07091387ddca69a8f119c6e272693f520d6d
+$ node --test tests/phase2-regressions.test.js
+⚠ Reranker execution failure #1: Slow response (19ms)
+⚠ Reranker execution failure #2: Slow response (15ms)
+⚠ Reranker execution failure #3: Slow response (15ms)
+🚨 Reranker Circuit Breaker: TRIPPED (OPEN). Bypassing reranking model for 30s.
+sqlite-vec search error: k value in knn query too large, provided 9000 and the limit is 4096
+⚠ Reranker execution failure #1: onnx failed
+⚠ Reranker execution failure #2: onnx failed
+⚠ Reranker execution failure #3: onnx failed
+🚨 Reranker Circuit Breaker: TRIPPED (OPEN). Bypassing reranking model for 30s.
+▶ Phase 2 regressions (old APIs)
+  ✖ a slow but successful rerank does not open the circuit breaker (54.145425ms)
+  ✖ the rerank pool is the same for limit 1, 5, 10 and 40 (12.557878ms)
+  ✖ the candidate depth sent to FTS and sqlite-vec is the same for limit 5, 10 and 100 (7.884436ms)
+  ✖ a large limit keeps the vector results (sqlite-vec allows k up to 4096) (1.384851ms)
+  ✖ when reranking is skipped, search() says so and why (10.728102ms)
+  ✖ MCP search_memory returns citable fields and the rerank status (3.208493ms)
+  ✖ MCP search_memory filters by documentId and then returns several chunks of it (0.469901ms)
+  ✖ MCP search_memory filters by sourceType and pages with offset (0.55233ms)
+  ✖ MCP retrieve_chunks and trace_chunk never return embedding bytes (1.451955ms)
+  ✖ MCP list_documents is paged (0.583305ms)
+  ✖ MCP write tools are off unless VIDILEARN_MCP_WRITE=1 (0.505617ms)
+✖ Phase 2 regressions (old APIs) (95.792187ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 0
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 639.170734
+
+✖ failing tests:
+
+test at tests/phase2-regressions.test.js:51:3
+✖ a slow but successful rerank does not open the circuit breaker (54.145425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'OPEN' !== 'CLOSED'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:58:14)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OPEN',
+    expected: 'CLOSED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:63:3
+✖ the rerank pool is the same for limit 1, 5, 10 and 40 (12.557878ms)
+  AssertionError [ERR_ASSERTION]: pool sizes by limit: 10,10,10,20
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:65:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:68:3
+✖ the candidate depth sent to FTS and sqlite-vec is the same for limit 5, 10 and 100 (7.884436ms)
+  AssertionError [ERR_ASSERTION]: {"5":[50,100],"10":[50,100],"100":[400,600]}
+  + actual - expected
+  
+    [
+  +   50,
+  +   100
+  -   400,
+  -   600
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:83:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 50, 100 ],
+    expected: [ 400, 600 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:87:3
+✖ a large limit keeps the vector results (sqlite-vec allows k up to 4096) (1.384851ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 48
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:91:14)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 48,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:95:3
+✖ when reranking is skipped, search() says so and why (10.728102ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'no status',
+  +   'no status',
+  +   'no status',
+  +   'no status'
+  -   'false:error',
+  -   'false:error',
+  -   'false:error',
+  -   'false:circuit_open'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:102:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'no status', 'no status', 'no status', 'no status' ],
+    expected: [ 'false:error', 'false:error', 'false:error', 'false:circuit_open' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:105:3
+✖ MCP search_memory returns citable fields and the rerank status (3.208493ms)
+  AssertionError [ERR_ASSERTION]: missing chunkId
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:109:104)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:113:3
+✖ MCP search_memory filters by documentId and then returns several chunks of it (0.469901ms)
+  AssertionError [ERR_ASSERTION]: {
+    "error": {
+      "code": "INVALID_ARGUMENTS",
+      "message": "documentId is not a known argument (expected: query, limit)"
+    }
+  }
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:115:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:121:3
+✖ MCP search_memory filters by sourceType and pages with offset (0.55233ms)
+  TypeError [Error]: p1.results is not iterable
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:124:24)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests/phase2-regressions.test.js:130:3
+✖ MCP retrieve_chunks and trace_chunk never return embedding bytes (1.451955ms)
+  AssertionError [ERR_ASSERTION]: [
+    {
+      "id": 1,
+      "chunk_uuid": "242bfc13-eef0-41d2-9216-762150ed50e3",
+      "document_id": 1,
+      "text": "doc 1 chunk 0: reciprocal rank fusion text number 10",
+      "embedding": {
+        "type": 
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:132:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:137:3
+✖ MCP list_documents is paged (0.583305ms)
+  AssertionError [ERR_ASSERTION]: {
+    "error": {
+      "code": "INVALID_ARGUMENTS",
+      "message": "limit is not a known argument (expected: none)"
+    }
+  }
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:139:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/phase2-regressions.test.js:146:3
+✖ MCP write tools are off unless VIDILEARN_MCP_WRITE=1 (0.505617ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'UNKNOWN_TOOL'
+  - 'WRITE_TOOLS_DISABLED'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/442842116666/scratchpad/wt-p1/tests/phase2-regressions.test.js:149:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'UNKNOWN_TOOL',
+    expected: 'WRITE_TOOLS_DISABLED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1

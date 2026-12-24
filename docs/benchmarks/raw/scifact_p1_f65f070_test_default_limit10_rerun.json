@@ -1,0 +1,6255 @@
+{
+ "label": "p1_f65f070_test_default_limit10_rerun",
+ "valid": true,
+ "date": "2026-12-24T15:03:01.457Z",
+ "code": {
+  "path": "<repo>",
+  "commit": "f65f07091387ddca69a8f119c6e272693f520d6d",
+  "dirty": false
+ },
+ "config": {
+  "limit": 10,
+  "VIDILEARN_RERANK": "1",
+  "rerank_model": "default",
+  "rerank_dtype": "default",
+  "rerank_slow_ms": "default (1200)"
+ },
+ "machine": {
+  "cpu": "Intel(R) Core(TM) i5-5300U CPU @ 2.30GHz",
+  "logical_cores": 4,
+  "ram_gb": 7.6,
+  "node": "v26.15.0",
+  "platform": "linux 7.3.8-zen1-1-zen",
+  "loadavg_at_end": [
+   2.15,
+   2.18,
+   2.12
+  ]
+ },
+ "dataset": {
+  "name": "BEIR SciFact (test split)",
+  "docs": 5183,
+  "chunks": 24404,
+  "queries": 300,
+  "sha256": {
+   "corpus": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+   "queries": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+   "qrels": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+  }
+ },
+ "ingest": null,
+ "metrics": {
+  "num_queries": 300,
+  "ndcg_at_10": 0.6876,
+  "recall_at_10": 0.786,
+  "recall_at_100": 0.786,
+  "mrr_at_10": 0.666
+ },
+ "latency_ms": {
+  "query_embed": {
+   "n": 300,
+   "min": 6.32,
+   "p50": 10.47,
+   "p95": 20.35,
+   "p99": 28.36,
+   "max": 43.65,
+   "mean": 11.8
+  },
+  "search": {
+   "n": 300,
+   "min": 282.97,
+   "p50": 434.74,
+   "p95": 593.17,
+   "p99": 744.84,
+   "max": 1109.85,
+   "mean": 446.58
+  },
+  "end_to_end": {
+   "n": 300,
+   "min": 289.48,
+   "p50": 445.6,
+   "p95": 603.95,
+   "p99": 755.21,
+   "max": 1130.6,
+   "mean": 458.37
+  }
+ },
+ "reranker": {
+  "enabled": true,
+  "loaded": true,
+  "reranked": 300,
+  "shed": 0,
+  "breaker_bypass": 0,
+  "breaker_final_state": "CLOSED"
+ },
+ "per_query": {
+  "1": {
+   "ndcg10": 0.31546487678572877,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.125
+  },
+  "3": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "5": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "13": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "36": {
+   "ndcg10": 0.23719771276929622,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 0.2
+  },
+  "42": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "48": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "49": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "50": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "51": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "53": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "54": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "56": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "57": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "70": {
+   "ndcg10": 0.8772153153380493,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "72": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "75": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "94": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "99": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "100": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "113": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "115": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "118": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "124": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "127": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "128": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "129": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "130": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "132": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "133": {
+   "ndcg10": 0.6739577727076379,
+   "recall10": 0.6,
+   "recall100": 0.6,
+   "mrr10": 1
+  },
+  "137": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "141": {
+   "ndcg10": 0.9197207891481876,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "142": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "143": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "146": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "148": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "163": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "171": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "179": {
+   "ndcg10": 0.5855700749881525,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 1
+  },
+  "180": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "183": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "185": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "198": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "208": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "212": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "213": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "216": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "217": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "218": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "219": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "230": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "232": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "233": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "236": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "237": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "238": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "239": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "248": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "249": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "261": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 0.5
+  },
+  "268": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "269": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "274": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "275": {
+   "ndcg10": 0.2960819109658652,
+   "recall10": 0.3333333333333333,
+   "recall100": 0.3333333333333333,
+   "mrr10": 0.5
+  },
+  "279": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "294": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "295": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "298": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "300": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "303": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "312": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "314": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "324": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "327": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "338": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "343": {
+   "ndcg10": 0.6934264036172708,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "350": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "354": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "362": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "380": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "384": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "385": {
+   "ndcg10": 0.6509209298071326,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "386": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "388": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "399": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "410": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "411": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "415": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "421": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "431": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "436": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "437": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "439": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "440": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "443": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "452": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 0.5
+  },
+  "475": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "478": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "491": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "501": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "502": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "507": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "508": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "513": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "514": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "516": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "517": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "521": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "525": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "527": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "528": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "532": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "533": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "535": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "536": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "539": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "540": {
+   "ndcg10": 0.3065735963827292,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 0.3333333333333333
+  },
+  "544": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "549": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "551": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "552": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "554": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "560": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "569": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "575": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "577": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "578": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "587": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "589": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "593": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "597": {
+   "ndcg10": 0.7928654229965442,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "598": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "613": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "619": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "623": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "628": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "636": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "637": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "641": {
+   "ndcg10": 0.6131471927654584,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 1
+  },
+  "644": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "649": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "659": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "660": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "674": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "684": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "690": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "691": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "692": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "693": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "700": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "702": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "715": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "716": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "718": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "721": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "723": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "727": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "728": {
+   "ndcg10": 0.6052602440527057,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "729": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "742": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "743": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "744": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "756": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "759": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "768": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "770": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "775": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "781": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "783": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "784": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "785": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "793": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "800": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "805": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "808": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "811": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "814": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "820": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "821": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "823": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "830": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "831": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "832": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "834": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "837": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "839": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "845": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "847": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "852": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "859": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "870": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "873": {
+   "ndcg10": 0.13120507751234178,
+   "recall10": 0.2,
+   "recall100": 0.2,
+   "mrr10": 0.2
+  },
+  "879": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "880": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "882": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "887": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "903": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "904": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "907": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "911": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "913": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "914": {
+   "ndcg10": 0.3333333333333333,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.14285714285714285
+  },
+  "921": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "922": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "936": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "956": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "957": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "960": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "967": {
+   "ndcg10": 0.9197207891481876,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "971": {
+   "ndcg10": 0.9828920819566879,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "975": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "982": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "985": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "993": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "1012": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1014": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1019": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "1020": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1021": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1024": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1029": {
+   "ndcg10": 0.7653606369886217,
+   "recall10": 0.6666666666666666,
+   "recall100": 0.6666666666666666,
+   "mrr10": 1
+  },
+  "1041": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1049": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1062": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1086": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1088": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "1089": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1099": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "1100": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "1104": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1107": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1110": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1121": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  },
+  "1130": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1132": {
+   "ndcg10": 0.6131471927654584,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 1
+  },
+  "1137": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1140": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1144": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1146": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1150": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1163": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1175": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1179": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1180": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1185": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1187": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1191": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1194": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1196": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1197": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1199": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1200": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1202": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1204": {
+   "ndcg10": 0.43067655807339306,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.25
+  },
+  "1207": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1213": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1216": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1221": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1225": {
+   "ndcg10": 0.3562071871080222,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.16666666666666666
+  },
+  "1226": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1232": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1241": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1245": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1259": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1262": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1266": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1270": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1271": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1272": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1273": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1274": {
+   "ndcg10": 0.9217868789962071,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1278": {
+   "ndcg10": 0.38685280723454163,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.2
+  },
+  "1279": {
+   "ndcg10": 0.3333333333333333,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.14285714285714285
+  },
+  "1280": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1281": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1282": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1290": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1292": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1298": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1303": {
+   "ndcg10": 0.6309297535714575,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.5
+  },
+  "1316": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1319": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1320": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1332": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1335": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1336": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1337": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1339": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1344": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1352": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1359": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1362": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1363": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1368": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1370": {
+   "ndcg10": 0,
+   "recall10": 0,
+   "recall100": 0,
+   "mrr10": 0
+  },
+  "1379": {
+   "ndcg10": 0.3973220069685352,
+   "recall10": 0.5,
+   "recall100": 0.5,
+   "mrr10": 0.5
+  },
+  "1382": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1385": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1389": {
+   "ndcg10": 1,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 1
+  },
+  "1395": {
+   "ndcg10": 0.5,
+   "recall10": 1,
+   "recall100": 1,
+   "mrr10": 0.3333333333333333
+  }
+ },
+ "per_query_timings_ms": {
+  "1": {
+   "embed_ms": 8.57,
+   "search_ms": 378.49,
+   "end_to_end_ms": 387.06,
+   "hits": 10
+  },
+  "3": {
+   "embed_ms": 13.69,
+   "search_ms": 386.26,
+   "end_to_end_ms": 399.96,
+   "hits": 10
+  },
+  "5": {
+   "embed_ms": 8.66,
+   "search_ms": 351.43,
+   "end_to_end_ms": 360.08,
+   "hits": 10
+  },
+  "13": {
+   "embed_ms": 8.91,
+   "search_ms": 499.01,
+   "end_to_end_ms": 507.92,
+   "hits": 10
+  },
+  "36": {
+   "embed_ms": 8.96,
+   "search_ms": 413.21,
+   "end_to_end_ms": 422.17,
+   "hits": 10
+  },
+  "42": {
+   "embed_ms": 38.72,
+   "search_ms": 510.73,
+   "end_to_end_ms": 549.45,
+   "hits": 10
+  },
+  "48": {
+   "embed_ms": 11.43,
+   "search_ms": 452.96,
+   "end_to_end_ms": 464.39,
+   "hits": 10
+  },
+  "49": {
+   "embed_ms": 9.11,
+   "search_ms": 410.44,
+   "end_to_end_ms": 419.56,
+   "hits": 10
+  },
+  "50": {
+   "embed_ms": 6.93,
+   "search_ms": 401.94,
+   "end_to_end_ms": 408.87,
+   "hits": 10
+  },
+  "51": {
+   "embed_ms": 8.02,
+   "search_ms": 440.71,
+   "end_to_end_ms": 448.73,
+   "hits": 10
+  },
+  "53": {
+   "embed_ms": 8.8,
+   "search_ms": 382.29,
+   "end_to_end_ms": 391.09,
+   "hits": 10
+  },
+  "54": {
+   "embed_ms": 10.55,
+   "search_ms": 390.36,
+   "end_to_end_ms": 400.91,
+   "hits": 10
+  },
+  "56": {
+   "embed_ms": 14.07,
+   "search_ms": 475.56,
+   "end_to_end_ms": 489.63,
+   "hits": 10
+  },
+  "57": {
+   "embed_ms": 19.82,
+   "search_ms": 481.29,
+   "end_to_end_ms": 501.11,
+   "hits": 10
+  },
+  "70": {
+   "embed_ms": 7.64,
+   "search_ms": 379.55,
+   "end_to_end_ms": 387.19,
+   "hits": 10
+  },
+  "72": {
+   "embed_ms": 9.61,
+   "search_ms": 362.15,
+   "end_to_end_ms": 371.76,
+   "hits": 10
+  },
+  "75": {
+   "embed_ms": 11.85,
+   "search_ms": 549.13,
+   "end_to_end_ms": 560.98,
+   "hits": 10
+  },
+  "94": {
+   "embed_ms": 9.64,
+   "search_ms": 485.93,
+   "end_to_end_ms": 495.57,
+   "hits": 10
+  },
+  "99": {
+   "embed_ms": 8.89,
+   "search_ms": 475.5,
+   "end_to_end_ms": 484.39,
+   "hits": 10
+  },
+  "100": {
+   "embed_ms": 9.71,
+   "search_ms": 331.5,
+   "end_to_end_ms": 341.22,
+   "hits": 10
+  },
+  "113": {
+   "embed_ms": 10.12,
+   "search_ms": 375.25,
+   "end_to_end_ms": 385.37,
+   "hits": 10
+  },
+  "115": {
+   "embed_ms": 8.15,
+   "search_ms": 383.51,
+   "end_to_end_ms": 391.66,
+   "hits": 10
+  },
+  "118": {
+   "embed_ms": 10.67,
+   "search_ms": 383.96,
+   "end_to_end_ms": 394.63,
+   "hits": 10
+  },
+  "124": {
+   "embed_ms": 9.81,
+   "search_ms": 562.68,
+   "end_to_end_ms": 572.49,
+   "hits": 10
+  },
+  "127": {
+   "embed_ms": 9.67,
+   "search_ms": 428.68,
+   "end_to_end_ms": 438.35,
+   "hits": 10
+  },
+  "128": {
+   "embed_ms": 10.1,
+   "search_ms": 412.66,
+   "end_to_end_ms": 422.76,
+   "hits": 10
+  },
+  "129": {
+   "embed_ms": 9.24,
+   "search_ms": 343.12,
+   "end_to_end_ms": 352.37,
+   "hits": 10
+  },
+  "130": {
+   "embed_ms": 8.66,
+   "search_ms": 314.97,
+   "end_to_end_ms": 323.63,
+   "hits": 10
+  },
+  "132": {
+   "embed_ms": 7.94,
+   "search_ms": 487.85,
+   "end_to_end_ms": 495.79,
+   "hits": 10
+  },
+  "133": {
+   "embed_ms": 25.54,
+   "search_ms": 536.62,
+   "end_to_end_ms": 562.16,
+   "hits": 10
+  },
+  "137": {
+   "embed_ms": 9.63,
+   "search_ms": 359.17,
+   "end_to_end_ms": 368.8,
+   "hits": 10
+  },
+  "141": {
+   "embed_ms": 9.84,
+   "search_ms": 301.03,
+   "end_to_end_ms": 310.87,
+   "hits": 10
+  },
+  "142": {
+   "embed_ms": 15.59,
+   "search_ms": 471.95,
+   "end_to_end_ms": 487.54,
+   "hits": 10
+  },
+  "143": {
+   "embed_ms": 14.4,
+   "search_ms": 439.54,
+   "end_to_end_ms": 453.94,
+   "hits": 10
+  },
+  "146": {
+   "embed_ms": 14.28,
+   "search_ms": 415.03,
+   "end_to_end_ms": 429.31,
+   "hits": 10
+  },
+  "148": {
+   "embed_ms": 6.69,
+   "search_ms": 300.57,
+   "end_to_end_ms": 307.26,
+   "hits": 10
+  },
+  "163": {
+   "embed_ms": 7.56,
+   "search_ms": 337.13,
+   "end_to_end_ms": 344.7,
+   "hits": 10
+  },
+  "171": {
+   "embed_ms": 11.53,
+   "search_ms": 482.5,
+   "end_to_end_ms": 494.03,
+   "hits": 10
+  },
+  "179": {
+   "embed_ms": 7.78,
+   "search_ms": 429.36,
+   "end_to_end_ms": 437.14,
+   "hits": 10
+  },
+  "180": {
+   "embed_ms": 14.24,
+   "search_ms": 481.83,
+   "end_to_end_ms": 496.07,
+   "hits": 10
+  },
+  "183": {
+   "embed_ms": 12.67,
+   "search_ms": 356.14,
+   "end_to_end_ms": 368.81,
+   "hits": 10
+  },
+  "185": {
+   "embed_ms": 7.53,
+   "search_ms": 343,
+   "end_to_end_ms": 350.53,
+   "hits": 10
+  },
+  "198": {
+   "embed_ms": 8.84,
+   "search_ms": 395.1,
+   "end_to_end_ms": 403.94,
+   "hits": 10
+  },
+  "208": {
+   "embed_ms": 7.66,
+   "search_ms": 487.2,
+   "end_to_end_ms": 494.86,
+   "hits": 10
+  },
+  "212": {
+   "embed_ms": 6.51,
+   "search_ms": 294.23,
+   "end_to_end_ms": 300.75,
+   "hits": 10
+  },
+  "213": {
+   "embed_ms": 11.44,
+   "search_ms": 409.91,
+   "end_to_end_ms": 421.35,
+   "hits": 10
+  },
+  "216": {
+   "embed_ms": 8.88,
+   "search_ms": 509.69,
+   "end_to_end_ms": 518.57,
+   "hits": 10
+  },
+  "217": {
+   "embed_ms": 8.15,
+   "search_ms": 463.97,
+   "end_to_end_ms": 472.11,
+   "hits": 10
+  },
+  "218": {
+   "embed_ms": 9.21,
+   "search_ms": 499.04,
+   "end_to_end_ms": 508.25,
+   "hits": 10
+  },
+  "219": {
+   "embed_ms": 8.82,
+   "search_ms": 509.79,
+   "end_to_end_ms": 518.61,
+   "hits": 10
+  },
+  "230": {
+   "embed_ms": 9.99,
+   "search_ms": 563.94,
+   "end_to_end_ms": 573.93,
+   "hits": 10
+  },
+  "232": {
+   "embed_ms": 19.47,
+   "search_ms": 524.09,
+   "end_to_end_ms": 543.56,
+   "hits": 10
+  },
+  "233": {
+   "embed_ms": 22.4,
+   "search_ms": 374.34,
+   "end_to_end_ms": 396.73,
+   "hits": 10
+  },
+  "236": {
+   "embed_ms": 8.37,
+   "search_ms": 353.58,
+   "end_to_end_ms": 361.94,
+   "hits": 10
+  },
+  "237": {
+   "embed_ms": 10.49,
+   "search_ms": 538.58,
+   "end_to_end_ms": 549.06,
+   "hits": 10
+  },
+  "238": {
+   "embed_ms": 14.75,
+   "search_ms": 341.88,
+   "end_to_end_ms": 356.63,
+   "hits": 10
+  },
+  "239": {
+   "embed_ms": 7.32,
+   "search_ms": 341.87,
+   "end_to_end_ms": 349.19,
+   "hits": 10
+  },
+  "248": {
+   "embed_ms": 8.1,
+   "search_ms": 394.82,
+   "end_to_end_ms": 402.92,
+   "hits": 10
+  },
+  "249": {
+   "embed_ms": 8.78,
+   "search_ms": 380.53,
+   "end_to_end_ms": 389.3,
+   "hits": 10
+  },
+  "261": {
+   "embed_ms": 10.72,
+   "search_ms": 373.19,
+   "end_to_end_ms": 383.9,
+   "hits": 10
+  },
+  "268": {
+   "embed_ms": 6.55,
+   "search_ms": 389.46,
+   "end_to_end_ms": 396.01,
+   "hits": 10
+  },
+  "269": {
+   "embed_ms": 6.49,
+   "search_ms": 386.46,
+   "end_to_end_ms": 392.95,
+   "hits": 10
+  },
+  "274": {
+   "embed_ms": 16.13,
+   "search_ms": 694.53,
+   "end_to_end_ms": 710.66,
+   "hits": 10
+  },
+  "275": {
+   "embed_ms": 13.19,
+   "search_ms": 465.17,
+   "end_to_end_ms": 478.36,
+   "hits": 10
+  },
+  "279": {
+   "embed_ms": 11.17,
+   "search_ms": 438.36,
+   "end_to_end_ms": 449.53,
+   "hits": 10
+  },
+  "294": {
+   "embed_ms": 10.58,
+   "search_ms": 416.13,
+   "end_to_end_ms": 426.72,
+   "hits": 10
+  },
+  "295": {
+   "embed_ms": 17.55,
+   "search_ms": 906.46,
+   "end_to_end_ms": 924,
+   "hits": 10
+  },
+  "298": {
+   "embed_ms": 23.77,
+   "search_ms": 537.2,
+   "end_to_end_ms": 560.97,
+   "hits": 10
+  },
+  "300": {
+   "embed_ms": 23.9,
+   "search_ms": 542.18,
+   "end_to_end_ms": 566.07,
+   "hits": 10
+  },
+  "303": {
+   "embed_ms": 11.08,
+   "search_ms": 351.07,
+   "end_to_end_ms": 362.15,
+   "hits": 10
+  },
+  "312": {
+   "embed_ms": 10.06,
+   "search_ms": 363.99,
+   "end_to_end_ms": 374.06,
+   "hits": 10
+  },
+  "314": {
+   "embed_ms": 20.75,
+   "search_ms": 1109.85,
+   "end_to_end_ms": 1130.6,
+   "hits": 10
+  },
+  "324": {
+   "embed_ms": 43.65,
+   "search_ms": 441.72,
+   "end_to_end_ms": 485.37,
+   "hits": 10
+  },
+  "327": {
+   "embed_ms": 10.44,
+   "search_ms": 537.66,
+   "end_to_end_ms": 548.1,
+   "hits": 10
+  },
+  "338": {
+   "embed_ms": 16.76,
+   "search_ms": 566.29,
+   "end_to_end_ms": 583.04,
+   "hits": 10
+  },
+  "343": {
+   "embed_ms": 11.77,
+   "search_ms": 399.29,
+   "end_to_end_ms": 411.06,
+   "hits": 10
+  },
+  "350": {
+   "embed_ms": 10.59,
+   "search_ms": 408.05,
+   "end_to_end_ms": 418.64,
+   "hits": 10
+  },
+  "354": {
+   "embed_ms": 11.95,
+   "search_ms": 416.5,
+   "end_to_end_ms": 428.44,
+   "hits": 10
+  },
+  "362": {
+   "embed_ms": 14.37,
+   "search_ms": 474.41,
+   "end_to_end_ms": 488.78,
+   "hits": 10
+  },
+  "380": {
+   "embed_ms": 8.39,
+   "search_ms": 388.71,
+   "end_to_end_ms": 397.1,
+   "hits": 10
+  },
+  "384": {
+   "embed_ms": 10.31,
+   "search_ms": 407.79,
+   "end_to_end_ms": 418.1,
+   "hits": 10
+  },
+  "385": {
+   "embed_ms": 11.93,
+   "search_ms": 391.69,
+   "end_to_end_ms": 403.62,
+   "hits": 10
+  },
+  "386": {
+   "embed_ms": 10.06,
+   "search_ms": 368.77,
+   "end_to_end_ms": 378.84,
+   "hits": 10
+  },
+  "388": {
+   "embed_ms": 7.89,
+   "search_ms": 654.49,
+   "end_to_end_ms": 662.37,
+   "hits": 10
+  },
+  "399": {
+   "embed_ms": 18.8,
+   "search_ms": 684.28,
+   "end_to_end_ms": 703.08,
+   "hits": 10
+  },
+  "410": {
+   "embed_ms": 28.44,
+   "search_ms": 561.31,
+   "end_to_end_ms": 589.74,
+   "hits": 10
+  },
+  "411": {
+   "embed_ms": 20.35,
+   "search_ms": 538.32,
+   "end_to_end_ms": 558.68,
+   "hits": 10
+  },
+  "415": {
+   "embed_ms": 19.26,
+   "search_ms": 649.3,
+   "end_to_end_ms": 668.56,
+   "hits": 10
+  },
+  "421": {
+   "embed_ms": 12.21,
+   "search_ms": 360.27,
+   "end_to_end_ms": 372.48,
+   "hits": 10
+  },
+  "431": {
+   "embed_ms": 10.56,
+   "search_ms": 435.03,
+   "end_to_end_ms": 445.6,
+   "hits": 10
+  },
+  "436": {
+   "embed_ms": 10.21,
+   "search_ms": 414.42,
+   "end_to_end_ms": 424.63,
+   "hits": 10
+  },
+  "437": {
+   "embed_ms": 14.39,
+   "search_ms": 427.41,
+   "end_to_end_ms": 441.8,
+   "hits": 10
+  },
+  "439": {
+   "embed_ms": 12.25,
+   "search_ms": 449.67,
+   "end_to_end_ms": 461.92,
+   "hits": 10
+  },
+  "440": {
+   "embed_ms": 12.43,
+   "search_ms": 428.87,
+   "end_to_end_ms": 441.29,
+   "hits": 10
+  },
+  "443": {
+   "embed_ms": 10.47,
+   "search_ms": 487.67,
+   "end_to_end_ms": 498.14,
+   "hits": 10
+  },
+  "452": {
+   "embed_ms": 8.97,
+   "search_ms": 333.82,
+   "end_to_end_ms": 342.79,
+   "hits": 10
+  },
+  "475": {
+   "embed_ms": 9.57,
+   "search_ms": 380.87,
+   "end_to_end_ms": 390.44,
+   "hits": 10
+  },
+  "478": {
+   "embed_ms": 17.09,
+   "search_ms": 464.22,
+   "end_to_end_ms": 481.31,
+   "hits": 10
+  },
+  "491": {
+   "embed_ms": 14.1,
+   "search_ms": 470.25,
+   "end_to_end_ms": 484.35,
+   "hits": 10
+  },
+  "501": {
+   "embed_ms": 6.72,
+   "search_ms": 426.6,
+   "end_to_end_ms": 433.32,
+   "hits": 10
+  },
+  "502": {
+   "embed_ms": 9.92,
+   "search_ms": 298.33,
+   "end_to_end_ms": 308.24,
+   "hits": 10
+  },
+  "507": {
+   "embed_ms": 11.9,
+   "search_ms": 518.59,
+   "end_to_end_ms": 530.5,
+   "hits": 10
+  },
+  "508": {
+   "embed_ms": 10.13,
+   "search_ms": 407.98,
+   "end_to_end_ms": 418.12,
+   "hits": 10
+  },
+  "513": {
+   "embed_ms": 8.26,
+   "search_ms": 456.97,
+   "end_to_end_ms": 465.22,
+   "hits": 10
+  },
+  "514": {
+   "embed_ms": 13.68,
+   "search_ms": 507.53,
+   "end_to_end_ms": 521.21,
+   "hits": 10
+  },
+  "516": {
+   "embed_ms": 11.96,
+   "search_ms": 484.23,
+   "end_to_end_ms": 496.19,
+   "hits": 10
+  },
+  "517": {
+   "embed_ms": 7.67,
+   "search_ms": 531.57,
+   "end_to_end_ms": 539.24,
+   "hits": 10
+  },
+  "521": {
+   "embed_ms": 16.72,
+   "search_ms": 544.89,
+   "end_to_end_ms": 561.61,
+   "hits": 10
+  },
+  "525": {
+   "embed_ms": 14.41,
+   "search_ms": 453.69,
+   "end_to_end_ms": 468.1,
+   "hits": 10
+  },
+  "527": {
+   "embed_ms": 16.87,
+   "search_ms": 462.65,
+   "end_to_end_ms": 479.52,
+   "hits": 10
+  },
+  "528": {
+   "embed_ms": 26.48,
+   "search_ms": 593.17,
+   "end_to_end_ms": 619.65,
+   "hits": 10
+  },
+  "532": {
+   "embed_ms": 11.63,
+   "search_ms": 482.69,
+   "end_to_end_ms": 494.32,
+   "hits": 10
+  },
+  "533": {
+   "embed_ms": 16.02,
+   "search_ms": 481.22,
+   "end_to_end_ms": 497.24,
+   "hits": 10
+  },
+  "535": {
+   "embed_ms": 8.19,
+   "search_ms": 357.04,
+   "end_to_end_ms": 365.23,
+   "hits": 10
+  },
+  "536": {
+   "embed_ms": 8.85,
+   "search_ms": 370.89,
+   "end_to_end_ms": 379.75,
+   "hits": 10
+  },
+  "539": {
+   "embed_ms": 8.31,
+   "search_ms": 445.74,
+   "end_to_end_ms": 454.05,
+   "hits": 10
+  },
+  "540": {
+   "embed_ms": 11.23,
+   "search_ms": 406.29,
+   "end_to_end_ms": 417.52,
+   "hits": 10
+  },
+  "544": {
+   "embed_ms": 9.84,
+   "search_ms": 498.32,
+   "end_to_end_ms": 508.16,
+   "hits": 10
+  },
+  "549": {
+   "embed_ms": 8.62,
+   "search_ms": 422.05,
+   "end_to_end_ms": 430.67,
+   "hits": 10
+  },
+  "551": {
+   "embed_ms": 16.77,
+   "search_ms": 712.8,
+   "end_to_end_ms": 729.57,
+   "hits": 10
+  },
+  "552": {
+   "embed_ms": 14.77,
+   "search_ms": 493.21,
+   "end_to_end_ms": 507.97,
+   "hits": 10
+  },
+  "554": {
+   "embed_ms": 10.61,
+   "search_ms": 481.61,
+   "end_to_end_ms": 492.22,
+   "hits": 10
+  },
+  "560": {
+   "embed_ms": 10.72,
+   "search_ms": 450.64,
+   "end_to_end_ms": 461.37,
+   "hits": 10
+  },
+  "569": {
+   "embed_ms": 7.51,
+   "search_ms": 324.73,
+   "end_to_end_ms": 332.23,
+   "hits": 10
+  },
+  "575": {
+   "embed_ms": 11.97,
+   "search_ms": 395.82,
+   "end_to_end_ms": 407.79,
+   "hits": 10
+  },
+  "577": {
+   "embed_ms": 15.65,
+   "search_ms": 417.78,
+   "end_to_end_ms": 433.43,
+   "hits": 10
+  },
+  "578": {
+   "embed_ms": 13.11,
+   "search_ms": 453.94,
+   "end_to_end_ms": 467.05,
+   "hits": 10
+  },
+  "587": {
+   "embed_ms": 16.35,
+   "search_ms": 501.09,
+   "end_to_end_ms": 517.44,
+   "hits": 10
+  },
+  "589": {
+   "embed_ms": 12.26,
+   "search_ms": 589.66,
+   "end_to_end_ms": 601.92,
+   "hits": 10
+  },
+  "593": {
+   "embed_ms": 8.32,
+   "search_ms": 428.69,
+   "end_to_end_ms": 437.02,
+   "hits": 10
+  },
+  "597": {
+   "embed_ms": 20.5,
+   "search_ms": 397.12,
+   "end_to_end_ms": 417.62,
+   "hits": 10
+  },
+  "598": {
+   "embed_ms": 12.43,
+   "search_ms": 359.15,
+   "end_to_end_ms": 371.57,
+   "hits": 10
+  },
+  "613": {
+   "embed_ms": 26.33,
+   "search_ms": 423,
+   "end_to_end_ms": 449.33,
+   "hits": 10
+  },
+  "619": {
+   "embed_ms": 10.13,
+   "search_ms": 424.45,
+   "end_to_end_ms": 434.58,
+   "hits": 10
+  },
+  "623": {
+   "embed_ms": 8.79,
+   "search_ms": 472.82,
+   "end_to_end_ms": 481.62,
+   "hits": 10
+  },
+  "628": {
+   "embed_ms": 11.63,
+   "search_ms": 471.91,
+   "end_to_end_ms": 483.54,
+   "hits": 10
+  },
+  "636": {
+   "embed_ms": 16.09,
+   "search_ms": 587.85,
+   "end_to_end_ms": 603.95,
+   "hits": 10
+  },
+  "637": {
+   "embed_ms": 8.51,
+   "search_ms": 552.43,
+   "end_to_end_ms": 560.95,
+   "hits": 10
+  },
+  "641": {
+   "embed_ms": 7.73,
+   "search_ms": 368.8,
+   "end_to_end_ms": 376.52,
+   "hits": 10
+  },
+  "644": {
+   "embed_ms": 6.79,
+   "search_ms": 404.85,
+   "end_to_end_ms": 411.63,
+   "hits": 10
+  },
+  "649": {
+   "embed_ms": 10.34,
+   "search_ms": 593.51,
+   "end_to_end_ms": 603.85,
+   "hits": 10
+  },
+  "659": {
+   "embed_ms": 9.59,
+   "search_ms": 484.86,
+   "end_to_end_ms": 494.46,
+   "hits": 10
+  },
+  "660": {
+   "embed_ms": 8.76,
+   "search_ms": 385.18,
+   "end_to_end_ms": 393.94,
+   "hits": 10
+  },
+  "674": {
+   "embed_ms": 18.5,
+   "search_ms": 481.62,
+   "end_to_end_ms": 500.12,
+   "hits": 10
+  },
+  "684": {
+   "embed_ms": 11.08,
+   "search_ms": 401.06,
+   "end_to_end_ms": 412.14,
+   "hits": 10
+  },
+  "690": {
+   "embed_ms": 17.83,
+   "search_ms": 776.93,
+   "end_to_end_ms": 794.76,
+   "hits": 10
+  },
+  "691": {
+   "embed_ms": 15.79,
+   "search_ms": 519.08,
+   "end_to_end_ms": 534.88,
+   "hits": 10
+  },
+  "692": {
+   "embed_ms": 10.37,
+   "search_ms": 744.84,
+   "end_to_end_ms": 755.21,
+   "hits": 10
+  },
+  "693": {
+   "embed_ms": 8.45,
+   "search_ms": 551.34,
+   "end_to_end_ms": 559.79,
+   "hits": 10
+  },
+  "700": {
+   "embed_ms": 10.1,
+   "search_ms": 422.16,
+   "end_to_end_ms": 432.26,
+   "hits": 10
+  },
+  "702": {
+   "embed_ms": 10.04,
+   "search_ms": 425.41,
+   "end_to_end_ms": 435.45,
+   "hits": 10
+  },
+  "715": {
+   "embed_ms": 11.39,
+   "search_ms": 375.47,
+   "end_to_end_ms": 386.86,
+   "hits": 10
+  },
+  "716": {
+   "embed_ms": 9.06,
+   "search_ms": 418.02,
+   "end_to_end_ms": 427.08,
+   "hits": 10
+  },
+  "718": {
+   "embed_ms": 10.1,
+   "search_ms": 365.17,
+   "end_to_end_ms": 375.27,
+   "hits": 10
+  },
+  "721": {
+   "embed_ms": 12.71,
+   "search_ms": 492.59,
+   "end_to_end_ms": 505.29,
+   "hits": 10
+  },
+  "723": {
+   "embed_ms": 11.49,
+   "search_ms": 423.74,
+   "end_to_end_ms": 435.22,
+   "hits": 10
+  },
+  "727": {
+   "embed_ms": 12,
+   "search_ms": 602.62,
+   "end_to_end_ms": 614.62,
+   "hits": 10
+  },
+  "728": {
+   "embed_ms": 11.12,
+   "search_ms": 459.03,
+   "end_to_end_ms": 470.15,
+   "hits": 10
+  },
+  "729": {
+   "embed_ms": 15.95,
+   "search_ms": 440.01,
+   "end_to_end_ms": 455.96,
+   "hits": 10
+  },
+  "742": {
+   "embed_ms": 9.13,
+   "search_ms": 419.38,
+   "end_to_end_ms": 428.51,
+   "hits": 10
+  },
+  "743": {
+   "embed_ms": 8.71,
+   "search_ms": 406.99,
+   "end_to_end_ms": 415.69,
+   "hits": 10
+  },
+  "744": {
+   "embed_ms": 11.9,
+   "search_ms": 436.98,
+   "end_to_end_ms": 448.89,
+   "hits": 10
+  },
+  "756": {
+   "embed_ms": 10.28,
+   "search_ms": 486.45,
+   "end_to_end_ms": 496.73,
+   "hits": 10
+  },
+  "759": {
+   "embed_ms": 12.92,
+   "search_ms": 381.64,
+   "end_to_end_ms": 394.56,
+   "hits": 10
+  },
+  "768": {
+   "embed_ms": 15.27,
+   "search_ms": 514.37,
+   "end_to_end_ms": 529.64,
+   "hits": 10
+  },
+  "770": {
+   "embed_ms": 15.96,
+   "search_ms": 565.1,
+   "end_to_end_ms": 581.07,
+   "hits": 10
+  },
+  "775": {
+   "embed_ms": 15.34,
+   "search_ms": 466.32,
+   "end_to_end_ms": 481.66,
+   "hits": 10
+  },
+  "781": {
+   "embed_ms": 11.77,
+   "search_ms": 477.7,
+   "end_to_end_ms": 489.47,
+   "hits": 10
+  },
+  "783": {
+   "embed_ms": 11.71,
+   "search_ms": 472.38,
+   "end_to_end_ms": 484.1,
+   "hits": 10
+  },
+  "784": {
+   "embed_ms": 11.07,
+   "search_ms": 459.04,
+   "end_to_end_ms": 470.11,
+   "hits": 10
+  },
+  "785": {
+   "embed_ms": 13.9,
+   "search_ms": 487.56,
+   "end_to_end_ms": 501.45,
+   "hits": 10
+  },
+  "793": {
+   "embed_ms": 8.45,
+   "search_ms": 398.25,
+   "end_to_end_ms": 406.7,
+   "hits": 10
+  },
+  "800": {
+   "embed_ms": 12.07,
+   "search_ms": 380.75,
+   "end_to_end_ms": 392.82,
+   "hits": 10
+  },
+  "805": {
+   "embed_ms": 10.01,
+   "search_ms": 414.07,
+   "end_to_end_ms": 424.09,
+   "hits": 10
+  },
+  "808": {
+   "embed_ms": 7.42,
+   "search_ms": 384.4,
+   "end_to_end_ms": 391.82,
+   "hits": 10
+  },
+  "811": {
+   "embed_ms": 10.92,
+   "search_ms": 510.25,
+   "end_to_end_ms": 521.16,
+   "hits": 10
+  },
+  "814": {
+   "embed_ms": 15.66,
+   "search_ms": 482.1,
+   "end_to_end_ms": 497.75,
+   "hits": 10
+  },
+  "820": {
+   "embed_ms": 7.87,
+   "search_ms": 337.83,
+   "end_to_end_ms": 345.7,
+   "hits": 10
+  },
+  "821": {
+   "embed_ms": 7.63,
+   "search_ms": 344.16,
+   "end_to_end_ms": 351.79,
+   "hits": 10
+  },
+  "823": {
+   "embed_ms": 9.26,
+   "search_ms": 454.54,
+   "end_to_end_ms": 463.8,
+   "hits": 10
+  },
+  "830": {
+   "embed_ms": 15.44,
+   "search_ms": 466.53,
+   "end_to_end_ms": 481.97,
+   "hits": 10
+  },
+  "831": {
+   "embed_ms": 13.15,
+   "search_ms": 429.31,
+   "end_to_end_ms": 442.47,
+   "hits": 10
+  },
+  "832": {
+   "embed_ms": 8.38,
+   "search_ms": 486.67,
+   "end_to_end_ms": 495.06,
+   "hits": 10
+  },
+  "834": {
+   "embed_ms": 10.39,
+   "search_ms": 416.22,
+   "end_to_end_ms": 426.61,
+   "hits": 10
+  },
+  "837": {
+   "embed_ms": 8.57,
+   "search_ms": 436.5,
+   "end_to_end_ms": 445.07,
+   "hits": 10
+  },
+  "839": {
+   "embed_ms": 11.25,
+   "search_ms": 457.72,
+   "end_to_end_ms": 468.97,
+   "hits": 10
+  },
+  "845": {
+   "embed_ms": 11.31,
+   "search_ms": 435.84,
+   "end_to_end_ms": 447.15,
+   "hits": 10
+  },
+  "847": {
+   "embed_ms": 28.36,
+   "search_ms": 443.26,
+   "end_to_end_ms": 471.62,
+   "hits": 10
+  },
+  "852": {
+   "embed_ms": 9.62,
+   "search_ms": 341.6,
+   "end_to_end_ms": 351.22,
+   "hits": 10
+  },
+  "859": {
+   "embed_ms": 7.63,
+   "search_ms": 376.9,
+   "end_to_end_ms": 384.53,
+   "hits": 10
+  },
+  "870": {
+   "embed_ms": 6.55,
+   "search_ms": 398.47,
+   "end_to_end_ms": 405.02,
+   "hits": 10
+  },
+  "873": {
+   "embed_ms": 6.52,
+   "search_ms": 282.97,
+   "end_to_end_ms": 289.48,
+   "hits": 10
+  },
+  "879": {
+   "embed_ms": 9.79,
+   "search_ms": 382.62,
+   "end_to_end_ms": 392.41,
+   "hits": 10
+  },
+  "880": {
+   "embed_ms": 9.86,
+   "search_ms": 474.79,
+   "end_to_end_ms": 484.65,
+   "hits": 10
+  },
+  "882": {
+   "embed_ms": 12.03,
+   "search_ms": 555.18,
+   "end_to_end_ms": 567.21,
+   "hits": 10
+  },
+  "887": {
+   "embed_ms": 8.59,
+   "search_ms": 376.98,
+   "end_to_end_ms": 385.57,
+   "hits": 10
+  },
+  "903": {
+   "embed_ms": 9.86,
+   "search_ms": 380.31,
+   "end_to_end_ms": 390.16,
+   "hits": 10
+  },
+  "904": {
+   "embed_ms": 16.58,
+   "search_ms": 543.07,
+   "end_to_end_ms": 559.65,
+   "hits": 10
+  },
+  "907": {
+   "embed_ms": 10.39,
+   "search_ms": 491.53,
+   "end_to_end_ms": 501.92,
+   "hits": 10
+  },
+  "911": {
+   "embed_ms": 12.29,
+   "search_ms": 468.5,
+   "end_to_end_ms": 480.78,
+   "hits": 10
+  },
+  "913": {
+   "embed_ms": 8.1,
+   "search_ms": 396.56,
+   "end_to_end_ms": 404.66,
+   "hits": 10
+  },
+  "914": {
+   "embed_ms": 12.9,
+   "search_ms": 388.54,
+   "end_to_end_ms": 401.44,
+   "hits": 10
+  },
+  "921": {
+   "embed_ms": 8.17,
+   "search_ms": 369.82,
+   "end_to_end_ms": 377.99,
+   "hits": 10
+  },
+  "922": {
+   "embed_ms": 8.94,
+   "search_ms": 353.32,
+   "end_to_end_ms": 362.26,
+   "hits": 10
+  },
+  "936": {
+   "embed_ms": 9.98,
+   "search_ms": 456.45,
+   "end_to_end_ms": 466.44,
+   "hits": 10
+  },
+  "956": {
+   "embed_ms": 11.13,
+   "search_ms": 543.5,
+   "end_to_end_ms": 554.64,
+   "hits": 10
+  },
+  "957": {
+   "embed_ms": 8.09,
+   "search_ms": 349.4,
+   "end_to_end_ms": 357.49,
+   "hits": 10
+  },
+  "960": {
+   "embed_ms": 6.38,
+   "search_ms": 481.63,
+   "end_to_end_ms": 488,
+   "hits": 10
+  },
+  "967": {
+   "embed_ms": 11.34,
+   "search_ms": 449.68,
+   "end_to_end_ms": 461.02,
+   "hits": 10
+  },
+  "971": {
+   "embed_ms": 12.92,
+   "search_ms": 463.91,
+   "end_to_end_ms": 476.84,
+   "hits": 10
+  },
+  "975": {
+   "embed_ms": 10.28,
+   "search_ms": 354.33,
+   "end_to_end_ms": 364.6,
+   "hits": 10
+  },
+  "982": {
+   "embed_ms": 11.48,
+   "search_ms": 387.92,
+   "end_to_end_ms": 399.4,
+   "hits": 10
+  },
+  "985": {
+   "embed_ms": 10.92,
+   "search_ms": 375.46,
+   "end_to_end_ms": 386.38,
+   "hits": 10
+  },
+  "993": {
+   "embed_ms": 11.76,
+   "search_ms": 467.39,
+   "end_to_end_ms": 479.15,
+   "hits": 10
+  },
+  "1012": {
+   "embed_ms": 9.72,
+   "search_ms": 480.21,
+   "end_to_end_ms": 489.93,
+   "hits": 10
+  },
+  "1014": {
+   "embed_ms": 15.26,
+   "search_ms": 435.49,
+   "end_to_end_ms": 450.75,
+   "hits": 10
+  },
+  "1019": {
+   "embed_ms": 8.64,
+   "search_ms": 409.42,
+   "end_to_end_ms": 418.06,
+   "hits": 10
+  },
+  "1020": {
+   "embed_ms": 13.47,
+   "search_ms": 502.79,
+   "end_to_end_ms": 516.26,
+   "hits": 10
+  },
+  "1021": {
+   "embed_ms": 13.74,
+   "search_ms": 505.16,
+   "end_to_end_ms": 518.9,
+   "hits": 10
+  },
+  "1024": {
+   "embed_ms": 10.13,
+   "search_ms": 598.13,
+   "end_to_end_ms": 608.26,
+   "hits": 10
+  },
+  "1029": {
+   "embed_ms": 13.64,
+   "search_ms": 452.34,
+   "end_to_end_ms": 465.97,
+   "hits": 10
+  },
+  "1041": {
+   "embed_ms": 13.44,
+   "search_ms": 513.27,
+   "end_to_end_ms": 526.71,
+   "hits": 10
+  },
+  "1049": {
+   "embed_ms": 9.19,
+   "search_ms": 335.38,
+   "end_to_end_ms": 344.57,
+   "hits": 10
+  },
+  "1062": {
+   "embed_ms": 11.73,
+   "search_ms": 472.08,
+   "end_to_end_ms": 483.8,
+   "hits": 10
+  },
+  "1086": {
+   "embed_ms": 12.96,
+   "search_ms": 444.95,
+   "end_to_end_ms": 457.91,
+   "hits": 10
+  },
+  "1088": {
+   "embed_ms": 9.49,
+   "search_ms": 441.67,
+   "end_to_end_ms": 451.15,
+   "hits": 10
+  },
+  "1089": {
+   "embed_ms": 12.74,
+   "search_ms": 409.72,
+   "end_to_end_ms": 422.47,
+   "hits": 10
+  },
+  "1099": {
+   "embed_ms": 6.58,
+   "search_ms": 318.94,
+   "end_to_end_ms": 325.52,
+   "hits": 10
+  },
+  "1100": {
+   "embed_ms": 6.32,
+   "search_ms": 326.38,
+   "end_to_end_ms": 332.7,
+   "hits": 10
+  },
+  "1104": {
+   "embed_ms": 14.33,
+   "search_ms": 682.44,
+   "end_to_end_ms": 696.77,
+   "hits": 10
+  },
+  "1107": {
+   "embed_ms": 8.09,
+   "search_ms": 335.46,
+   "end_to_end_ms": 343.54,
+   "hits": 10
+  },
+  "1110": {
+   "embed_ms": 7.75,
+   "search_ms": 379.85,
+   "end_to_end_ms": 387.59,
+   "hits": 10
+  },
+  "1121": {
+   "embed_ms": 14.32,
+   "search_ms": 444.13,
+   "end_to_end_ms": 458.45,
+   "hits": 10
+  },
+  "1130": {
+   "embed_ms": 13.64,
+   "search_ms": 405.49,
+   "end_to_end_ms": 419.13,
+   "hits": 10
+  },
+  "1132": {
+   "embed_ms": 12.18,
+   "search_ms": 461.94,
+   "end_to_end_ms": 474.12,
+   "hits": 10
+  },
+  "1137": {
+   "embed_ms": 8.55,
+   "search_ms": 438.34,
+   "end_to_end_ms": 446.89,
+   "hits": 10
+  },
+  "1140": {
+   "embed_ms": 9.88,
+   "search_ms": 422.5,
+   "end_to_end_ms": 432.38,
+   "hits": 10
+  },
+  "1144": {
+   "embed_ms": 10.45,
+   "search_ms": 348.57,
+   "end_to_end_ms": 359.02,
+   "hits": 10
+  },
+  "1146": {
+   "embed_ms": 7.84,
+   "search_ms": 353.79,
+   "end_to_end_ms": 361.63,
+   "hits": 10
+  },
+  "1150": {
+   "embed_ms": 11.26,
+   "search_ms": 456.26,
+   "end_to_end_ms": 467.52,
+   "hits": 10
+  },
+  "1163": {
+   "embed_ms": 9.53,
+   "search_ms": 388.43,
+   "end_to_end_ms": 397.96,
+   "hits": 10
+  },
+  "1175": {
+   "embed_ms": 7.93,
+   "search_ms": 387.82,
+   "end_to_end_ms": 395.76,
+   "hits": 10
+  },
+  "1179": {
+   "embed_ms": 20.71,
+   "search_ms": 398.48,
+   "end_to_end_ms": 419.2,
+   "hits": 10
+  },
+  "1180": {
+   "embed_ms": 8.09,
+   "search_ms": 397.6,
+   "end_to_end_ms": 405.69,
+   "hits": 10
+  },
+  "1185": {
+   "embed_ms": 21.35,
+   "search_ms": 503.03,
+   "end_to_end_ms": 524.38,
+   "hits": 10
+  },
+  "1187": {
+   "embed_ms": 14.5,
+   "search_ms": 464.67,
+   "end_to_end_ms": 479.17,
+   "hits": 10
+  },
+  "1191": {
+   "embed_ms": 7.84,
+   "search_ms": 386.65,
+   "end_to_end_ms": 394.49,
+   "hits": 10
+  },
+  "1194": {
+   "embed_ms": 15,
+   "search_ms": 391.17,
+   "end_to_end_ms": 406.18,
+   "hits": 10
+  },
+  "1196": {
+   "embed_ms": 8.48,
+   "search_ms": 409.81,
+   "end_to_end_ms": 418.29,
+   "hits": 10
+  },
+  "1197": {
+   "embed_ms": 8.76,
+   "search_ms": 412.33,
+   "end_to_end_ms": 421.08,
+   "hits": 10
+  },
+  "1199": {
+   "embed_ms": 12.03,
+   "search_ms": 501.77,
+   "end_to_end_ms": 513.8,
+   "hits": 10
+  },
+  "1200": {
+   "embed_ms": 16.37,
+   "search_ms": 509.4,
+   "end_to_end_ms": 525.77,
+   "hits": 10
+  },
+  "1202": {
+   "embed_ms": 10.92,
+   "search_ms": 414.16,
+   "end_to_end_ms": 425.08,
+   "hits": 10
+  },
+  "1204": {
+   "embed_ms": 13.06,
+   "search_ms": 443.67,
+   "end_to_end_ms": 456.73,
+   "hits": 10
+  },
+  "1207": {
+   "embed_ms": 16.09,
+   "search_ms": 449.59,
+   "end_to_end_ms": 465.68,
+   "hits": 10
+  },
+  "1213": {
+   "embed_ms": 9.69,
+   "search_ms": 446.95,
+   "end_to_end_ms": 456.64,
+   "hits": 10
+  },
+  "1216": {
+   "embed_ms": 9.84,
+   "search_ms": 402.87,
+   "end_to_end_ms": 412.71,
+   "hits": 10
+  },
+  "1221": {
+   "embed_ms": 10.75,
+   "search_ms": 453.07,
+   "end_to_end_ms": 463.82,
+   "hits": 10
+  },
+  "1225": {
+   "embed_ms": 11.67,
+   "search_ms": 523.59,
+   "end_to_end_ms": 535.26,
+   "hits": 10
+  },
+  "1226": {
+   "embed_ms": 10.14,
+   "search_ms": 446.94,
+   "end_to_end_ms": 457.08,
+   "hits": 10
+  },
+  "1232": {
+   "embed_ms": 22.56,
+   "search_ms": 423.85,
+   "end_to_end_ms": 446.4,
+   "hits": 10
+  },
+  "1241": {
+   "embed_ms": 10.39,
+   "search_ms": 355.43,
+   "end_to_end_ms": 365.82,
+   "hits": 10
+  },
+  "1245": {
+   "embed_ms": 10.26,
+   "search_ms": 309.15,
+   "end_to_end_ms": 319.41,
+   "hits": 10
+  },
+  "1259": {
+   "embed_ms": 15.15,
+   "search_ms": 491.66,
+   "end_to_end_ms": 506.81,
+   "hits": 10
+  },
+  "1262": {
+   "embed_ms": 10.19,
+   "search_ms": 378.17,
+   "end_to_end_ms": 388.36,
+   "hits": 10
+  },
+  "1266": {
+   "embed_ms": 14.2,
+   "search_ms": 504.84,
+   "end_to_end_ms": 519.04,
+   "hits": 10
+  },
+  "1270": {
+   "embed_ms": 9.04,
+   "search_ms": 541.26,
+   "end_to_end_ms": 550.31,
+   "hits": 10
+  },
+  "1271": {
+   "embed_ms": 13.65,
+   "search_ms": 458.62,
+   "end_to_end_ms": 472.27,
+   "hits": 10
+  },
+  "1272": {
+   "embed_ms": 10.32,
+   "search_ms": 375.74,
+   "end_to_end_ms": 386.06,
+   "hits": 10
+  },
+  "1273": {
+   "embed_ms": 10.09,
+   "search_ms": 393.65,
+   "end_to_end_ms": 403.74,
+   "hits": 10
+  },
+  "1274": {
+   "embed_ms": 18.39,
+   "search_ms": 456.52,
+   "end_to_end_ms": 474.92,
+   "hits": 10
+  },
+  "1278": {
+   "embed_ms": 9.83,
+   "search_ms": 365.98,
+   "end_to_end_ms": 375.82,
+   "hits": 10
+  },
+  "1279": {
+   "embed_ms": 10.85,
+   "search_ms": 369.3,
+   "end_to_end_ms": 380.15,
+   "hits": 10
+  },
+  "1280": {
+   "embed_ms": 13.97,
+   "search_ms": 569.06,
+   "end_to_end_ms": 583.02,
+   "hits": 10
+  },
+  "1281": {
+   "embed_ms": 15.8,
+   "search_ms": 513.08,
+   "end_to_end_ms": 528.88,
+   "hits": 10
+  },
+  "1282": {
+   "embed_ms": 12.48,
+   "search_ms": 431.79,
+   "end_to_end_ms": 444.27,
+   "hits": 10
+  },
+  "1290": {
+   "embed_ms": 7.7,
+   "search_ms": 376.12,
+   "end_to_end_ms": 383.82,
+   "hits": 10
+  },
+  "1292": {
+   "embed_ms": 8.99,
+   "search_ms": 478.31,
+   "end_to_end_ms": 487.3,
+   "hits": 10
+  },
+  "1298": {
+   "embed_ms": 13.71,
+   "search_ms": 463.24,
+   "end_to_end_ms": 476.95,
+   "hits": 10
+  },
+  "1303": {
+   "embed_ms": 7.67,
+   "search_ms": 393.26,
+   "end_to_end_ms": 400.93,
+   "hits": 10
+  },
+  "1316": {
+   "embed_ms": 8.88,
+   "search_ms": 355.63,
+   "end_to_end_ms": 364.52,
+   "hits": 10
+  },
+  "1319": {
+   "embed_ms": 8.19,
+   "search_ms": 378.75,
+   "end_to_end_ms": 386.94,
+   "hits": 10
+  },
+  "1320": {
+   "embed_ms": 11.76,
+   "search_ms": 385.41,
+   "end_to_end_ms": 397.17,
+   "hits": 10
+  },
+  "1332": {
+   "embed_ms": 15.83,
+   "search_ms": 662.91,
+   "end_to_end_ms": 678.75,
+   "hits": 10
+  },
+  "1335": {
+   "embed_ms": 8.26,
+   "search_ms": 423.93,
+   "end_to_end_ms": 432.19,
+   "hits": 10
+  },
+  "1336": {
+   "embed_ms": 7.95,
+   "search_ms": 422.82,
+   "end_to_end_ms": 430.77,
+   "hits": 10
+  },
+  "1337": {
+   "embed_ms": 14.02,
+   "search_ms": 465.88,
+   "end_to_end_ms": 479.9,
+   "hits": 10
+  },
+  "1339": {
+   "embed_ms": 11.84,
+   "search_ms": 490.06,
+   "end_to_end_ms": 501.9,
+   "hits": 10
+  },
+  "1344": {
+   "embed_ms": 15.47,
+   "search_ms": 496.1,
+   "end_to_end_ms": 511.57,
+   "hits": 10
+  },
+  "1352": {
+   "embed_ms": 10.21,
+   "search_ms": 456.03,
+   "end_to_end_ms": 466.24,
+   "hits": 10
+  },
+  "1359": {
+   "embed_ms": 14.03,
+   "search_ms": 653.63,
+   "end_to_end_ms": 667.67,
+   "hits": 10
+  },
+  "1362": {
+   "embed_ms": 8.31,
+   "search_ms": 412.25,
+   "end_to_end_ms": 420.56,
+   "hits": 10
+  },
+  "1363": {
+   "embed_ms": 8.84,
+   "search_ms": 416.79,
+   "end_to_end_ms": 425.63,
+   "hits": 10
+  },
+  "1368": {
+   "embed_ms": 7.48,
+   "search_ms": 381.1,
+   "end_to_end_ms": 388.58,
+   "hits": 10
+  },
+  "1370": {
+   "embed_ms": 6.93,
+   "search_ms": 379.4,
+   "end_to_end_ms": 386.33,
+   "hits": 10
+  },
+  "1379": {
+   "embed_ms": 9.21,
+   "search_ms": 369.99,
+   "end_to_end_ms": 379.2,
+   "hits": 10
+  },
+  "1382": {
+   "embed_ms": 8.72,
+   "search_ms": 434.74,
+   "end_to_end_ms": 443.46,
+   "hits": 10
+  },
+  "1385": {
+   "embed_ms": 6.75,
+   "search_ms": 369.03,
+   "end_to_end_ms": 375.78,
+   "hits": 10
+  },
+  "1389": {
+   "embed_ms": 9.33,
+   "search_ms": 399.82,
+   "end_to_end_ms": 409.15,
+   "hits": 10
+  },
+  "1395": {
+   "embed_ms": 15.09,
+   "search_ms": 471.34,
+   "end_to_end_ms": 486.43,
+   "hits": 10
+  }
+ },
+ "run": {
+  "1": [
+   "40212412",
+   "43385013",
+   "27049238",
+   "25404036",
+   "10906636",
+   "803312",
+   "4346436",
+   "31715818",
+   "7583104",
+   "10786948"
+  ],
+  "3": [
+   "14717500",
+   "2739854",
+   "19058822",
+   "4414547",
+   "23389795",
+   "13914198",
+   "25536577"
+  ],
+  "5": [
+   "13734012",
+   "19824183",
+   "1292369",
+   "17333231",
+   "52180874",
+   "17236106",
+   "29564505",
+   "1805641"
+  ],
+  "13": [
+   "7662395",
+   "1263446",
+   "8842332",
+   "28633594",
+   "16322674",
+   "26611834",
+   "17450673",
+   "2425364"
+  ],
+  "36": [
+   "42441846",
+   "37424881",
+   "33409100",
+   "16252863",
+   "11705328",
+   "18557974"
+  ],
+  "42": [
+   "18174210",
+   "40913091"
+  ],
+  "48": [
+   "13734012",
+   "18617259",
+   "13959707",
+   "31229233",
+   "24512064",
+   "17454301",
+   "3672261",
+   "5398179",
+   "13322804"
+  ],
+  "49": [
+   "5953485",
+   "5702790",
+   "23913146",
+   "86602746",
+   "18654430",
+   "7029990"
+  ],
+  "50": [
+   "12580014",
+   "25738896",
+   "39559521",
+   "18488986",
+   "4561402",
+   "19736671"
+  ],
+  "51": [
+   "8963413",
+   "45638119",
+   "21439640",
+   "7821634",
+   "13069283",
+   "9394119",
+   "13007205",
+   "17648235"
+  ],
+  "53": [
+   "45638119",
+   "8963413",
+   "21439640",
+   "24349992",
+   "25973484",
+   "7821634",
+   "17648235",
+   "13007205"
+  ],
+  "54": [
+   "3419709",
+   "3973445",
+   "49556906",
+   "22036571",
+   "1590744",
+   "19313533",
+   "24721866",
+   "38533515"
+  ],
+  "56": [
+   "4709641",
+   "22185730",
+   "15347087",
+   "22116439"
+  ],
+  "57": [
+   "4709641",
+   "22185730",
+   "15347087",
+   "22116439"
+  ],
+  "70": [
+   "5956380",
+   "21307488",
+   "12240507",
+   "4414547",
+   "4389394",
+   "23985464",
+   "43880096"
+  ],
+  "72": [
+   "6076903",
+   "30369606",
+   "11535539",
+   "4587978",
+   "3825472",
+   "5700349",
+   "19485649",
+   "39506601"
+  ],
+  "75": [
+   "13965483",
+   "4387784",
+   "25657127",
+   "36233757",
+   "2837758"
+  ],
+  "94": [
+   "20428155",
+   "1215116",
+   "13070316",
+   "39424916",
+   "11441172",
+   "17327939",
+   "27240699",
+   "46926352",
+   "6503185"
+  ],
+  "99": [
+   "18810195",
+   "22191759",
+   "21754541",
+   "25942757",
+   "2177022",
+   "20313748"
+  ],
+  "100": [
+   "4381486",
+   "13116880",
+   "25516011",
+   "92499",
+   "40234452",
+   "30714190",
+   "34982259",
+   "30152134",
+   "22186938",
+   "3391547"
+  ],
+  "113": [
+   "1759213",
+   "25816994",
+   "6157837",
+   "43417006",
+   "14584755",
+   "26199970"
+  ],
+  "115": [
+   "33872649",
+   "2140513",
+   "19756935",
+   "35520219"
+  ],
+  "118": [
+   "6372244",
+   "4465735",
+   "32454714"
+  ],
+  "124": [
+   "4883040",
+   "7111021",
+   "31363207"
+  ],
+  "127": [
+   "35231675",
+   "21598000",
+   "52180874",
+   "293661"
+  ],
+  "128": [
+   "1122279",
+   "23513718",
+   "25175997",
+   "79447",
+   "4890578",
+   "243694"
+  ],
+  "129": [
+   "27768226"
+  ],
+  "130": [
+   "27768226"
+  ],
+  "132": [
+   "45401535",
+   "27615329",
+   "21181273",
+   "6945691",
+   "15648443",
+   "7613033",
+   "6407356"
+  ],
+  "133": [
+   "12640810",
+   "17934082",
+   "14328288",
+   "19752008",
+   "9507605",
+   "16280642",
+   "12785130",
+   "45764440"
+  ],
+  "137": [
+   "26016929",
+   "10893238",
+   "457630",
+   "21914176",
+   "10536636"
+  ],
+  "141": [
+   "14437255",
+   "10624000",
+   "6955746",
+   "38794814"
+  ],
+  "142": [
+   "10582939",
+   "40164383",
+   "19511011",
+   "4416964",
+   "24795767",
+   "301866",
+   "43587663"
+  ],
+  "143": [
+   "10582939",
+   "40164383",
+   "4416964",
+   "19511011",
+   "24766509",
+   "301866",
+   "43587663"
+  ],
+  "146": [
+   "10582939",
+   "40164383",
+   "24766509",
+   "4416964",
+   "24825841",
+   "6280907",
+   "15337254"
+  ],
+  "148": [
+   "1084345",
+   "56528795",
+   "15728433",
+   "10012166",
+   "52887689",
+   "4452659"
+  ],
+  "163": [
+   "18872233",
+   "43220289",
+   "19071857"
+  ],
+  "171": [
+   "12670680",
+   "28015516",
+   "28149602",
+   "14853989",
+   "5448119"
+  ],
+  "179": [
+   "16322674",
+   "37480103",
+   "17450673",
+   "5487448",
+   "25973484"
+  ],
+  "180": [
+   "16966326",
+   "9217800",
+   "13380011",
+   "13717103"
+  ],
+  "183": [
+   "10078024",
+   "188911",
+   "2853291",
+   "12827098",
+   "8137081",
+   "3495456",
+   "24707550",
+   "1122198",
+   "5415832",
+   "44562221"
+  ],
+  "185": [
+   "23557241",
+   "22401720",
+   "13519661",
+   "18340282",
+   "13007205",
+   "2015126",
+   "3285322"
+  ],
+  "198": [
+   "13778710",
+   "2177022",
+   "29347970",
+   "42731834",
+   "25942757",
+   "17934603",
+   "19307912"
+  ],
+  "208": [
+   "13519661",
+   "21439640",
+   "9394119",
+   "2140497",
+   "22482820",
+   "4886637"
+  ],
+  "212": [
+   "14475235",
+   "11935250",
+   "22038539",
+   "9291668",
+   "4434951",
+   "4679264",
+   "7808055"
+  ],
+  "213": [
+   "27054878",
+   "20887554",
+   "750781",
+   "40156901"
+  ],
+  "216": [
+   "22174015",
+   "21366394",
+   "40365566",
+   "41877386",
+   "22210434",
+   "21363424"
+  ],
+  "217": [
+   "21366394",
+   "41877386",
+   "22210434",
+   "21363424"
+  ],
+  "218": [
+   "21366394",
+   "40365566",
+   "883747",
+   "20311968"
+  ],
+  "219": [
+   "21366394",
+   "883747",
+   "40365566",
+   "20311968"
+  ],
+  "230": [
+   "3067015",
+   "5849439",
+   "45638119",
+   "11457219",
+   "38028419",
+   "19487477"
+  ],
+  "232": [
+   "7655029",
+   "10536636",
+   "29090823",
+   "21914176",
+   "8298120",
+   "457630"
+  ],
+  "233": [
+   "4388470",
+   "14225271",
+   "28390999",
+   "23581096",
+   "36708463",
+   "12232678"
+  ],
+  "236": [
+   "4388470",
+   "14225271",
+   "86129154",
+   "37822406",
+   "28390999",
+   "23581096",
+   "36708463"
+  ],
+  "237": [
+   "17416520",
+   "4942718",
+   "12881593",
+   "34386619",
+   "35085326",
+   "2851611",
+   "12824568"
+  ],
+  "238": [
+   "21909315",
+   "28704738",
+   "36654066",
+   "2251426",
+   "23017040",
+   "32556431",
+   "4463811"
+  ],
+  "239": [
+   "516867",
+   "615047",
+   "19343151",
+   "22264117",
+   "3230557",
+   "9291668",
+   "15521377",
+   "6896063"
+  ],
+  "248": [
+   "1568684",
+   "21547032",
+   "25050364",
+   "23369842",
+   "19205437",
+   "26112696"
+  ],
+  "249": [
+   "1568684",
+   "25050364",
+   "19205437",
+   "23369842",
+   "4463588",
+   "26112696"
+  ],
+  "261": [
+   "35271381",
+   "1122279",
+   "25822299",
+   "46743299",
+   "52175065",
+   "32322418"
+  ],
+  "268": [
+   "25687558",
+   "36838958",
+   "1568684",
+   "970012",
+   "1507222",
+   "34582256",
+   "13000926",
+   "40232172"
+  ],
+  "269": [
+   "25687558",
+   "36838958",
+   "970012",
+   "1568684",
+   "13000926",
+   "34582256",
+   "1507222"
+  ],
+  "274": [
+   "11614737",
+   "5114940"
+  ],
+  "275": [
+   "4920376",
+   "4961038",
+   "85665741",
+   "1285713",
+   "28651643",
+   "17462437"
+  ],
+  "279": [
+   "14376683",
+   "83667891",
+   "37677954",
+   "87986426",
+   "46193478"
+  ],
+  "294": [
+   "10874408",
+   "4305576",
+   "32638085",
+   "9704467",
+   "26596106",
+   "16237005",
+   "23604601",
+   "16686383",
+   "23664875",
+   "10300888"
+  ],
+  "295": [
+   "20310709",
+   "24044977",
+   "40365566",
+   "22791348",
+   "29423324",
+   "1022115"
+  ],
+  "298": [
+   "39381118",
+   "25439264",
+   "9588931",
+   "8654183",
+   "23403754",
+   "15836115",
+   "35962023",
+   "23887844",
+   "3553087",
+   "2601324"
+  ],
+  "300": [
+   "16120395",
+   "39929509",
+   "3553087",
+   "15551129",
+   "12652963",
+   "6828370",
+   "4421742"
+  ],
+  "303": [
+   "4085204",
+   "17587795",
+   "28928964",
+   "28390999",
+   "13639330",
+   "5278233"
+  ],
+  "312": [
+   "14464451",
+   "13123189",
+   "6173523",
+   "32770503",
+   "11244195",
+   "15966318"
+  ],
+  "314": [
+   "2638387",
+   "544971",
+   "4347374",
+   "41314611",
+   "24896957",
+   "25813706"
+  ],
+  "324": [
+   "5260382",
+   "24612804",
+   "19510470",
+   "15248287",
+   "2014909",
+   "13509809",
+   "23816832",
+   "4658268"
+  ],
+  "327": [
+   "17997584",
+   "4418070",
+   "19912367",
+   "3504761",
+   "27279525",
+   "1243475",
+   "24423427",
+   "14474178",
+   "26731863"
+  ],
+  "338": [
+   "23349986",
+   "24211561",
+   "36288526"
+  ],
+  "343": [
+   "23783727",
+   "7873737",
+   "5884524",
+   "38630735",
+   "29253460",
+   "7640792",
+   "11939159"
+  ],
+  "350": [
+   "16927286",
+   "23342686",
+   "13072112",
+   "39729277",
+   "2479538",
+   "26378103"
+  ],
+  "354": [
+   "8774475",
+   "1241113",
+   "34103335",
+   "18953920",
+   "164985",
+   "15832146",
+   "1866911"
+  ],
+  "362": [
+   "38587347",
+   "15058155",
+   "5003144",
+   "15488881",
+   "37182501",
+   "24879055",
+   "23305884",
+   "38899659"
+  ],
+  "380": [
+   "19005293",
+   "40365566",
+   "219475",
+   "3835423",
+   "3619931",
+   "24917562",
+   "25942757",
+   "12370881"
+  ],
+  "384": [
+   "51972698",
+   "25451374",
+   "8582337",
+   "40666943",
+   "581832"
+  ],
+  "385": [
+   "1032372",
+   "9955779",
+   "32742683",
+   "9767444",
+   "15435343",
+   "5991309",
+   "49432306",
+   "20754359"
+  ],
+  "386": [
+   "16495649",
+   "42404093",
+   "34544514",
+   "21260231"
+  ],
+  "388": [
+   "21602220",
+   "1148122",
+   "471735",
+   "4641348",
+   "22153455"
+  ],
+  "399": [
+   "791050",
+   "42387637",
+   "471921",
+   "13770184",
+   "21003930"
+  ],
+  "410": [
+   "14924526",
+   "15889329",
+   "1410197",
+   "116792",
+   "35520219",
+   "13757347",
+   "25416944",
+   "810480"
+  ],
+  "411": [
+   "14924526",
+   "15889329",
+   "1410197",
+   "116792",
+   "29723642",
+   "13757347",
+   "35520219",
+   "25416944"
+  ],
+  "415": [
+   "20937018",
+   "24906548",
+   "18852643",
+   "4709641",
+   "12443371"
+  ],
+  "421": [
+   "6944800",
+   "1065627",
+   "21598000",
+   "43224840",
+   "5991309",
+   "2177022",
+   "5839365",
+   "8250852",
+   "25435456",
+   "39281140"
+  ],
+  "431": [
+   "2543135",
+   "2686003",
+   "4399311",
+   "25251625",
+   "23887844",
+   "14848619",
+   "10993232",
+   "19922508",
+   "23868856"
+  ],
+  "436": [
+   "14637235",
+   "12588500",
+   "8331432",
+   "406733",
+   "13791206",
+   "23269537"
+  ],
+  "437": [
+   "5765455",
+   "39851630",
+   "2359152",
+   "6000423",
+   "8083310",
+   "5836",
+   "5782614",
+   "3863543"
+  ],
+  "439": [
+   "4423559",
+   "5395426",
+   "17017465",
+   "18575183",
+   "4932668",
+   "23804187",
+   "5944514"
+  ],
+  "440": [
+   "4423559",
+   "5395426",
+   "17017465",
+   "18575183",
+   "4932668",
+   "5944514"
+  ],
+  "443": [
+   "10165258",
+   "9911547",
+   "19583924",
+   "16728949",
+   "13116880",
+   "92499",
+   "12462961"
+  ],
+  "452": [
+   "16237005",
+   "464511",
+   "9154703",
+   "8290760",
+   "18264714",
+   "12232678",
+   "4632921",
+   "10546779"
+  ],
+  "475": [
+   "18810195",
+   "35543846",
+   "195689757",
+   "23576165",
+   "2919030",
+   "8477699",
+   "23148978",
+   "8724666"
+  ],
+  "478": [
+   "14767844",
+   "34854444",
+   "19005293",
+   "2506153",
+   "10562341",
+   "40323148",
+   "3788528",
+   "21320417"
+  ],
+  "491": [
+   "56893404",
+   "834336",
+   "9394119",
+   "13450938",
+   "19822046",
+   "17695748",
+   "2138843",
+   "24704139",
+   "33960383"
+  ],
+  "501": [
+   "17930286",
+   "24865781",
+   "21274919",
+   "24285403",
+   "6191684",
+   "24510595"
+  ],
+  "502": [
+   "70516463",
+   "25098790",
+   "24318630",
+   "10854174",
+   "13906581",
+   "143796742"
+  ],
+  "507": [
+   "7433668",
+   "30774694",
+   "11837657",
+   "16066726",
+   "38043606",
+   "21878751"
+  ],
+  "508": [
+   "25516011",
+   "40234452",
+   "10165258",
+   "13116880",
+   "18374364",
+   "34982259",
+   "25985964",
+   "92499",
+   "17271462"
+  ],
+  "513": [
+   "12770738",
+   "13230773",
+   "24443043",
+   "2032877",
+   "4463588"
+  ],
+  "514": [
+   "9555784",
+   "30720103",
+   "3034412",
+   "16256507",
+   "26409363",
+   "36960449",
+   "4462079"
+  ],
+  "516": [
+   "29564505",
+   "18988265",
+   "26107000",
+   "2032877",
+   "21395936",
+   "40935722",
+   "20109325"
+  ],
+  "517": [
+   "23577867",
+   "25599283",
+   "19658917",
+   "6176498",
+   "7454794",
+   "11481946"
+  ],
+  "521": [
+   "34873974",
+   "29526125",
+   "3056682",
+   "25028913"
+  ],
+  "525": [
+   "13639330",
+   "29788648",
+   "8548635",
+   "6455142",
+   "4547102",
+   "18841257",
+   "2754534"
+  ],
+  "527": [
+   "1617327",
+   "18489989",
+   "40349336",
+   "3863543",
+   "7506409",
+   "27127885"
+  ],
+  "528": [
+   "5476778",
+   "23326722",
+   "24512064",
+   "27772649",
+   "18488986",
+   "2837758",
+   "8883846"
+  ],
+  "532": [
+   "12991445",
+   "23783727",
+   "34338075",
+   "1387104",
+   "14973286",
+   "19332616",
+   "11718220",
+   "750781"
+  ],
+  "533": [
+   "12991445",
+   "23783727",
+   "1387104",
+   "34338075",
+   "14973286",
+   "19332616",
+   "11718220",
+   "750781"
+  ],
+  "535": [
+   "2138843",
+   "1538080",
+   "11953232",
+   "3825750",
+   "43483151",
+   "5567005",
+   "6176498"
+  ],
+  "536": [
+   "16056514",
+   "9194077",
+   "24186125",
+   "12903921",
+   "25440070",
+   "12130690",
+   "45153864"
+  ],
+  "539": [
+   "13282296",
+   "11953232"
+  ],
+  "540": [
+   "17150648",
+   "14782049",
+   "11886686",
+   "2225918",
+   "3085264",
+   "45154987",
+   "306311",
+   "4611267",
+   "16398827"
+  ],
+  "544": [
+   "5137019",
+   "11784947",
+   "6820680",
+   "25014337",
+   "10559501",
+   "5867846",
+   "9539248",
+   "7820043"
+  ],
+  "549": [
+   "9433958",
+   "7820043",
+   "3107733",
+   "30437264",
+   "1970884",
+   "3493623",
+   "3308636",
+   "10559501"
+  ],
+  "551": [
+   "8903143",
+   "5914739",
+   "33499189",
+   "9283422",
+   "2714623",
+   "34905328",
+   "13868795",
+   "36271512"
+  ],
+  "552": [
+   "1471041",
+   "27772649",
+   "13578199",
+   "14340571",
+   "10675756",
+   "21060008",
+   "3828508"
+  ],
+  "554": [
+   "28015516",
+   "52925737",
+   "9878167",
+   "43054703",
+   "1049501",
+   "9225850",
+   "15248287",
+   "3495456"
+  ],
+  "560": [
+   "2844490",
+   "11233339",
+   "40312663",
+   "18546584",
+   "51952430",
+   "25726838",
+   "29347970",
+   "29023309"
+  ],
+  "569": [
+   "23460562",
+   "3155731",
+   "37311371",
+   "991137",
+   "21320417",
+   "5508750",
+   "13636631"
+  ],
+  "575": [
+   "10300888",
+   "9704467",
+   "8250852",
+   "1631583",
+   "6106004",
+   "16686383",
+   "8747771",
+   "14145440",
+   "3400973"
+  ],
+  "577": [
+   "8133050",
+   "21392703",
+   "16284655",
+   "26474812",
+   "20344442",
+   "42065070",
+   "1852826",
+   "6503185",
+   "14657344"
+  ],
+  "578": [
+   "8764879",
+   "33638477",
+   "1744097",
+   "40382183",
+   "33796570",
+   "13235609",
+   "3669694"
+  ],
+  "587": [
+   "40558887",
+   "5085118",
+   "2559303",
+   "16999023",
+   "7142113",
+   "42855554",
+   "12152977",
+   "19384430"
+  ],
+  "589": [
+   "10984005",
+   "54490092",
+   "4647303",
+   "1068106",
+   "1831916"
+  ],
+  "593": [
+   "19675911",
+   "31889025",
+   "13481731",
+   "20945963"
+  ],
+  "597": [
+   "12779444",
+   "76415938",
+   "46695481",
+   "5433667",
+   "52188256",
+   "25742130",
+   "36355784",
+   "23136735",
+   "28617573"
+  ],
+  "598": [
+   "6561200",
+   "27446873",
+   "36355784",
+   "27873158",
+   "76415938"
+  ],
+  "613": [
+   "9638032",
+   "16056410",
+   "33911859",
+   "20054396",
+   "34498093",
+   "6163801"
+  ],
+  "619": [
+   "15946643",
+   "4460880",
+   "20418809",
+   "6673421",
+   "1171121",
+   "25175997",
+   "6334188",
+   "3619931",
+   "10812605",
+   "37578311"
+  ],
+  "623": [
+   "2425364",
+   "25599283",
+   "22843838",
+   "4462079",
+   "9555784",
+   "36960449",
+   "23267371"
+  ],
+  "628": [
+   "24512064",
+   "29134911",
+   "20996244",
+   "5476778",
+   "8300657",
+   "5867846",
+   "601033",
+   "23531592"
+  ],
+  "636": [
+   "24294572",
+   "19752008",
+   "22025252",
+   "42708716",
+   "14328288"
+  ],
+  "637": [
+   "58564850",
+   "31019903",
+   "154243324",
+   "33135135",
+   "29845974",
+   "24318630",
+   "73473433",
+   "20491205"
+  ],
+  "641": [
+   "5912283",
+   "24865781",
+   "1495563",
+   "22467585",
+   "24346598",
+   "7627167"
+  ],
+  "644": [
+   "13619127",
+   "23377475",
+   "27449472",
+   "120626",
+   "8839502",
+   "22236223",
+   "27166444",
+   "41298619"
+  ],
+  "649": [
+   "12789595",
+   "24159217",
+   "2475059",
+   "11253758",
+   "7034001"
+  ],
+  "659": [
+   "1215116",
+   "13070316",
+   "37628989",
+   "17327939",
+   "34481589",
+   "16787954",
+   "46926352",
+   "27240699",
+   "46602807"
+  ],
+  "660": [
+   "46765242",
+   "37628989",
+   "1215116",
+   "16787954",
+   "26720366",
+   "24269361",
+   "2492146",
+   "27240699",
+   "40790033",
+   "12489688"
+  ],
+  "674": [
+   "2095573",
+   "30981192",
+   "7662206",
+   "9814332"
+  ],
+  "684": [
+   "12881593",
+   "17416520",
+   "34386619",
+   "35085326",
+   "4942718",
+   "24706198",
+   "2851611",
+   "12824568"
+  ],
+  "690": [
+   "18750453",
+   "25938221",
+   "8428935",
+   "19487477",
+   "25937484",
+   "2344892",
+   "10692948",
+   "18174210",
+   "15692098",
+   "7011850"
+  ],
+  "691": [
+   "33076846",
+   "14461101",
+   "24881307",
+   "23700330",
+   "10991183",
+   "4373445",
+   "29073751"
+  ],
+  "692": [
+   "24088502",
+   "36288526",
+   "23203102",
+   "3698758",
+   "26474812"
+  ],
+  "693": [
+   "24088502",
+   "36288526",
+   "3698758",
+   "7850867",
+   "26474812",
+   "3001685",
+   "23203102"
+  ],
+  "700": [
+   "4350400",
+   "38675228",
+   "16557565",
+   "19950357",
+   "38751591",
+   "14926162",
+   "40429879"
+  ],
+  "702": [
+   "38675228",
+   "16557565",
+   "19950357",
+   "4350400",
+   "38751591",
+   "14926162",
+   "40429879",
+   "20402596"
+  ],
+  "715": [
+   "18421962",
+   "37438296",
+   "9159495",
+   "13290521",
+   "16550075",
+   "13702924",
+   "6828370"
+  ],
+  "716": [
+   "13290521",
+   "14581009",
+   "23581096",
+   "6828370",
+   "23601616",
+   "27949347"
+  ],
+  "718": [
+   "17587795",
+   "175735",
+   "5116145",
+   "4305576",
+   "18895793"
+  ],
+  "721": [
+   "1834762",
+   "7433668",
+   "12670680",
+   "13106686",
+   "15578265",
+   "5448119"
+  ],
+  "723": [
+   "5531479",
+   "20608982",
+   "1871230",
+   "1049501",
+   "2236768"
+  ],
+  "727": [
+   "22406695",
+   "36444198",
+   "7948486",
+   "12370881",
+   "7521113",
+   "14492339",
+   "6123924",
+   "25148216"
+  ],
+  "728": [
+   "22406695",
+   "36444198",
+   "7948486",
+   "17934603",
+   "12370881",
+   "7521113",
+   "14492339",
+   "6123924"
+  ],
+  "729": [
+   "26851674",
+   "18038250",
+   "10359591",
+   "18489989",
+   "14407673",
+   "52873726",
+   "1336292",
+   "29134911"
+  ],
+  "742": [
+   "32159283",
+   "3984231",
+   "10576136",
+   "6853699",
+   "8290953",
+   "34873974"
+  ],
+  "743": [
+   "32159283",
+   "3984231",
+   "10576136",
+   "6853699",
+   "8290953",
+   "17897801"
+  ],
+  "744": [
+   "4138659",
+   "8460275",
+   "6454371",
+   "6722522",
+   "33920995",
+   "23895668",
+   "1344498"
+  ],
+  "756": [
+   "27134527",
+   "17919731",
+   "2831620",
+   "3230361",
+   "8646760",
+   "22036571",
+   "12172346"
+  ],
+  "759": [
+   "1805641",
+   "12409683",
+   "10617916",
+   "13948920",
+   "3929361",
+   "18074797",
+   "18153456"
+  ],
+  "768": [
+   "1373287",
+   "19497526",
+   "80522346",
+   "6421792",
+   "12217662",
+   "3230361"
+  ],
+  "770": [
+   "15476777",
+   "2492146",
+   "7165938",
+   "10958594",
+   "13256155"
+  ],
+  "775": [
+   "43014661",
+   "11569583",
+   "27635177",
+   "12552297",
+   "31293581",
+   "2701077",
+   "13025574"
+  ],
+  "781": [
+   "8246922",
+   "24338780",
+   "40632104",
+   "39084565",
+   "1386103",
+   "6270720"
+  ],
+  "783": [
+   "8246922",
+   "39084565",
+   "24338780",
+   "6270720"
+  ],
+  "784": [
+   "2356950",
+   "23535770",
+   "14581009",
+   "23727313",
+   "5271210",
+   "3140772",
+   "1848452",
+   "16627684"
+  ],
+  "785": [
+   "12471115",
+   "54440",
+   "2360905"
+  ],
+  "793": [
+   "8551160",
+   "28249680",
+   "23403754",
+   "25439264",
+   "7465900",
+   "8654183",
+   "9588931",
+   "8425533",
+   "40232172",
+   "27647593"
+  ],
+  "800": [
+   "9291668",
+   "4679264",
+   "4434951",
+   "22264117",
+   "6040392",
+   "11935250",
+   "5824955"
+  ],
+  "805": [
+   "22180793",
+   "3727986",
+   "17188921"
+  ],
+  "808": [
+   "36606083",
+   "31514338",
+   "23664875",
+   "152245",
+   "36713289",
+   "15478227",
+   "20821402",
+   "4313478"
+  ],
+  "811": [
+   "19799455",
+   "11886686",
+   "9748934",
+   "8698208",
+   "34733465",
+   "23868856"
+  ],
+  "814": [
+   "33387953",
+   "13329980",
+   "24249915",
+   "13411519",
+   "21551568",
+   "46305977",
+   "21307488"
+  ],
+  "820": [
+   "5116145",
+   "19238",
+   "12100854",
+   "8712839",
+   "12642224",
+   "12149169",
+   "27061085",
+   "12922760",
+   "4305576"
+  ],
+  "821": [
+   "5116145",
+   "12100854",
+   "8712839",
+   "5702790",
+   "12149169",
+   "12642224",
+   "27061085",
+   "12922760",
+   "4305576"
+  ],
+  "823": [
+   "15319019",
+   "2319305"
+  ],
+  "830": [
+   "83308790",
+   "52873726",
+   "11535539",
+   "14328288",
+   "12737132",
+   "6333347",
+   "21250322"
+  ],
+  "831": [
+   "52873726",
+   "4324278",
+   "9638032",
+   "34445160",
+   "11535539",
+   "12737132",
+   "8417211"
+  ],
+  "832": [
+   "30303335",
+   "1605392",
+   "29362104",
+   "19205437",
+   "7869794"
+  ],
+  "834": [
+   "23100962",
+   "23122306",
+   "5483793",
+   "7155555",
+   "25475802",
+   "6580081",
+   "22623275"
+  ],
+  "837": [
+   "1780819",
+   "16346504",
+   "15928989",
+   "6121668",
+   "9239963"
+  ],
+  "839": [
+   "1469751",
+   "13923069",
+   "6219790",
+   "17327939",
+   "26045237",
+   "13764090",
+   "31715818"
+  ],
+  "845": [
+   "17741440",
+   "2236768",
+   "9878167",
+   "29399239",
+   "1800734",
+   "43054703",
+   "14853989",
+   "36089763",
+   "3330111",
+   "27789588"
+  ],
+  "847": [
+   "16787954",
+   "4424888",
+   "32023005",
+   "341324",
+   "5284188"
+  ],
+  "852": [
+   "13843341",
+   "474325",
+   "8190282",
+   "34208005",
+   "19464037"
+  ],
+  "859": [
+   "22049489",
+   "1982286",
+   "16364639",
+   "9076196",
+   "243694",
+   "12315072"
+  ],
+  "870": [
+   "43220289",
+   "18084826",
+   "11414664",
+   "79447",
+   "1180972",
+   "17693849",
+   "40666943",
+   "25690516",
+   "463533"
+  ],
+  "873": [
+   "41310252",
+   "4345757",
+   "25315295",
+   "52805891",
+   "3315558",
+   "21641088",
+   "120626",
+   "13083189",
+   "24625323",
+   "13441037"
+  ],
+  "879": [
+   "8426046",
+   "15893330",
+   "8512633",
+   "22896970",
+   "23618826",
+   "20725212",
+   "20018321",
+   "8126244"
+  ],
+  "880": [
+   "8426046",
+   "20725212",
+   "18467982",
+   "2380002",
+   "8126244",
+   "8247469",
+   "8512633",
+   "20018321"
+  ],
+  "882": [
+   "14803797",
+   "6327940",
+   "6793674",
+   "44624045",
+   "12709184"
+  ],
+  "887": [
+   "2140513",
+   "16712164",
+   "22517564",
+   "7875158",
+   "27647593",
+   "4979184",
+   "6517763",
+   "27995781"
+  ],
+  "903": [
+   "10648422",
+   "5752492",
+   "37762357",
+   "9334631",
+   "26068103",
+   "8639034"
+  ],
+  "904": [
+   "7370282",
+   "5700349",
+   "8997410",
+   "3506723"
+  ],
+  "907": [
+   "6923961",
+   "57783564",
+   "21181273",
+   "25238950",
+   "11915280",
+   "19683625",
+   "6945691",
+   "9486930"
+  ],
+  "911": [
+   "11254556",
+   "14188138",
+   "12130690",
+   "10666475"
+  ],
+  "913": [
+   "23938319",
+   "712078",
+   "25677651",
+   "20554003",
+   "24150328",
+   "23397658",
+   "4319174"
+  ],
+  "914": [
+   "25328476",
+   "23938319",
+   "24150328",
+   "712078",
+   "20554003",
+   "23397658",
+   "3203590",
+   "25677651"
+  ],
+  "921": [
+   "1642727",
+   "37156349",
+   "21274919",
+   "6647414",
+   "13083189"
+  ],
+  "922": [
+   "17077004",
+   "22227889",
+   "11230569",
+   "46353045"
+  ],
+  "936": [
+   "5483793",
+   "23100962",
+   "20457190",
+   "8903143",
+   "8305686",
+   "18758057",
+   "9283422"
+  ],
+  "956": [
+   "12956194",
+   "31107919",
+   "3127341",
+   "21754541",
+   "3610282",
+   "30303335"
+  ],
+  "957": [
+   "123859",
+   "9412420",
+   "13492264",
+   "16355392"
+  ],
+  "960": [
+   "8780599",
+   "35495268",
+   "202259",
+   "12770738",
+   "12709184",
+   "6525844"
+  ],
+  "967": [
+   "8997410",
+   "22767022",
+   "2119889",
+   "12640810",
+   "86694016",
+   "12631697"
+  ],
+  "971": [
+   "46695481",
+   "28617573",
+   "9764256",
+   "27446873",
+   "27873158",
+   "6561200",
+   "19140422"
+  ],
+  "975": [
+   "45449835",
+   "13905670",
+   "4454788",
+   "52865789",
+   "20732789",
+   "343052",
+   "34378726",
+   "29509926"
+  ],
+  "982": [
+   "2988714",
+   "6422576",
+   "9680193",
+   "4389394",
+   "33912020",
+   "27569370",
+   "12800122"
+  ],
+  "985": [
+   "13964633",
+   "16364639",
+   "6828370",
+   "34071621",
+   "13290521",
+   "15113221"
+  ],
+  "993": [
+   "26118532",
+   "16472469",
+   "25842866",
+   "1226452",
+   "2758012",
+   "26607366"
+  ],
+  "1012": [
+   "9745001",
+   "6751418",
+   "26026009",
+   "43122426",
+   "37912677"
+  ],
+  "1014": [
+   "6277638",
+   "1227277",
+   "17195001",
+   "10482574",
+   "4658268",
+   "8417211",
+   "1974176"
+  ],
+  "1019": [
+   "1225513",
+   "11603066",
+   "31844040",
+   "196664003"
+  ],
+  "1020": [
+   "9433958",
+   "10559501",
+   "26731863",
+   "2947124",
+   "34287602",
+   "11016410",
+   "38376189",
+   "12885341"
+  ],
+  "1021": [
+   "9433958",
+   "10559501",
+   "26731863",
+   "2947124",
+   "34287602",
+   "11016410",
+   "38376189",
+   "12885341"
+  ],
+  "1024": [
+   "5373138",
+   "140874",
+   "24995939",
+   "8494570",
+   "14530534"
+  ],
+  "1029": [
+   "11899391",
+   "13923140",
+   "7115651",
+   "2388819",
+   "2462673",
+   "34025053",
+   "36642096"
+  ],
+  "1041": [
+   "9451052",
+   "11844791",
+   "15778034",
+   "18038955",
+   "2817000",
+   "5966635"
+  ],
+  "1049": [
+   "8925851",
+   "7487927",
+   "24737389",
+   "26112624",
+   "6670101",
+   "8126244"
+  ],
+  "1062": [
+   "20381484",
+   "2831620",
+   "25748308",
+   "22968257",
+   "665817",
+   "43156471",
+   "15215393"
+  ],
+  "1086": [
+   "39281140",
+   "27466734",
+   "3981244",
+   "13883546"
+  ],
+  "1088": [
+   "11915280",
+   "5765455",
+   "37549932",
+   "8496132",
+   "14863011",
+   "34439544",
+   "3840043",
+   "35443524"
+  ],
+  "1089": [
+   "17628888",
+   "7915836",
+   "143251",
+   "23577014"
+  ],
+  "1099": [
+   "22420524",
+   "21557614",
+   "7454794",
+   "1287809",
+   "7662206",
+   "24005548",
+   "1522336"
+  ],
+  "1100": [
+   "21557614",
+   "22420524",
+   "1287809",
+   "7662206",
+   "24005548",
+   "4687948",
+   "7454794",
+   "1522336"
+  ],
+  "1104": [
+   "3898784",
+   "4910408"
+  ],
+  "1107": [
+   "20532591",
+   "29381091",
+   "14865329"
+  ],
+  "1110": [
+   "23983289",
+   "32721137",
+   "21395936",
+   "198309074",
+   "42441846",
+   "8529693",
+   "20288322",
+   "10010651",
+   "36558211"
+  ],
+  "1121": [
+   "10790846",
+   "19571273",
+   "4456756",
+   "10009203",
+   "16398827",
+   "15590539"
+  ],
+  "1130": [
+   "17997584",
+   "6913227",
+   "14644164",
+   "1550937",
+   "19005293",
+   "5811042",
+   "4418070",
+   "10359591"
+  ],
+  "1132": [
+   "33499189",
+   "2714623",
+   "34905328",
+   "1196631",
+   "15972906",
+   "18758057",
+   "6961811",
+   "20457190"
+  ],
+  "1137": [
+   "33370",
+   "470625",
+   "7898952",
+   "13244602",
+   "13235609",
+   "4979184",
+   "7028976",
+   "195689757"
+  ],
+  "1140": [
+   "12009265",
+   "25513319",
+   "308862",
+   "27167110",
+   "24581365",
+   "32766786"
+  ],
+  "1144": [
+   "10071552",
+   "9822397",
+   "3770750"
+  ],
+  "1146": [
+   "13906581",
+   "73473433",
+   "21323587",
+   "43855756",
+   "10374686",
+   "19961177",
+   "31019903"
+  ],
+  "1150": [
+   "11369420",
+   "25832301",
+   "9478135",
+   "5765455",
+   "8427306",
+   "37248765",
+   "13205096",
+   "8764879",
+   "9460704"
+  ],
+  "1163": [
+   "15305881",
+   "799586",
+   "1914588",
+   "8065561",
+   "52944377",
+   "2479538"
+  ],
+  "1175": [
+   "22191759",
+   "16058322",
+   "7643848",
+   "47240151",
+   "4407455",
+   "36202354"
+  ],
+  "1179": [
+   "10627801",
+   "2566674",
+   "15419873",
+   "1569031",
+   "31107919",
+   "20725212",
+   "46248894",
+   "946756"
+  ],
+  "1180": [
+   "31272411",
+   "2566674",
+   "10627801",
+   "15419873",
+   "24221369",
+   "44366096",
+   "8005007"
+  ],
+  "1185": [
+   "16737210",
+   "21859699",
+   "41774099",
+   "21203899"
+  ],
+  "1187": [
+   "52873726",
+   "12737132",
+   "40667066",
+   "51817902",
+   "11011905",
+   "3893473",
+   "5116145"
+  ],
+  "1191": [
+   "36355784",
+   "7808055",
+   "20375264",
+   "86704258",
+   "2360905",
+   "3662510",
+   "15856466",
+   "52850476",
+   "24979644",
+   "28441310"
+  ],
+  "1194": [
+   "11419230",
+   "24706198",
+   "22561064",
+   "13992047",
+   "22042345",
+   "4462139",
+   "15327601",
+   "37362689"
+  ],
+  "1196": [
+   "154243324",
+   "31019903",
+   "33135135",
+   "28806780",
+   "1886551",
+   "38376189"
+  ],
+  "1197": [
+   "154243324",
+   "31019903",
+   "33135135",
+   "28806780",
+   "1886551",
+   "38376189"
+  ],
+  "1199": [
+   "7454794",
+   "21557614",
+   "5698494",
+   "4687948",
+   "35534019",
+   "40156901",
+   "22420524"
+  ],
+  "1200": [
+   "25682129",
+   "15472716",
+   "40500438",
+   "26011884",
+   "493346",
+   "24311787",
+   "23938319",
+   "4373445",
+   "35231675"
+  ],
+  "1202": [
+   "3475317",
+   "24707550",
+   "17412260",
+   "29509926",
+   "4391121",
+   "21258863",
+   "16066726"
+  ],
+  "1204": [
+   "8548635",
+   "6455142",
+   "3669694",
+   "31141365",
+   "10165258",
+   "15907458",
+   "16630060"
+  ],
+  "1207": [
+   "18909530",
+   "38380061",
+   "735130",
+   "13936152",
+   "12800122",
+   "15337254"
+  ],
+  "1213": [
+   "7948486",
+   "36444198",
+   "6853699",
+   "7489663",
+   "14386505",
+   "23273454",
+   "15425958",
+   "14492339"
+  ],
+  "1216": [
+   "24142891",
+   "32927475",
+   "19828689",
+   "19756935",
+   "11557602",
+   "8903143",
+   "13868795"
+  ],
+  "1221": [
+   "44674301",
+   "1836154",
+   "4325398",
+   "16732790",
+   "2402323",
+   "25504006",
+   "7020505",
+   "21479575",
+   "8385277",
+   "8989616"
+  ],
+  "1225": [
+   "43334921",
+   "7165938",
+   "5774746",
+   "36399107",
+   "14315749",
+   "9650982",
+   "21181273",
+   "42731834"
+  ],
+  "1226": [
+   "11951999",
+   "36950726",
+   "39929509",
+   "2086909",
+   "1127562",
+   "34016944",
+   "14019636",
+   "33733520"
+  ],
+  "1232": [
+   "13905670",
+   "5922085",
+   "4427060",
+   "2844490",
+   "9244474",
+   "26735018"
+  ],
+  "1241": [
+   "6148876",
+   "32797183",
+   "5085118",
+   "2828460",
+   "14296612",
+   "26378103"
+  ],
+  "1245": [
+   "7662395",
+   "49429882",
+   "12428497",
+   "36124058",
+   "4791384",
+   "11748341",
+   "1606628",
+   "39593548",
+   "25493293"
+  ],
+  "1259": [
+   "24341590",
+   "13069283",
+   "20454006",
+   "12438901"
+  ],
+  "1262": [
+   "44172171",
+   "5765455",
+   "12552297",
+   "20420780",
+   "22937815",
+   "21561474",
+   "30122260",
+   "27635177"
+  ],
+  "1266": [
+   "37480103",
+   "13831842",
+   "32534305",
+   "27123743",
+   "25973484"
+  ],
+  "1270": [
+   "13900610",
+   "52072815",
+   "14843502"
+  ],
+  "1271": [
+   "13768432",
+   "32263707",
+   "46266579",
+   "38040186",
+   "87758"
+  ],
+  "1272": [
+   "24760136",
+   "15685921",
+   "7036529",
+   "36637129",
+   "19521501",
+   "36860856"
+  ],
+  "1273": [
+   "11041152",
+   "1684489",
+   "24555417",
+   "14205246",
+   "1889358",
+   "1641873"
+  ],
+  "1274": [
+   "27731651",
+   "4406819",
+   "22632303",
+   "7481159",
+   "23440856",
+   "7145763",
+   "12428814"
+  ],
+  "1278": [
+   "13256155",
+   "25589047",
+   "20454006",
+   "308862",
+   "11335781",
+   "52180874",
+   "5698494",
+   "195317463"
+  ],
+  "1279": [
+   "49432306",
+   "25589047",
+   "13256155",
+   "11254040",
+   "25738896",
+   "20454006",
+   "11335781",
+   "52180874"
+  ],
+  "1280": [
+   "29214508",
+   "37768883",
+   "36233757"
+  ],
+  "1281": [
+   "29214508",
+   "37768883",
+   "36233757",
+   "38805486",
+   "25657127",
+   "10086360",
+   "29107180"
+  ],
+  "1282": [
+   "23649163",
+   "21009874",
+   "21884059",
+   "44265107",
+   "35766603",
+   "37205685",
+   "5402581",
+   "19532163",
+   "4435369",
+   "24575065"
+  ],
+  "1290": [
+   "4687948",
+   "16812091"
+  ],
+  "1292": [
+   "56893404",
+   "25571386",
+   "4886637",
+   "13450938",
+   "9394119",
+   "30983338",
+   "31890716"
+  ],
+  "1298": [
+   "11718220",
+   "34338075",
+   "79231308"
+  ],
+  "1303": [
+   "34328964",
+   "12631697",
+   "43048059",
+   "40631095",
+   "52175065",
+   "43566999",
+   "5431268"
+  ],
+  "1316": [
+   "27243019",
+   "3155731",
+   "37311371",
+   "18834078",
+   "23460562",
+   "991137",
+   "21320417",
+   "13636631",
+   "22198971"
+  ],
+  "1319": [
+   "16284655",
+   "14192687",
+   "36637129",
+   "4388470",
+   "11335860",
+   "12742164",
+   "37699461"
+  ],
+  "1320": [
+   "16284655",
+   "2437807",
+   "14192687",
+   "18399038",
+   "16375102",
+   "38919140",
+   "15833835",
+   "46193388"
+  ],
+  "1332": [
+   "11328820",
+   "16488405",
+   "44935041",
+   "22889972",
+   "39264456",
+   "37269418",
+   "2391552",
+   "42873134",
+   "24998637",
+   "9334631"
+  ],
+  "1335": [
+   "27910499",
+   "27243019",
+   "20220731",
+   "4468861",
+   "8305686",
+   "20457190",
+   "25479072"
+  ],
+  "1336": [
+   "27910499",
+   "27243019",
+   "4468861",
+   "24795767",
+   "20220731",
+   "20457190",
+   "6961811",
+   "994800"
+  ],
+  "1337": [
+   "20231138",
+   "7820043",
+   "23513818",
+   "14637235",
+   "13277623",
+   "7645565",
+   "12225214",
+   "31962403",
+   "6422576",
+   "29557235"
+  ],
+  "1339": [
+   "15482274",
+   "52874170",
+   "28633594",
+   "11718220"
+  ],
+  "1344": [
+   "9559146",
+   "6896063",
+   "17717391",
+   "15975146",
+   "15521377",
+   "2466614"
+  ],
+  "1352": [
+   "12885341",
+   "10559501",
+   "38376189",
+   "34287602",
+   "11016410",
+   "6144969",
+   "42065070"
+  ],
+  "1359": [
+   "11614737",
+   "5114940"
+  ],
+  "1362": [
+   "1122279",
+   "23513718",
+   "25175997",
+   "79447",
+   "4890578",
+   "243694"
+  ],
+  "1363": [
+   "23513718",
+   "79447",
+   "1122279",
+   "25175997",
+   "13902570",
+   "32797183"
+  ],
+  "1368": [
+   "23267371",
+   "9555784",
+   "13312471",
+   "21553394",
+   "275294",
+   "30720103",
+   "3150030"
+  ],
+  "1370": [
+   "21553394",
+   "30720103",
+   "9555784",
+   "22023404",
+   "23267371",
+   "3150030",
+   "275294"
+  ],
+  "1379": [
+   "5487448",
+   "17450673",
+   "25973484",
+   "37480103",
+   "16322674",
+   "13831842"
+  ],
+  "1382": [
+   "17755060",
+   "3831884",
+   "4138659",
+   "27647593",
+   "22914228",
+   "1344498",
+   "5256564"
+  ],
+  "1385": [
+   "306006",
+   "9283422",
+   "2714623",
+   "21754541",
+   "13779605",
+   "19603353"
+  ],
+  "1389": [
+   "23895668",
+   "8460275",
+   "30774694",
+   "4700428",
+   "1227277",
+   "36180468",
+   "9257019"
+  ],
+  "1395": [
+   "19343151",
+   "18218379",
+   "17717391",
+   "15879931",
+   "13923069",
+   "10698739"
+  ]
+ }
+}

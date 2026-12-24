@@ -15,19 +15,21 @@ class RerankerService {
     // already running, a query keeps its RRF order instead of waiting.
     this.maxConcurrent = Number(process.env.VIDILEARN_RERANK_CONCURRENCY || 1);
     this.inFlight = 0;
-    this.stats = { reranked: 0, shed: 0, breakerBypass: 0 };
+    this.stats = { reranked: 0, shed: 0, breakerBypass: 0, slow: 0, errors: 0 };
     
     // Circuit Breaker State
     this.breaker = {
       state: 'CLOSED',       // CLOSED, OPEN, HALF-OPEN
       failureCount: 0,
-      threshold: 3,          // consecutive failures to trip
+      threshold: 3,          // consecutive errors to trip
       lastStateChange: Date.now(),
       cooldownMs: 30000,     // 30 seconds cooldown when OPEN
-      // A call is "slow" if it exceeds this budget. The budget scales with the number of pairs so
-      // a normal 20-pair batch on a laptop CPU does not count as a failure.
-      slowThresholdMs: Number(process.env.VIDILEARN_RERANK_SLOW_MS || 1200),
-      perPairMs: 60
+      // Only errors (model failed to run) count towards the breaker. A slow rerank that succeeds
+      // is still a correct answer: it is counted in stats.slow and logged, never turned into a
+      // silent fallback. Before 3.2 a slow call counted as a failure, so on a slow CPU three slow
+      // reranks in a row switched reranking off for 30 s without telling the caller.
+      // 2500 = p99 rerank time at pool 30 on SciFact train (2314 ms), rounded up to 500 ms.
+      slowThresholdMs: Number(process.env.VIDILEARN_RERANK_SLOW_MS || 2500),
     };
     // The model is loaded lazily on first rerank (no eager warm-up at import: that cost
     // ~90 MB RAM and CPU time in every process, including `--help` and the MCP handshake).
@@ -95,60 +97,63 @@ class RerankerService {
     }
   }
 
-  async rerank(query, candidates, topK = 5) {
-    if (candidates.length === 0) return [];
+  /**
+   * Rerank candidates with the cross-encoder.
+   * Returns { results, reranked, reason, ms }: when reranked is false, results keep their RRF
+   * order and reason says why ('disabled', 'circuit_open', 'busy', 'model_unavailable', 'error').
+   */
+  async rerankDetailed(query, candidates, topK = 5) {
+    if (candidates.length === 0) return { results: [], reranked: false, reason: 'no_candidates', ms: 0 };
 
-    const isHealthy = this._checkCircuitBreaker();
-    const fallbackResults = () => candidates
-      .sort((a, b) => b.score - a.score)
-      .slice(0, topK)
-      .map(item => ({ ...item }));
+    const fallback = (reason) => ({
+      results: [...candidates].sort((a, b) => b.score - a.score).slice(0, topK).map((item) => ({ ...item })),
+      reranked: false,
+      reason,
+      ms: 0,
+    });
 
-    if (!this.enabled) {
-      return fallbackResults();
-    }
-    if (!isHealthy) {
+    if (!this.enabled) return fallback('disabled');
+    if (!this._checkCircuitBreaker()) {
       this.stats.breakerBypass++;
-      return fallbackResults();
+      return fallback('circuit_open');
     }
     if (this.inFlight >= this.maxConcurrent) {
       this.stats.shed++;
-      return fallbackResults();
+      return fallback('busy');
     }
 
     // Reserve the slot synchronously, before any await: otherwise every concurrent caller passes
     // the check above during the same tick and they all run inference at once.
     this.inFlight++;
-    let startTime = 0;
     try {
       await this.init();
-      if (!this.model) {
-        return fallbackResults();
+      if (!this.model) return fallback('model_unavailable');
+      const startTime = performance.now();
+      const logits = await this.score(query, candidates.map((c) => c.text || ''));
+      const ms = performance.now() - startTime;
+      this._recordSuccess();
+      if (ms > this.breaker.slowThresholdMs) {
+        this.stats.slow++;
+        process.stderr.write(`Reranker slow: ${ms.toFixed(0)} ms for ${candidates.length} candidates (VIDILEARN_RERANK_SLOW_MS=${this.breaker.slowThresholdMs}).\n`);
       }
-      startTime = performance.now();
-      const logits = await this.score(query, candidates.map(c => c.text || ''));
-      const duration = performance.now() - startTime;
-
-      const budget = Math.max(this.breaker.slowThresholdMs, this.breaker.perPairMs * candidates.length);
-      if (duration > budget) {
-        this._recordFailure(`Slow response (${duration.toFixed(0)}ms)`);
-      } else {
-        this._recordSuccess();
-      }
-
       this.stats.reranked++;
-      const scored = candidates.map((item, idx) => ({ ...item, rerankScore: logits[idx] }));
-
-      return scored
+      const results = candidates
+        .map((item, idx) => ({ ...item, rerankScore: logits[idx] }))
         .sort((a, b) => b.rerankScore - a.rerankScore)
         .slice(0, topK);
-
+      return { results, reranked: true, reason: null, ms: Number(ms.toFixed(1)) };
     } catch (err) {
+      this.stats.errors++;
       this._recordFailure(err.message);
-      return fallbackResults();
+      return fallback('error');
     } finally {
       this.inFlight--;
     }
+  }
+
+  /** Same as rerankDetailed, returning only the results (kept for existing callers). */
+  async rerank(query, candidates, topK = 5) {
+    return (await this.rerankDetailed(query, candidates, topK)).results;
   }
 
   /** Raw cross-encoder relevance logits (higher = more relevant), one per passage. */

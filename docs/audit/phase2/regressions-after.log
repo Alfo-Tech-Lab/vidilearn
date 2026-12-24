@@ -1,0 +1,33 @@
+$ upgrade/phase-2 working tree (HEAD 9738908 + MCP changes)
+$ node --test tests/phase2-regressions.test.js
+Reranker slow: 18 ms for 2 candidates (VIDILEARN_RERANK_SLOW_MS=1).
+Reranker slow: 15 ms for 2 candidates (VIDILEARN_RERANK_SLOW_MS=1).
+Reranker slow: 15 ms for 2 candidates (VIDILEARN_RERANK_SLOW_MS=1).
+Reranker slow: 15 ms for 2 candidates (VIDILEARN_RERANK_SLOW_MS=1).
+Reranker slow: 15 ms for 2 candidates (VIDILEARN_RERANK_SLOW_MS=1).
+⚠ Reranker execution failure #1: onnx failed
+⚠ Reranker execution failure #2: onnx failed
+⚠ Reranker execution failure #3: onnx failed
+🚨 Reranker Circuit Breaker: TRIPPED (OPEN). Bypassing reranking model for 30s.
+▶ Phase 2 regressions (old APIs)
+  ✔ a slow but successful rerank does not open the circuit breaker (82.176475ms)
+  ✔ the rerank pool is the same for limit 1, 5, 10 and 40 (11.88743ms)
+  ✔ the candidate depth sent to FTS and sqlite-vec is the same for limit 5, 10 and 100 (7.147193ms)
+  ✔ a large limit keeps the vector results (sqlite-vec allows k up to 4096) (1.945597ms)
+  ✔ when reranking is skipped, search() says so and why (9.608107ms)
+  ✔ MCP search_memory returns citable fields and the rerank status (3.606062ms)
+  ✔ MCP search_memory filters by documentId and then returns several chunks of it (1.222946ms)
+  ✔ MCP search_memory filters by sourceType and pages with offset (2.644071ms)
+  ✔ MCP retrieve_chunks and trace_chunk never return embedding bytes (0.828442ms)
+  ✔ MCP list_documents is paged (0.674533ms)
+  ✔ MCP write tools are off unless VIDILEARN_MCP_WRITE=1 (0.267361ms)
+✔ Phase 2 regressions (old APIs) (124.33707ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 604.533724
+exit=0

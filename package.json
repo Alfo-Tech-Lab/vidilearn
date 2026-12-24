@@ -1,6 +1,6 @@
 {
   "name": "vidilearn",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Local-first knowledge ingestion and hybrid retrieval (BM25 + vector search + cross-encoder reranker) for AI agents, with an MCP server, CLI and offline embeddings",
   "type": "module",
   "bin": {

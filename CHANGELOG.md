@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [3.1.0] - unreleased (draft)
+## [3.1.0] - 2026-12-24
 
 Security, install and honesty release from the Phase 1 audit. Everything that worked without an API key still does. Search results are unchanged: on BEIR SciFact at `limit=100` all 300 queries return the same ranked lists as 3.0.1 (`docs/BENCHMARKS.md`).
 
@@ -20,7 +20,7 @@ Security, install and honesty release from the Phase 1 audit. Everything that wo
 ### Security
 - **yt-dlp only receives https YouTube URLs.** yt-dlp downloads with its own client, outside the private-network guard, and any URL containing "youtube.com" reached it, for example `https://youtube.com.evil.com/`, `http://127.0.0.1/youtube.com/` or `https://10.0.0.5/youtube.com/`. A value starting with `-` (for example `--exec=...`) was read by yt-dlp as an option. Now only `https` URLs on exact YouTube hosts are accepted (no credentials, default port), the normalised URL is passed after `--`, and option values are passed as `--option=value`. This covers `metadata`, `subtitles`, `transcript`, playlists, `watch`, `dataset`, `research` and MCP `get_transcript`.
 - **`watch --webhook`** posts through the same private-address guard, without following redirects.
-- **No requests to private networks (SSRF).** Article extraction, RSS feeds and the Playwright fallback refuse loopback, private, link-local (including 169.254.169.254), unique-local IPv6 and other reserved addresses. The check runs at connection time, so DNS rebinding does not get around it; every redirect is re-checked; browser sub-requests go through the same guard; downloads are capped at 10 MB and 5 redirects. `VIDILEARN_ALLOW_PRIVATE_URLS=1` allows intranet pages on purpose.
+- **No requests to private networks (SSRF).** Article extraction, RSS feeds and the Playwright fallback refuse loopback, private, link-local (including 169.254.169.254), unique-local IPv6 and other reserved addresses. The check runs at connection time, so DNS rebinding does not get around it; every redirect is re-checked; browser sub-requests go through the same guard; downloads are capped at 10 MB and 5 redirects. `VIDILEARN_ALLOW_PRIVATE_URLS=1` allows intranet pages on purpose. IPv6 is an allowlist: only global unicast (2000::/3) outside its reserved ranges is fetched. IPv4-mapped, NAT64 (64:ff9b::/96) and 6to4 addresses are judged by the IPv4 address inside them, and translated forms such as `64:ff9b:1::7f00:1` and `::ffff:0:127.0.0.1` are refused.
 - **TLS certificates are always verified.** Removed `--no-check-certificates` from all five yt-dlp calls.
 - **Honest user agent.** Requests identify themselves as `vidilearn/<version> (+https://github.com/Alfo-Tech-Lab/vidilearn)` instead of Googlebot.
 - **Safe EPUB extraction.** Entry paths and total size are checked before extraction (`VIDILEARN_MAX_EPUB_BYTES`, default 200 MB). EPUB and audio temp files go to a private folder in the OS temp folder and are always removed; previously they were written to the current folder.

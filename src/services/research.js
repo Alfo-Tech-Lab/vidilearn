@@ -2,7 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import { deps } from './deps.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
-import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
 import axios from 'axios';
 
@@ -48,15 +47,17 @@ export const researchService = {
       try {
         const data = await youtubeExtractor.extract(video.url);
         
-        // Ingest into local SQLite memory DB
-        const docId = dbService.insertDocument(data.title, video.url, 'youtube', {
+        // Store through the same path as `ingest`: content hash, unchanged/duplicate detection and
+        // an atomic replace, so re-running a research does not add the same video again.
+        const text = data.transcript || data.description || '';
+        if (!text.trim()) throw new Error('no transcript or description');
+        const stored = await ingestionService.storeDocument(data.title, video.url, 'youtube', {
           author: data.author,
           publishedDate: data.publishedDate,
           extractedAt: data.extractedAt
-        });
+        }, text, { provider: options.provider });
+        const docId = stored.id ?? stored.duplicateOf;
 
-        const chunks = await ingestionService.saveChunksToDb(docId, data.transcript || data.description || '', options.provider || 'transformers');
-        
         ingestedDocs.push({
           id: docId,
           title: data.title,
@@ -65,7 +66,7 @@ export const researchService = {
           publishedDate: data.publishedDate,
           transcript: data.transcript,
           description: data.description,
-          chunksCount: chunks.length
+          chunksCount: stored.chunksCount
         });
 
         // Add to timeline

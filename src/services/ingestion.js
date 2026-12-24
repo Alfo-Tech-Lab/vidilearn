@@ -334,33 +334,80 @@ export const ingestionService = {
     }
   },
 
+  /**
+   * Lists a zip's entries from its central directory (name and declared uncompressed size)
+   * without extracting anything, so EPUB paths and total size can be checked first.
+   */
+  listZipEntries(filePath) {
+    const buf = fs.readFileSync(filePath);
+    let eocd = -1;
+    for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 65535); i--) {
+      if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('not a zip file');
+    const count = buf.readUInt16LE(eocd + 10);
+    let p = buf.readUInt32LE(eocd + 16);
+    const entries = [];
+    for (let n = 0; n < count; n++) {
+      if (p + 46 > buf.length || buf.readUInt32LE(p) !== 0x02014b50) throw new Error('corrupt zip central directory');
+      const size = buf.readUInt32LE(p + 24);
+      const nameLen = buf.readUInt16LE(p + 28), extraLen = buf.readUInt16LE(p + 30), commentLen = buf.readUInt16LE(p + 32);
+      entries.push({ name: buf.toString('utf8', p + 46, p + 46 + nameLen), size });
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    return entries;
+  },
+
   async parseEpubSimple(filePath) {
-    try {
-      const tempDir = path.join(process.cwd(), `temp_epub_${Date.now()}`);
-      fs.mkdirSync(tempDir);
-      try {
-        execFileSync('unzip', ['-q', filePath, '-d', tempDir], { stdio: 'ignore' });
-        const htmlFiles = this.walkDir(tempDir).filter(f => f.endsWith('.html') || f.endsWith('.xhtml') || f.endsWith('.xml'));
-        let fullText = '';
-        for (const file of htmlFiles) {
-          const content = fs.readFileSync(file, 'utf8');
-          const text = content.replace(/<\/?[^>]+(>|$)/g, " ");
-          fullText += text + '\n';
-        }
-        return fullText;
-      } finally {
-        if (fs.existsSync(tempDir)) {
-          fs.rmSync(tempDir, { recursive: true, force: true });
-        }
+    const maxBytes = Number(process.env.VIDILEARN_MAX_EPUB_BYTES || 200 * 1024 * 1024);
+    const maxEntries = 10000;
+    // 1. Check every entry before anything is written: no absolute paths, no '..', bounded size.
+    const entries = this.listZipEntries(filePath);
+    if (entries.length > maxEntries) throw new Error(`Failed to parse EPUB: too many entries (${entries.length} > ${maxEntries})`);
+    let declared = 0;
+    for (const e of entries) {
+      const parts = e.name.split(/[\\/]/);
+      if (e.name.startsWith('/') || e.name.startsWith('\\') || /^[a-zA-Z]:/.test(e.name) || parts.includes('..')) {
+        throw new Error(`Failed to parse EPUB: unsafe path in archive: ${e.name}`);
       }
-    } catch (e) {
-      throw new Error(`Failed to parse EPUB: simple zip extraction failed. Make sure 'unzip' is installed. Error: ${e.message}`);
+      declared += e.size;
+    }
+    if (declared > maxBytes) throw new Error(`Failed to parse EPUB: too large when extracted (${declared} bytes > ${maxBytes}; set VIDILEARN_MAX_EPUB_BYTES to raise)`);
+
+    // 2. Extract into a private folder in the OS temp folder, removed whatever happens.
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vidilearn-epub-'));
+    try {
+      try {
+        execFileSync('unzip', ['-q', '-o', '--', filePath, '-d', tempDir], { stdio: 'ignore', timeout: 60000 });
+      } catch (e) {
+        throw new Error(`Failed to parse EPUB: extraction failed (is 'unzip' installed?): ${e.message}`);
+      }
+      // 3. Check what was really written (sizes in a header can lie).
+      const root = fs.realpathSync(tempDir);
+      const files = this.walkDir(tempDir, 0, 20, maxEntries);
+      let written = 0;
+      for (const f of files) {
+        const real = fs.realpathSync(f);
+        if (!real.startsWith(root + path.sep)) throw new Error(`Failed to parse EPUB: unsafe path in archive: ${f}`);
+        written += fs.statSync(real).size;
+      }
+      if (written > maxBytes) throw new Error(`Failed to parse EPUB: too large when extracted (${written} bytes > ${maxBytes})`);
+
+      let fullText = '';
+      for (const file of files.filter(f => /\.(x?html?|xml)$/i.test(f))) {
+        fullText += fs.readFileSync(file, 'utf8').replace(/<\/?[^>]+(>|$)/g, ' ') + '\n';
+      }
+      return fullText;
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
     }
   },
 
   async transcribeAudioLocal(audioPath) {
     console.log(`Local transcription requested for ${audioPath}.`);
-    const rawAudioPath = path.join(process.cwd(), `temp_audio_${Date.now()}.raw`);
+    // Private folder in the OS temp folder; removed whatever happens.
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vidilearn-audio-'));
+    const rawAudioPath = path.join(tempDir, 'audio.f32le');
     try {
       // Shell safety: execute ffmpeg cleanly with separate args
       execFileSync('ffmpeg', ['-i', audioPath, '-ar', '16000', '-ac', '1', '-f', 'f32le', rawAudioPath], { stdio: 'ignore' });
@@ -374,9 +421,7 @@ export const ingestionService = {
     } catch (err) {
       throw new Error(`Local transcription failed. Ensure 'ffmpeg' is installed. Error: ${err.message}`);
     } finally {
-      if (fs.existsSync(rawAudioPath)) {
-        fs.unlinkSync(rawAudioPath);
-      }
+      fs.rmSync(tempDir, { recursive: true, force: true });
     }
   },
 

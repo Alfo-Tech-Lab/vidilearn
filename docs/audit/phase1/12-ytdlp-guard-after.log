@@ -1,0 +1,47 @@
+▶ yt-dlp target check
+  ✔ refused: loopback http (1.964771ms)
+  ✔ refused: loopback https (0.255427ms)
+  ✔ refused: localhost (0.132487ms)
+  ✔ refused: private IP (0.128204ms)
+  ✔ refused: metadata IP (0.202308ms)
+  ✔ refused: IPv6 loopback (0.177276ms)
+  ✔ refused: look-alike host (0.151721ms)
+  ✔ refused: suffix trick (0.186142ms)
+  ✔ refused: user@host trick (0.215302ms)
+  ✔ refused: credentials on a real host (0.223803ms)
+  ✔ refused: plain http YouTube (0.144867ms)
+  ✔ refused: non-default port (1.107376ms)
+  ✔ refused: file scheme (0.115056ms)
+  ✔ refused: leading dash (option injection) (0.059242ms)
+  ✔ refused: leading dash, short option (0.060205ms)
+  ✔ refused: not a URL (0.084722ms)
+  ✔ allowed: https://www.youtube.com/watch?v=jNQXAC9IVRw (0.231236ms)
+  ✔ allowed: https://youtube.com/watch?v=jNQXAC9IVRw (0.063009ms)
+  ✔ allowed: https://m.youtube.com/watch?v=jNQXAC9IVRw (0.047106ms)
+  ✔ allowed: https://music.youtube.com/watch?v=jNQXAC9IVRw (0.040071ms)
+  ✔ allowed: https://youtu.be/jNQXAC9IVRw (0.038717ms)
+  ✔ allowed: https://www.youtube.com/@channel/videos (0.047179ms)
+  ✔ allowed: https://WWW.YOUTUBE.COM/watch?v=jNQXAC9IVRw (0.127072ms)
+  ✔ vidilearn's own search query is allowed, even if the query text starts with "-" (0.136157ms)
+✔ yt-dlp target check (8.851797ms)
+▶ every yt-dlp route refuses before running yt-dlp
+  ✔ vidilearn metadata https://youtube.com.evil.com/watch?v=x (543.347009ms)
+  ✔ vidilearn metadata http://127.0.0.1:9/youtube.com/watch?v=x (524.835582ms)
+  ✔ vidilearn subtitles https://10.0.0.5/youtube.com/watch?v=x (532.097292ms)
+  ✔ vidilearn metadata -- --exec=touch /tmp/x #youtube.com (516.012976ms)
+  ✔ vidilearn transcript https://www.youtube.com@127.0.0.1/watch?v=x (540.704865ms)
+  ✔ deps.getYtDlp() refuses a private URL without spawning (5.239355ms)
+  ✔ yt-dlp receives the URL after "--" and option values joined with "=" (28.06671ms)
+  ✔ MCP get_transcript refuses a private URL (317.884222ms)
+✔ every yt-dlp route refuses before running yt-dlp (3009.147509ms)
+▶ watch --webhook
+  ✔ a webhook on a private address is refused and never contacted (15.344292ms)
+✔ watch --webhook (15.58024ms)
+ℹ tests 33
+ℹ suites 3
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3164.509219

@@ -1,0 +1,222 @@
+✖ yt-dlp target check (0.693167ms)
+▶ every yt-dlp route refuses before running yt-dlp
+  ✖ vidilearn metadata https://youtube.com.evil.com/watch?v=x (539.321407ms)
+  ✖ vidilearn metadata http://127.0.0.1:9/youtube.com/watch?v=x (565.485141ms)
+  ✖ vidilearn subtitles https://10.0.0.5/youtube.com/watch?v=x (559.967837ms)
+  ✖ vidilearn metadata -- --exec=touch /tmp/x #youtube.com (571.403256ms)
+  ✖ vidilearn transcript https://www.youtube.com@127.0.0.1/watch?v=x (529.974965ms)
+  ✖ deps.getYtDlp() refuses a private URL without spawning (56.823514ms)
+  ✖ yt-dlp receives the URL after "--" and option values joined with "=" (6.723635ms)
+  ✖ MCP get_transcript refuses a private URL (314.199976ms)
+✖ every yt-dlp route refuses before running yt-dlp (3145.636812ms)
+▶ watch --webhook
+  ✖ a webhook on a private address is refused and never contacted (10.062145ms)
+✖ watch --webhook (11.066266ms)
+ℹ tests 9
+ℹ suites 3
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3310.774937
+
+✖ failing tests:
+
+test at tests/ytdlp-guard.test.js:43:1
+✖ yt-dlp target check (0.693167ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/youtubeurl.js' imported from <repo>/tests/ytdlp-guard.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/youtubeurl.js'
+  }
+
+test at tests/ytdlp-guard.test.js:78:5
+✖ vidilearn metadata https://youtube.com.evil.com/watch?v=x (539.321407ms)
+  AssertionError [ERR_ASSERTION]: yt-dlp was called: https://youtube.com.evil.com/watch?v=x --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+  
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:81:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:78:5
+✖ vidilearn metadata http://127.0.0.1:9/youtube.com/watch?v=x (565.485141ms)
+  AssertionError [ERR_ASSERTION]: yt-dlp was called: http://127.0.0.1:9/youtube.com/watch?v=x --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+  
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:81:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:78:5
+✖ vidilearn subtitles https://10.0.0.5/youtube.com/watch?v=x (559.967837ms)
+  AssertionError [ERR_ASSERTION]: yt-dlp was called: https://10.0.0.5/youtube.com/watch?v=x --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+  
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:81:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:78:5
+✖ vidilearn metadata -- --exec=touch /tmp/x #youtube.com (571.403256ms)
+  AssertionError [ERR_ASSERTION]: yt-dlp was called: --exec=touch /tmp/x #youtube.com --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+  
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:81:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:78:5
+✖ vidilearn transcript https://www.youtube.com@127.0.0.1/watch?v=x (529.974965ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not allowed/i. Input:
+  
+  '- Transcript: https://www.youtube.com@127.0.0.1/watch?v=x\n' +
+    '✖ Transcript Failed: No transcript available for this video\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:83:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '- Transcript: https://www.youtube.com@127.0.0.1/watch?v=x\n✖ Transcript Failed: No transcript available for this video\n',
+    expected: /not allowed/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:87:3
+✖ deps.getYtDlp() refuses a private URL without spawning (56.823514ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:92:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:96:3
+✖ yt-dlp receives the URL after "--" and option values joined with "=" (6.723635ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /--playlist-end=3/. Input:
+  
+  'http://192.168.1.1/ --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json\n' +
+    'https://www.youtube.com/watch?v=jNQXAC9IVRw --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --playlist-end 3'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:102:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'http://192.168.1.1/ --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json\nhttps://www.youtube.com/watch?v=jNQXAC9IVRw --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --playlist-end 3',
+    expected: /--playlist-end=3/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:106:3
+✖ MCP get_transcript refuses a private URL (314.199976ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /VIDILEARN_URL_NOT_ALLOWED|not allowed/i. Input:
+  
+  '{\n' +
+    '  "error": {\n' +
+    '    "code": "TRANSCRIPT_NOT_FOUND",\n' +
+    '    "message": "No subtitles available for this video."\n' +
+    '  }\n' +
+    '}'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:110:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{\n  "error": {\n    "code": "TRANSCRIPT_NOT_FOUND",\n    "message": "No subtitles available for this video."\n  }\n}',
+    expected: /VIDILEARN_URL_NOT_ALLOWED|not allowed/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/ytdlp-guard.test.js:115:3
+✖ a webhook on a private address is refused and never contacted (10.062145ms)
+  TypeError [Error]: notifyWebhook is not a function
+      at TestContext.<anonymous> (file://<repo>/tests/ytdlp-guard.test.js:122:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)

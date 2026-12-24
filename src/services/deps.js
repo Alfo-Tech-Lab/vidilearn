@@ -18,6 +18,7 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { USER_AGENT } from './useragent.js';
+import { assertYtDlpTarget } from './youtubeurl.js';
 
 const require = createRequire(import.meta.url);
 
@@ -105,21 +106,24 @@ function resolveYtDlpPath({ env = process.env, bundledPath = bundledYtDlpPath() 
   return null;
 }
 
-// Used when the optional yt-dlp-exec package is not installed: the same call shape and argument
-// rules as yt-dlp-exec (dargs defaults: camelCase -> --kebab-case, true -> --flag,
-// false -> --no-flag, arrays repeat), with JSON output parsed.
+// Runs yt-dlp directly (yt-dlp-exec is used only for its downloaded binary). Same call shape as
+// yt-dlp-exec: camelCase -> --kebab-case, true -> --flag, false -> --no-flag, arrays repeat,
+// JSON output parsed. Two differences close option injection: every value is joined to its
+// option with "=", so a value can never be read as a separate option, and the URL comes after
+// "--", so it can never be read as an option either.
 function toArgs(url, flags = {}) {
-  const args = [url];
+  const args = [];
   for (const [key, value] of Object.entries(flags)) {
     if (value === undefined || value === null) continue;
     const name = `--${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
     for (const v of Array.isArray(value) ? value : [value]) {
       if (v === true) args.push(name);
       else if (v === false) args.push(`--no-${name.slice(2)}`);
-      else args.push(name, String(v));
+      else args.push(`${name}=${String(v)}`);
     }
   }
-  return args.filter(Boolean);
+  args.push('--', url);
+  return args;
 }
 
 function spawnRunner(binary) {
@@ -138,15 +142,10 @@ async function getYtDlp() {
   const binary = resolveYtDlpPath();
   if (!binary) throw new DependencyError('yt-dlp is not installed (needed for YouTube subtitles, playlists, channels and search).', YTDLP_FIX);
   if (ytDlpCache?.binary === binary) return ytDlpCache.run;
-  let raw;
-  try {
-    const mod = await import('yt-dlp-exec');
-    raw = (mod.create || mod.default?.create)(binary);
-  } catch {
-    raw = spawnRunner(binary); // optional package not installed
-  }
+  const raw = spawnRunner(binary);
   // Every yt-dlp call identifies itself honestly; certificate checks stay on (yt-dlp's default).
-  const run = (url, flags = {}, opts) => raw(url, { userAgent: USER_AGENT, ...flags }, opts);
+  // Only https YouTube URLs (or vidilearn's own ytsearch query) reach yt-dlp: it fetches outside netguard.
+  const run = async (url, flags = {}, opts) => raw(assertYtDlpTarget(url), { userAgent: USER_AGENT, ...flags }, opts);
   ytDlpCache = { binary, run };
   return run;
 }

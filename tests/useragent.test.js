@@ -46,6 +46,9 @@ describe('HTTP requests send the vidilearn user agent', () => {
   });
 });
 
+// Option values are passed joined (--user-agent=<value>) so that no value can be read as an option.
+const optionValue = (args, name) => { const a = args.find((x) => x.startsWith(`${name}=`)); return a === undefined ? undefined : a.slice(name.length + 1); };
+
 describe('yt-dlp calls', () => {
   let dir, argsFile;
   before(() => {
@@ -61,7 +64,7 @@ describe('yt-dlp calls', () => {
     const { youtubeExtractor } = await import('../src/extractors/youtube.js');
     await youtubeExtractor.getMetadata('https://www.youtube.com/watch?v=jNQXAC9IVRw');
     const args = JSON.parse(fs.readFileSync(argsFile, 'utf8'));
-    assert.ok(args.includes('--user-agent') && args[args.indexOf('--user-agent') + 1] === EXPECTED_UA, JSON.stringify(args));
+    assert.equal(optionValue(args, '--user-agent'), EXPECTED_UA, JSON.stringify(args));
     assert.ok(!args.includes('--no-check-certificates'), JSON.stringify(args));
     assert.ok(!args.join(' ').toLowerCase().includes('googlebot'), JSON.stringify(args));
   });
@@ -70,7 +73,7 @@ describe('yt-dlp calls', () => {
     const { youtubeExtractor } = await import('../src/extractors/youtube.js');
     await youtubeExtractor.extractPlaylist('https://www.youtube.com/playlist?list=PL123');
     const args = JSON.parse(fs.readFileSync(argsFile, 'utf8'));
-    assert.equal(args[args.indexOf('--user-agent') + 1], EXPECTED_UA);
+    assert.equal(optionValue(args, '--user-agent'), EXPECTED_UA, JSON.stringify(args));
     assert.ok(!args.includes('--no-check-certificates'));
   });
 });

@@ -104,7 +104,7 @@ describe('yt-dlp binary', () => {
     try {
       const run = deps.spawnRunner(fake);
       const out = await run('https://example.com/v', { dumpSingleJson: true, noWarnings: true, userAgent: 'ua x', playlistEnd: 3, skipDownload: false });
-      assert.deepEqual(out, { args: 'https://example.com/v --dump-single-json --no-warnings --user-agent ua x --playlist-end 3 --no-skip-download' });
+      assert.deepEqual(out, { args: '--dump-single-json --no-warnings --user-agent=ua x --playlist-end=3 --no-skip-download -- https://example.com/v' });
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
 

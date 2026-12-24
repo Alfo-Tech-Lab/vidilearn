@@ -199,7 +199,7 @@ export async function handleToolCall(name, args = {}) {
             type: "text",
             text: JSON.stringify({
               error: {
-                code: "TRANSCRIPT_NOT_FOUND",
+                code: e.code === "VIDILEARN_URL_NOT_ALLOWED" ? "VIDILEARN_URL_NOT_ALLOWED" : "TRANSCRIPT_NOT_FOUND",
                 message: e.message
               }
             }, null, 2)

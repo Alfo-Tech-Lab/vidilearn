@@ -1,0 +1,195 @@
+# install proof: scripts/audit/install-proof.sh
+node v22.24.0 | npm 10.9.9 | commit 7d95d56
+
+## summary (step, exit code)
+A: npm ci	0
+A: ingest	0
+A: search (top results include rrf.md)	0
+A: full test suite	0
+B: npm init	0
+B: npm install <tgz>	0
+B: ingest	0
+B: search (top results include rrf.md)	0
+C: npm install -g --allow-scripts=better-sqlite3 <tgz>	0
+C: ingest	0
+C: search (top results include rrf.md)	0
+
+## search output, case A
+- Searching for: how does reciprocal rank fusion work
+✔ Search completed.
+
+Search Results:
+
+1. rrf (md) - Score: 0.0328
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+2. rerank (md) - Score: 0.0161
+# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.
+
+3. sqlite (md) - Score: 0.0159
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.
+
+## search output, case B
+- Searching for: how does reciprocal rank fusion work
+✔ Search completed.
+
+Search Results:
+
+1. rrf (md) - Score: 0.0328
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+2. rerank (md) - Score: 0.0161
+# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.
+
+3. sqlite (md) - Score: 0.0159
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.
+
+## search output, case C
+- Searching for: how does reciprocal rank fusion work
+✔ Search completed.
+
+Search Results:
+
+1. rrf (md) - Score: 0.0328
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+2. rerank (md) - Score: 0.0161
+# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.
+
+3. sqlite (md) - Score: 0.0159
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.
+
+## full suite in the npm ci copy
+# tests 127
+# suites 27
+# pass 127
+# fail 0
+# cancelled 0
+# skipped 0
+
+## full log
+### A: npm ci: env npm_config_cache=<workdir>/node22-proof/npm10-after/cache_A npm ci --prefix <workdir>/node22-proof/npm10-after/A_repo --no-audit --no-fund
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+
+added 292 packages in 1m
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+### A: ingest: env VIDILEARN_HOME=<workdir>/node22-proof/npm10-after/home_A VIDILEARN_ALLOWED_ROOTS=<workdir>/node22-proof/npm10-after/fixtures node <workdir>/node22-proof/npm10-after/A_repo/bin/vidilearn.js ingest <workdir>/node22-proof/npm10-after/fixtures
+- Ingesting target: <workdir>/node22-proof/npm10-after/fixtures
+✔ Ingestion Complete: Processed 3 document(s).
+
+Ingested Documents Summary:
+- rerank (md: 1 chunks)
+- rrf (md: 1 chunks)
+- sqlite (md: 1 chunks)
+npm notice
+npm notice 📦  vidilearn@3.0.1
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 22.3kB README.md
+npm notice 45.5kB bin/vidilearn.js
+npm notice 2.0kB package.json
+npm notice 3.7kB src/extractors/article.js
+npm notice 2.5kB src/extractors/dynamic.js
+npm notice 4.2kB src/extractors/youtube.js
+npm notice 1.4kB src/index.js
+npm notice 2.4kB src/services/cache.js
+npm notice 6.1kB src/services/clips.js
+npm notice 3.0kB src/services/config.js
+npm notice 2.6kB src/services/dataset.js
+npm notice 6.0kB src/services/dataSync.js
+npm notice 25.1kB src/services/db.js
+npm notice 8.6kB src/services/deps.js
+npm notice 292B src/services/detection.js
+npm notice 6.1kB src/services/embedding.js
+npm notice 3.9kB src/services/fusion.js
+npm notice 4.7kB src/services/graph.js
+npm notice 22.7kB src/services/ingestion.js
+npm notice 4.6kB src/services/live.js
+npm notice 11.6kB src/services/mcp.js
+npm notice 1.8kB src/services/monitoring.js
+npm notice 10.4kB src/services/netguard.js
+npm notice 2.1kB src/services/output.js
+npm notice 2.3kB src/services/plugins.js
+npm notice 6.3kB src/services/reranker.js
+npm notice 6.8kB src/services/research.js
+npm notice 1.8kB src/services/storage.js
+npm notice 7.6kB src/services/study.js
+npm notice 7.0kB src/services/summarize.js
+npm notice 5.4kB src/services/templates.js
+npm notice 13.8kB src/services/testing.js
+npm notice 1.6kB src/services/transformers.js
+npm notice 4.7kB src/services/tui.js
+npm notice 475B src/services/useragent.js
+npm notice 2.8kB src/services/watcher.js
+npm notice Tarball Details
+npm notice name: vidilearn
+npm notice version: 3.0.1
+npm notice filename: vidilearn-3.0.1.tgz
+npm notice package size: 80.8 kB
+npm notice unpacked size: 265.3 kB
+npm notice shasum: 72ad6a04bf4cb884ad936eaf9ebaf9c3a1111f65
+npm notice integrity: sha512-vzfJQKAZfj/GQ[...]cpqYm0+GdrFEg==
+npm notice total files: 37
+npm notice
+vidilearn-3.0.1.tgz
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+### B: npm init: sh -c cd <workdir>/node22-proof/npm10-after/B_local && npm init -y
+Wrote to <workdir>/node22-proof/npm10-after/B_local/package.json:
+
+{
+  "name": "b_local",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+
+
+
+### B: npm install <tgz>: sh -c cd <workdir>/node22-proof/npm10-after/B_local && npm_config_cache=<workdir>/node22-proof/npm10-after/cache_B npm install <workdir>/node22-proof/npm10-after/vidilearn-3.0.1.tgz --no-audit --no-fund
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+
+added 288 packages in 1m
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+### B: ingest: env VIDILEARN_HOME=<workdir>/node22-proof/npm10-after/home_B VIDILEARN_ALLOWED_ROOTS=<workdir>/node22-proof/npm10-after/fixtures <workdir>/node22-proof/npm10-after/B_local/node_modules/.bin/vidilearn ingest <workdir>/node22-proof/npm10-after/fixtures
+- Ingesting target: <workdir>/node22-proof/npm10-after/fixtures
+✔ Ingestion Complete: Processed 3 document(s).
+
+Ingested Documents Summary:
+- rerank (md: 1 chunks)
+- rrf (md: 1 chunks)
+- sqlite (md: 1 chunks)
+### C: npm install -g --allow-scripts=better-sqlite3 <tgz>: env npm_config_cache=<workdir>/node22-proof/npm10-after/cache_C npm install -g --prefix <workdir>/node22-proof/npm10-after/C_global --allow-scripts=better-sqlite3 <workdir>/node22-proof/npm10-after/vidilearn-3.0.1.tgz --no-audit --no-fund
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+
+added 273 packages in 5m
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+### C: ingest: env VIDILEARN_HOME=<workdir>/node22-proof/npm10-after/home_C VIDILEARN_ALLOWED_ROOTS=<workdir>/node22-proof/npm10-after/fixtures <workdir>/node22-proof/npm10-after/C_global/bin/vidilearn ingest <workdir>/node22-proof/npm10-after/fixtures
+- Ingesting target: <workdir>/node22-proof/npm10-after/fixtures
+✔ Ingestion Complete: Processed 3 document(s).
+
+Ingested Documents Summary:
+- rerank (md: 1 chunks)
+- rrf (md: 1 chunks)
+- sqlite (md: 1 chunks)

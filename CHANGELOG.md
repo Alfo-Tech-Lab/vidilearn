@@ -2,10 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [3.1.0] - unreleased (draft)
+
+Security, install and honesty release from the Phase 1 audit. Everything that worked without an API key still does. Search results are unchanged: on BEIR SciFact all 300 queries return the same ranked lists as 3.0.1 (nDCG@10 0.7138, Recall@100 0.9353; `docs/BENCHMARKS.md`).
+
+### Important: install on npm 10 (Node 22's bundled npm)
+- **`npm install -g vidilearn` failed on npm 10** (3.0.1 included): yt-dlp-exec's postinstall runs `npx bin-version-check-cli`, which is not found, and npm aborted the whole install (exit 127, nothing installed). yt-dlp-exec is now an optional dependency, so its download can fail without failing the install. Reproduced with Node 22.24.0 / npm 10.9.9, clean cache, scratch prefix.
+- npm 10 runs that download, which is a Python script; without `python3` every YouTube subtitle call failed with `env: 'python3': No such file or directory`. The downloaded yt-dlp is now used only when its interpreter exists, otherwise vidilearn reports yt-dlp as missing with the fix.
+
+### Security
+- **No requests to private networks (SSRF).** Article extraction, RSS feeds and the Playwright fallback refuse loopback, private, link-local (including 169.254.169.254), unique-local IPv6 and other reserved addresses. The check runs at connection time, so DNS rebinding does not get around it; every redirect is re-checked; browser sub-requests go through the same guard; downloads are capped at 10 MB and 5 redirects. `VIDILEARN_ALLOW_PRIVATE_URLS=1` allows intranet pages on purpose.
+- **TLS certificates are always verified.** Removed `--no-check-certificates` from all five yt-dlp calls.
+- **Honest user agent.** Requests identify themselves as `vidilearn/<version> (+https://github.com/Alfo-Tech-Lab/vidilearn)` instead of Googlebot.
+- **Safe EPUB extraction.** Entry paths and total size are checked before extraction (`VIDILEARN_MAX_EPUB_BYTES`, default 200 MB). EPUB and audio temp files go to a private folder in the OS temp folder and are always removed; previously they were written to the current folder.
+
+### Install (npm 12)
+- npm 12 blocks dependency install scripts, and a package cannot approve them for its users. Only better-sqlite3's build script is needed. The README now gives the exact command for project, global, npx and MCP installs (`--allow-scripts=better-sqlite3`). The repo's `allowScripts` approves only better-sqlite3.
+- A missing native module now prints one error with the fix instead of a stack trace; `--help` and `doctor` still work. `doctor` checks better-sqlite3, onnxruntime-node and yt-dlp.
+- yt-dlp is found through `VIDILEARN_YTDLP_PATH`, the yt-dlp-exec download, or `PATH` (`research`, `subtitles`, `watch` and `dataset` failed after an npm 12 install).
+- CI: Node 22, 24 and 26, plus an npm 12 job and a job that installs the packed tarball the way a user would.
+
+### Fixed
+- **Made-up output removed.** `live-test` (random "dropped chunks") is gone. `audit` and MCP `audit_vectors` compute metadata corruption (invalid JSON, orphan chunks) instead of printing 0. `fuse` without an LLM writes quoted extracts with sources, labelled as such, instead of a fixed "consensus" text.
+- **`evaluate`** works from any folder, takes `--ground-truth`, and reports Hit@1/5/10 and MRR@10 (it printed "Precision@5", "False Positive Rate" and "Cross-Domain Leakage" for other quantities).
+- **`benchmark`** reports process RSS (and peak) separately from JS heap; "RAM" was heap only.
+- **MCP tools validate their arguments** and return `INVALID_ARGUMENTS` with a specific message; `search_memory` `limit` must be 1 to 50. Unknown arguments are refused.
+- **One chunk with invalid metadata JSON broke every search** (a JSON SyntaxError for any query that retrieved it). vidilearn itself always writes valid JSON (every version since 2.0.3 stores `JSON.stringify(metadata)`), so this needs a database changed by another tool or a damaged file; such a chunk is now returned with empty metadata and `audit` reports it.
+- **`research`** stores through the same path as `ingest`, so running it twice no longer duplicates every video.
+- **File output:** every command that writes files accepts `--output`, prints the full path, and refuses to overwrite an existing file or write into a non-empty folder without `--force`. `template --dir /absolute/path` was joined onto the current folder.
+- `tui` printed `~/.vidilearn/vidilearn.db` even when `VIDILEARN_HOME` pointed elsewhere.
+
+### Deprecated
+- `watch`, `dataset`, `live`, `test-suite` and `stress`. They keep working, print one warning on stderr and are marked `[deprecated]` in help; removal waits for 4.0. `watch` and `dataset` list a channel's tabs instead of its videos, so they usually ingest or export nothing; `live` replays a finished video's captions; `test-suite` runs one case per file and exits 0 on failure; `stress` only chunks a fixed string.
+- `rag-test` (3 fixed queries; now a labelled pass rate that exits 1 on failure). To be replaced by the Phase 3 evaluation.
+
+### Removed
+- `live-test`.
+- `test/index.js` (never run by `npm test`; its real cache checks moved to `tests/cache.test.js`).
 
 ### Added
-- `VIDILEARN_RERANK_DTYPE` (`fp32` default, `q8` for the int8 cross-encoder: SciFact nDCG@10 0.7131 vs 0.7138, same Recall@100) and `VIDILEARN_RERANK_MODEL`.
+- `VIDILEARN_RERANK_DTYPE` (`fp32` default, `q8` for the int8 cross-encoder) and `VIDILEARN_RERANK_MODEL`. The q8 quality figure (SciFact nDCG@10 0.7131) came from a script outside this repo and has not been re-measured with `scripts/bench/scifact.mjs`.
+- `VIDILEARN_YTDLP_PATH`, `VIDILEARN_BROWSER_PATH`, `VIDILEARN_ALLOW_PRIVATE_URLS`, `VIDILEARN_MAX_FETCH_BYTES`, `VIDILEARN_MAX_EPUB_BYTES`.
+- `scripts/bench/scifact.mjs`: the SciFact benchmark now lives in the repo, with `compare.mjs` (paired differences with 95% CIs) and `ingest-sample.mjs`; every number in `docs/BENCHMARKS.md` comes from their raw JSON in `docs/benchmarks/raw/`.
+- `scripts/audit/install-proof.sh`: clean `npm ci`, local and global tarball installs, each followed by a real ingest and search.
 
 ## [3.0.1] - 2026-12-23
 

@@ -1,0 +1,11 @@
+
+==================================================
+          PERFORMANCE SPEC TELEMETRY REPORT
+==================================================
+Throughput:      5393 chunks/min (Target: >500) [PASSED]
+Embedding Lat:   11.1ms
+Search Latency:  123.4ms (Target: <100ms) [FAILED]
+RAM Footprint:   39.0 MB (Target: <300MB) [PASSED]
+==================================================
+
+CI Assertion Failure: Telemetry metrics did not satisfy performance spec thresholds.

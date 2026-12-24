@@ -1,0 +1,64 @@
+
+=== STARTING LIVE TRANSCRIPT STREAM MODE ===
+Connecting to stream: https://www.youtube.com/watch?v=jNQXAC9IVRw
+Buffer: 2048 bytes | Strategy: exponential backoff (max 3 retries)
+
+📺  Me at the zoo
+Source: real_youtube_captions | Segments: 6
+
+{
+  "type": "transcript_chunk",
+  "timestamp": 1,
+  "duration": 2,
+  "text": "All right, so here we are, in front of the\nelephants",
+  "source": "real_youtube_captions"
+}
+{
+  "type": "transcript_chunk",
+  "timestamp": 5,
+  "duration": 3,
+  "text": "the cool thing about these guys is that they\nhave really...",
+  "source": "real_youtube_captions"
+}
+{
+  "type": "transcript_chunk",
+  "timestamp": 8,
+  "duration": 5,
+  "text": "really really long trunks",
+  "source": "real_youtube_captions"
+}
+{
+  "type": "transcript_chunk",
+  "timestamp": 13,
+  "duration": 2,
+  "text": "and that's cool",
+  "source": "real_youtube_captions"
+}
+{
+  "type": "transcript_chunk",
+  "timestamp": 14,
+  "duration": 1,
+  "text": "(baaaaaaaaaaahhh!!)",
+  "source": "real_youtube_captions"
+}
+
+>> [ROLLING SUMMARY @14s]: "All right, so here we are, in front of the
+elephants the cool thing about these guys is that they
+have really... really really ..."
+
+{
+  "type": "transcript_chunk",
+  "timestamp": 17,
+  "duration": 2,
+  "text": "and that's pretty much all there is to\nsay",
+  "source": "real_youtube_captions"
+}
+
+=== STREAM COMPLETE ===
+📋 Final Summary:
+  • All right, so here we are, in front of the
+elephants the cool thing about these guys is that they
+have really...
+  • really really long trunks and that's cool (baaaaaaaaaaahhh!!
+
+📊 6 segments streamed

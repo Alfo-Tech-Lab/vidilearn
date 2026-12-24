@@ -1,0 +1,3 @@
+- Article Extract: https://example.com/
+✔ Article Extract Complete: Example Domain
+Saved to: output/2026-12-24/example-domain/example-domain_1798104104021.md

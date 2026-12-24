@@ -1,0 +1,4 @@
+- Compiling channel dataset...
+Starting Dataset Export for channel: https://www.youtube.com/@YouTube
+✖ Dataset export failed: Failed to read channel uploads for dataset export: Command failed with ENOENT: <repo>/node_modules/yt-dlp-exec/bin/yt-dlp https://www.youtube.com/@YouTube --dump-single-json --flat-playlist --no-check-certificates --no-warnings --playlist-end 5
+spawn <repo>/node_modules/yt-dlp-exec/bin/yt-dlp ENOENT

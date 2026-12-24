@@ -1,0 +1,6 @@
+- Fusing resources for "ranking"...
+Fusing local memory knowledge for topic: "ranking"...
+Retrieved 5 chunks across 5 unique sources.
+Sources breakdown: { md: 3, youtube: 1, article: 1 }
+✔ Knowledge Fusion complete!
+Fused report saved to: ~/fusion_ranking.md

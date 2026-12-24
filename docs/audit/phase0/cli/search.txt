@@ -1,0 +1,13 @@
+- Searching for: how does reciprocal rank fusion work
+✔ Search completed.
+
+Search Results:
+
+1. rrf (md) - Score: 0.0328
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+2. rerank (md) - Score: 0.0161
+# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.
+
+3. sqlite (md) - Score: 0.0159
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.

@@ -1,0 +1,14 @@
+- Running Vidilearn Doctor diagnostics...
+✔ Diagnostics complete.
+
+=== VIDILEARN INFRASTRUCTURE HEALTH REPORT ===
+[Database Connection] : HEALTHY
+[Total Documents]     : 5
+[Total Vector Chunks] : 5
+[Corrupted Chunks]    : 0 (PASSED)
+[Missing Embeddings]  : 0 (PASSED)
+[Duplicate Documents] : 0 (PASSED)
+[Search Latency Test] : 475.60ms (Target: <100ms) - FAILED
+[Active Node Heap]    : 30.84 MB
+================================================
+

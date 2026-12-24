@@ -1,0 +1,4 @@
+- Checking channel uploads...
+Checking YouTube channel uploads: https://www.youtube.com/@YouTube
+✖ Watcher failed: Failed to check channel upload list: Command failed with ENOENT: <repo>/node_modules/yt-dlp-exec/bin/yt-dlp https://www.youtube.com/@YouTube --dump-single-json --flat-playlist --no-check-certificates --no-warnings --playlist-end 5
+spawn <repo>/node_modules/yt-dlp-exec/bin/yt-dlp ENOENT

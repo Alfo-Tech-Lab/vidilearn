@@ -1,0 +1,35 @@
+Monitoring live stream telemetry at: https://www.youtube.com/watch?v=jNQXAC9IVRw
+Telemetry tracking started. Press Ctrl+C to terminate live test.
+
+
+--- LIVE METRICS REPORT ---
+Run duration:     5.0s
+Reconnect count:  0
+Dropped chunks:   0
+RAM used:         22.54 MB
+---------------------------
+
+
+--- LIVE METRICS REPORT ---
+Run duration:     10.0s
+Reconnect count:  0
+Dropped chunks:   0
+RAM used:         22.56 MB
+---------------------------
+
+
+--- LIVE METRICS REPORT ---
+Run duration:     15.0s
+Reconnect count:  0
+Dropped chunks:   0
+RAM used:         22.20 MB
+---------------------------
+
+
+--- LIVE METRICS REPORT ---
+Run duration:     16.0s
+Reconnect count:  0
+Dropped chunks:   0
+RAM used:         22.20 MB
+---------------------------
+

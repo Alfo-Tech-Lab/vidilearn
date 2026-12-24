@@ -1,0 +1,15 @@
+diff --git a/package.json b/package.json
+index ae50a3f..9c25640 100644
+--- a/package.json
++++ b/package.json
+@@ -72,5 +72,10 @@
+   },
+   "optionalDependencies": {
+     "playwright": "^1.40.1"
++  },
++  "allowScripts": {
++    "better-sqlite3@12.11.1": true,
++    "onnxruntime-node@1.30.0": true,
++    "protobufjs@7.6.6": true
+   }
+ }

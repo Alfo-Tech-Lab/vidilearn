@@ -1,0 +1,8 @@
+
+=== LOCAL SYSTEM METRICS ===
+Ingested Documents: 5
+Vector Chunks:      5
+DB File Size:       1.63 MB
+System Memory:      4.1 GB free / 7.6 GB total
+============================
+

@@ -1,0 +1,166 @@
+{
+  "tools": [
+    {
+      "name": "search_memory",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit number of results (default 5)"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": null
+    },
+    {
+      "name": "get_transcript",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "YouTube video URL"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code (default: en)"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "annotations": null
+    },
+    {
+      "name": "summarize_document",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "number",
+            "description": "Document ID in database"
+          }
+        },
+        "required": [
+          "docId"
+        ]
+      },
+      "annotations": null
+    },
+    {
+      "name": "list_documents",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": null
+    },
+    {
+      "name": "retrieve_chunks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "number",
+            "description": "Document ID in database"
+          }
+        },
+        "required": [
+          "docId"
+        ]
+      },
+      "annotations": null
+    },
+    {
+      "name": "trace_chunk",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chunkId": {
+            "type": "string",
+            "description": "Chunk UUID or database row ID"
+          }
+        },
+        "required": [
+          "chunkId"
+        ]
+      },
+      "annotations": null
+    },
+    {
+      "name": "validate_retrieval",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": null
+    },
+    {
+      "name": "audit_vectors",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": null
+    }
+  ],
+  "calls": {
+    "search_memory": {
+      "ms": 732.1,
+      "isError": false,
+      "text": "{\n  \"results\": [\n    {\n      \"documentId\": 2,\n      \"score\": 0.0328,\n      \"chunk\": \"# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.\",\n      \"timestamp\": 0\n    },\n    {\n      \"documentId\": 3,\n      \"score\": 0.0159,\n      \"chunk\": \"# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.\",\n      \"timestamp\": 0\n    },\n    {\n      \"documentId\": 1,\n      \"score\": 0.0161,\n      \"chunk\": \"# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.\",\n      \"timestamp\": 0\n    }\n  ]\n}"
+    },
+    "get_transcript": {
+      "ms": 564.2,
+      "isError": false,
+      "text": "All right, so here we are, in front of the\nelephants the cool thing about these guys is that they\nhave really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to\nsay"
+    },
+    "summarize_document": {
+      "ms": 2.9,
+      "isError": false,
+      "text": "## Key Points\n\n• All right, so here we are, in front of the elephants the cool thing about these guys is that they have really...\n• really really long trunks and that's cool (baaaaaaaaaaahhh!!"
+    },
+    "list_documents": {
+      "ms": 1.5,
+      "isError": false,
+      "text": "[\n  {\n    \"id\": 5,\n    \"title\": \"Me at the zoo\",\n    \"url\": \"https://www.youtube.com/watch?v=jNQXAC9IVRw\",\n    \"source_type\": \"youtube\",\n    \"metadata\": {\n      \"author\": \"jawed\",\n      \"publishedDate\": null,\n      \"extractedAt\": \"2026-12-24T09:21:24.332Z\",\n      \"contentHash\": \"ced34c932d1eca14292d85841511ef290f812f361bac345a712c064d57c85134\"\n    },\n    \"created_at\": \"2026-12-24 09:21:24\"\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Example Domain\",\n    \"url\": \"https://example.com/\",\n    \"source_type\": \"article\",\n    \"metadata\": {\n      \"author\": null,\n      \"publishedDate\": null,\n      \"extractedAt\": \"2026-12-24T09:21:20.686Z\",\n      \"contentHash\": \"0a080719be9fbb82a86a45b80dc8c2a430fbe17dc93d23758debac092864d00f\"\n    },\n    \"created_at\": \"2026-12-24 09:21:21\"\n  },\n  {\n    \"id\": 1,\n    \"title\": \"rerank\",\n    \"url\": \"<workdir>/fx/rerank.md\",\n    \"source_type\": \"md\",\n    \"metadata\": {\n      \"path\": \"<workdir>/fx/rerank.md\",\n      \"size\": 183,\n      \"contentHash\": \"21b5d9289ccde31af376c88e0048acf5fcf16142c62b66cb752dff5eea637062\"\n    },\n    \"created_at\": \"2026-12-24 09:21:15\"\n  },\n  {\n    \"id\": 2,\n    \"title\": \"rrf\",\n    \"url\": \"<workdir>/fx/rrf.md\",\n    \"source_type\": \"md\",\n    \"metadata\": {\n      \"path\": \"<workdir>/fx/rrf.md\",\n      \"size\": 182,\n      \"contentHash\": \"62722c20ba9594cbb931ef9fb11a2592e7f1fd294a2299614500a324c479df2e\"\n    },\n   "
+    },
+    "retrieve_chunks": {
+      "ms": 4.7,
+      "isError": false,
+      "text": "[\n  {\n    \"id\": 5,\n    \"chunk_uuid\": \"744b7c5a-5ba1-4a87-b230-3f2824a29f3d\",\n    \"document_id\": 5,\n    \"text\": \"All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!\",\n    \"embedding\": {\n      \"type\": \"Buffer\",\n      \"data\": [\n        92,\n        123,\n        113,\n        60,\n        101,\n        101,\n        146,\n        61,\n        33,\n        95,\n        209,\n        61,\n        15,\n        173,\n        219,\n        60,\n        221,\n        57,\n        33,\n        61,\n        1,\n        212,\n        9,\n        189,\n        89,\n        81,\n        215,\n        60,\n        249,\n        122,\n        113,\n        188,\n        24,\n        7,\n        203,\n        60,\n        54,\n        106,\n        139,\n        61,\n        241,\n        59,\n        174,\n        57,\n        219,\n        189,\n        94,\n        189,\n        61,\n        214,\n        197,\n        188,\n        139,\n        182,\n        30,\n        189,\n        130,\n        162,\n        179,\n        60,\n        119,\n        158,\n        113,\n        187,\n        140,\n        79,\n        180,\n        60,\n        134,\n        1,\n        87,\n        189,\n        38,\n        155,\n        197,\n        189,\n        6,\n        103,\n        164,\n        60,\n        122,\n        50,\n        194,\n        188,\n        103,\n        114,\n        188,\n        60,\n        162,\n        211,\n        128,\n        189"
+    },
+    "trace_chunk": {
+      "ms": 2.7,
+      "isError": false,
+      "text": "{\n  \"id\": 1,\n  \"chunk_uuid\": \"37ca6aa5-7fc6-4f22-a6e1-b199af525c7d\",\n  \"document_id\": 1,\n  \"text\": \"# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.\",\n  \"embedding\": {\n    \"type\": \"Buffer\",\n    \"data\": [\n      107,\n      211,\n      0,\n      60,\n      127,\n      107,\n      149,\n      189,\n      90,\n      49,\n      59,\n      188,\n      106,\n      118,\n      20,\n      60,\n      151,\n      39,\n      181,\n      60,\n      137,\n      27,\n      225,\n      60,\n      229,\n      204,\n      16,\n      60,\n      18,\n      107,\n      28,\n      61,\n      15,\n      62,\n      37,\n      188,\n      174,\n      75,\n      184,\n      189,\n      109,\n      250,\n      223,\n      187,\n      215,\n      83,\n      61,\n      188,\n      19,\n      86,\n      4,\n      188,\n      129,\n      225,\n      32,\n      189,\n      62,\n      254,\n      66,\n      189,\n      50,\n      129,\n      165,\n      61,\n      177,\n      68,\n      42,\n      59,\n      101,\n      48,\n      183,\n      61,\n      240,\n      151,\n      46,\n      189,\n      36,\n      232,\n      94,\n      189,\n      133,\n      92,\n      60,\n      61,\n      151,\n      175,\n      238,\n      60,\n      176,\n      89,\n      195,\n      59,\n      2,\n      37,\n      107,\n      60,\n      192,\n      179,\n      36,\n      61,\n      53,\n      145,\n      74,\n      189,\n      39,\n      217,\n      85,\n      189,\n      62,\n      60,\n      185,"
+    },
+    "validate_retrieval": {
+      "ms": 2.7,
+      "isError": false,
+      "text": "{\n  \"totalChecked\": 5,\n  \"validCount\": 5,\n  \"invalidSizeCount\": 0,\n  \"status\": \"CLEAN\"\n}"
+    },
+    "audit_vectors": {
+      "ms": 1.1,
+      "isError": false,
+      "text": "{\n  \"totalScanned\": 5,\n  \"duplicates\": 0,\n  \"metadataCorruptionCount\": 0\n}"
+    },
+    "search_memory_invalid_{\"query\":123,\"limit\":\"x\"}": {
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"FATAL_ERROR\",\n    \"message\": \"text.replace is not a function\"\n  }\n}"
+    },
+    "search_memory_invalid_{\"query\":\"x\",\"limit\":100000}": {
+      "isError": false,
+      "text": "{\n  \"results\": []\n}"
+    }
+  }
+}

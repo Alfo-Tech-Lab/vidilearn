@@ -1,0 +1,15 @@
+==================================================
+       VIDILEARN OFFLINE-FIRST AI KNOWLEDGE BRAIN
+==================================================
+Loaded local memory path: ~/.vidilearn/vidilearn.db
+
+
+Commands menu:
+1. list      - List all ingested documents
+2. search    - Query memory (keyword + semantic)
+3. ask       - Ask a question to your local brain
+4. summary   - Generate summary of a document
+5. graph     - View knowledge graph
+6. exit      - Return to terminal
+
+Select option (1-6) or type command: 

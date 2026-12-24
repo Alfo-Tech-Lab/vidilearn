@@ -3,6 +3,7 @@ import path from 'path';
 import { dbService } from './db.js';
 import { embeddingService } from './embedding.js';
 import axios from 'axios';
+import { resolveOutputFile, writeOutputFile } from './output.js';
 
 export const fusionService = {
   async fuseKnowledge(topic, options = {}) {
@@ -71,7 +72,7 @@ ${contextText.slice(0, 8000)}`;
       });
     }
 
-    const outputFile = options.output || path.join(process.cwd(), `fusion_${topic.toLowerCase().replace(/[^a-z0-9]/g, '_')}.md`);
+    const outputFile = resolveOutputFile(options.output, `fusion_${topic.toLowerCase().replace(/[^a-z0-9]/g, '_')}.md`, { force: options.force });
     
     let report = `# Knowledge Fusion Report: ${topic}\n\n`;
     report += `Generated on: ${new Date().toLocaleDateString()}\n\n`;
@@ -81,7 +82,6 @@ ${contextText.slice(0, 8000)}`;
       report += `${idx+1}. **${s.title}** (${s.type}) - URL: ${s.url || 'Local source'}\n`;
     });
 
-    fs.writeFileSync(outputFile, report);
-    return outputFile;
+    return writeOutputFile(outputFile, report, { force: options.force });
   }
 };

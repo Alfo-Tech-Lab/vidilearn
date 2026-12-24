@@ -346,6 +346,8 @@ Run `vidilearn <command> --help` for every option. Global flags: `--json`, `--de
 | `watch <channelUrl>`, `dataset <channelUrl>` | Follow a channel; build a JSON dataset from its transcripts |
 | `template <type>` | Scaffold a project (`rag`, `podcast`, `youtube-course`, `newsletter`) |
 
+Commands that write files (`extract`, `article`, `metadata`, `transcript`, `subtitles`, `fuse`, `dataset`, `graph`, `research`, `study`) write to the current folder by default, accept `-o, --output`, print the full path, and never overwrite an existing file or write into a non-empty folder unless you pass `--force`.
+
 **Maintenance and diagnostics**
 
 | Command | Description |

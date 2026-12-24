@@ -30,6 +30,7 @@ import { tuiService } from '../src/services/tui.js';
 import { fusionService } from '../src/services/fusion.js';
 import { liveService } from '../src/services/live.js';
 import { testingService } from '../src/services/testing.js';
+import { resolveOutputFile, writeOutputFile } from '../src/services/output.js';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -54,6 +55,8 @@ async function runTask(name, url, taskFn, options = {}) {
   const isSilent = program.opts().json || program.opts().ci;
   const spinner = isSilent ? null : ora(`${name}: ${chalk.blue(url)}`).start();
   try {
+    // Check an explicit --output before fetching anything, so a refused path fails fast.
+    if (options.save && options.output) resolveOutputFile(options.output, null, { force: options.force });
     const result = await taskFn(url);
     if (spinner) {
       spinner.succeed(`${name} Complete: ${chalk.green(result.title || 'Success')}`);
@@ -64,7 +67,7 @@ async function runTask(name, url, taskFn, options = {}) {
     }
 
     if (options.save) {
-      const filePath = await storageService.save(result, options.format || 'json');
+      const filePath = await storageService.save(result, options.format || 'json', './output', { output: options.output, force: options.force });
       if (!isSilent) {
         console.log(`${chalk.dim('Saved to:')} ${chalk.cyan(filePath)}`);
       }
@@ -264,7 +267,8 @@ program
   .command('graph')
   .description('Generate auto knowledge graph from local memory')
   .option('-f, --format <type>', 'Output format (mermaid, json, obsidian)', 'mermaid')
-  .option('-o, --output <path>', 'Output file path')
+  .option('-o, --output <path>', 'Output file (mermaid, json) or folder (obsidian; default ./vidilearn_obsidian_vault)')
+  .option('--force', 'Overwrite an existing output file, or write into a non-empty folder')
   .option('--ollama', 'Use local Ollama for advanced entity extraction')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
   .action(async (options) => {
@@ -279,7 +283,7 @@ program
       if (options.format === 'mermaid') {
         outputContent = graphService.toMermaid(graph);
       } else if (options.format === 'obsidian') {
-        const vaultPath = graphService.toObsidian(graph);
+        const vaultPath = graphService.toObsidian(graph, { output: options.output, force: options.force });
         spinner.succeed(`Obsidian vault folder created at: ${chalk.cyan(vaultPath)}`);
         return;
       } else {
@@ -287,8 +291,8 @@ program
       }
 
       if (options.output) {
-        fs.writeFileSync(options.output, outputContent);
-        spinner.succeed(`Graph saved to ${chalk.cyan(options.output)}`);
+        const file = writeOutputFile(resolveOutputFile(options.output, null, { force: options.force }), outputContent, { force: options.force });
+        spinner.succeed(`Graph saved to ${chalk.cyan(file)}`);
       } else {
         spinner.succeed('Graph generated.');
         console.log('\n' + outputContent);
@@ -308,6 +312,8 @@ program
   .option('-p, --provider <type>', 'Embedding provider', 'transformers')
   .option('--ollama', 'Generate summaries and synthesize final report via local Ollama')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
+  .option('-o, --output <dir>', 'Output folder (default: ./research_<timestamp>_<query>)')
+  .option('--force', 'Write into the output folder even if it is not empty')
   .action(async (query, options) => {
     const spinner = ora(`Researching "${query}"...`).start();
     try {
@@ -315,7 +321,9 @@ program
         limit: parseInt(options.limit),
         provider: options.provider,
         useOllama: options.ollama,
-        ollamaModel: options.model
+        ollamaModel: options.model,
+        output: options.output,
+        force: options.force
       });
       spinner.succeed(`Deep Research Complete!`);
       console.log(`\nReport and details saved to: ${chalk.cyan(reportDir)}`);
@@ -361,11 +369,12 @@ program
   .command('template')
   .description('Bootstrap a new AI template directory (rag, podcast, youtube-course, newsletter)')
   .argument('<type>', 'Template type: rag, podcast, youtube-course, newsletter')
-  .option('-d, --dir <path>', 'Destination directory path', '.')
+  .option('-d, --dir <path>', 'Destination folder (the template is created inside it)', '.')
+  .option('-o, --output <path>', 'Same as --dir')
   .action(async (type, options) => {
     const spinner = ora(`Bootstrapping ${type} template...`).start();
     try {
-      const templatePath = templatesService.createTemplate(type, options.dir);
+      const templatePath = templatesService.createTemplate(type, options.output || options.dir);
       spinner.succeed(`Template bootstrapped successfully!`);
       console.log(`Created at: ${chalk.cyan(templatePath)}`);
     } catch (err) {
@@ -489,6 +498,8 @@ program
   .argument('<target>', 'YouTube URL, website URL, or local file path')
   .option('--ollama', 'Use local Ollama instance')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
+  .option('-o, --output <dir>', 'Output folder (default: ./study_<timestamp>_<title>)')
+  .option('--force', 'Write into the output folder even if it is not empty')
   .action(async (target, options) => {
     const spinner = ora('Retrieving resource content...').start();
     try {
@@ -509,7 +520,9 @@ program
       spinner.text = 'Generating study materials...';
       const outputFolder = await studyService.generateStudyMaterials(text, title, {
         useOllama: options.ollama,
-        ollamaModel: options.model
+        ollamaModel: options.model,
+        output: options.output,
+        force: options.force
       });
 
       spinner.succeed(`Study materials generated successfully!`);
@@ -528,13 +541,15 @@ program
   .description('Compile recent channel transcripts and topics into fine-tuning ready JSON dataset')
   .argument('<channelUrl>', 'YouTube channel URL')
   .option('-l, --limit <number>', 'Number of uploads to scrape', '5')
-  .option('-o, --output <file>', 'JSON output file path')
+  .option('-o, --output <file>', 'JSON output file (default: ./dataset_<timestamp>_channel.json)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (channelUrl, options) => {
     const spinner = ora('Compiling channel dataset...').start();
     try {
       const result = await datasetService.exportDataset(channelUrl, {
         limit: parseInt(options.limit),
-        output: options.output
+        output: options.output,
+        force: options.force
       });
       spinner.succeed(`Dataset exported successfully!`);
       console.log(`Saved ${result.count} video records to: ${chalk.cyan(result.outputFile)}`);
@@ -558,7 +573,8 @@ program
   .command('fuse')
   .description('Collect the passages most relevant to a topic from your memory into one markdown report (quoted extracts; an LLM synthesis with --ollama)')
   .argument('<topic>', 'Search topic to fuse')
-  .option('-o, --output <file>', 'Output file path')
+  .option('-o, --output <file>', 'Output file (default: ./fusion_<topic>.md)')
+  .option('--force', 'Overwrite the output file if it exists')
   .option('--ollama', 'Ask a local Ollama model to write a synthesis (labelled as LLM-written)')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
   .action(async (topic, options) => {
@@ -566,6 +582,7 @@ program
     try {
       const reportFile = await fusionService.fuseKnowledge(topic, {
         output: options.output,
+        force: options.force,
         useOllama: options.ollama,
         ollamaModel: options.model
       });
@@ -910,6 +927,8 @@ program
   .option('--lang <code>', 'Subtitle language code (e.g., en, es)', 'en')
   .option('--list-langs', 'List available subtitle languages')
   .option('--embed', 'Generate local embeddings for the content')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     const type = detectionService.detect(url);
     if (type === 'youtube' && options.listLangs) {
@@ -918,8 +937,10 @@ program
     }
     const extractor = type === 'youtube' ? youtubeExtractor : articleExtractor;
     let result = await runTask('Full Extract', url, (u) => extractor.extract(u, { stream: options.stream, lang: options.lang }), {
-      save: options.save, 
-      format: options.format 
+      save: options.save,
+      format: options.format,
+      output: options.output,
+      force: options.force
     });
 
     if (options.embed) {
@@ -942,6 +963,8 @@ program
   .option('-p, --print', 'Print to terminal')
   .option('--stream', 'Stream transcript to stdout')
   .option('--lang <code>', 'Subtitle language code (e.g., en, es)', 'en')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     if (!detectionService.isYouTube(url)) {
       console.error(chalk.red('Error: This command only supports YouTube URLs.'));
@@ -950,7 +973,9 @@ program
     await runTask('Transcript', url, (u) => youtubeExtractor.getTranscript(u, { stream: options.stream, lang: options.lang }).then(t => { if (!t) throw new Error('No transcript available for this video'); return { title: 'Transcript', transcript: t }; }), {
       save: !options.print && !options.stream,
       print: options.print,
-      format: 'txt'
+      format: 'txt',
+      output: options.output,
+      force: options.force
     });
   });
 
@@ -959,10 +984,14 @@ program
   .description('Extract clean article content')
   .argument('<url>', 'Webpage URL')
   .option('-f, --format <type>', 'Export format (json, md, txt)', 'md')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     await runTask('Article Extract', url, (u) => articleExtractor.extract(u), {
       save: true,
-      format: options.format
+      format: options.format,
+      output: options.output,
+      force: options.force
     });
   });
 
@@ -970,13 +999,15 @@ program
   .command('metadata')
   .description('Extract metadata only')
   .argument('<url>', 'URL to extract')
-  .action(async (url) => {
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
+  .action(async (url, options) => {
     const type = detectionService.detect(url);
     const task = type === 'youtube' 
       ? (u) => youtubeExtractor.getMetadata(u)
       : (u) => articleExtractor.extract(u).then(r => { delete r.articleContent; return r; });
     
-    await runTask('Metadata', url, task, { save: true, format: 'json' });
+    await runTask('Metadata', url, task, { save: true, format: 'json', output: options.output, force: options.force });
   });
 
 program
@@ -984,6 +1015,8 @@ program
   .description('Extract YouTube subtitles metadata')
   .argument('<url>', 'YouTube URL')
   .option('--list-langs', 'List available subtitle languages')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     if (!detectionService.isYouTube(url)) {
       console.error(chalk.red('Error: This command only supports YouTube URLs.'));
@@ -995,7 +1028,9 @@ program
     }
     await runTask('Subtitles', url, (u) => youtubeExtractor.getSubtitles(u).then(s => ({ title: 'Subtitles', data: s })), {
       save: true,
-      format: 'json'
+      format: 'json',
+      output: options.output,
+      force: options.force
     });
   });
 

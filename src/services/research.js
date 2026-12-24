@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { deps } from './deps.js';
+import { prepareOutputDir } from './output.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { ingestionService } from './ingestion.js';
 import axios from 'axios';
@@ -8,9 +9,7 @@ import axios from 'axios';
 export const researchService = {
   async runResearch(query, options = {}) {
     const limit = options.limit || 3;
-    const outputDir = path.join(process.cwd(), `research_${Date.now()}_${query.toLowerCase().replace(/[^a-z0-9]/g, '_')}`);
-    
-    fs.mkdirSync(outputDir, { recursive: true });
+    const outputDir = prepareOutputDir(options.output, `research_${Date.now()}_${query.toLowerCase().replace(/[^a-z0-9]/g, '_')}`, { force: options.force });
     fs.mkdirSync(path.join(outputDir, 'summaries'), { recursive: true });
     fs.mkdirSync(path.join(outputDir, 'citations'), { recursive: true });
 

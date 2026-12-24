@@ -1,4 +1,6 @@
 
+import { netGuard } from '../services/netguard.js';
+
 /**
  * Dynamic Extractor (Playwright)
  */
@@ -14,8 +16,17 @@ export const dynamicExtractor = {
         throw new Error('Playwright is not installed (optional: npm i playwright && npx playwright install chromium)');
       }
 
-      browser = await chromium.launch({ headless: true });
-      const page = await browser.newPage();
+      // Refuse blocked targets before starting a browser at all.
+      await netGuard.assertUrlResolvesPublic(url);
+      // VIDILEARN_BROWSER_PATH points at an existing Chromium when Playwright's own download is
+      // missing or a different build.
+      const executablePath = process.env.VIDILEARN_BROWSER_PATH || undefined;
+      browser = await chromium.launch({ headless: true, executablePath });
+      // Every request the page makes (sub-resources, redirects, XHR) is fetched by netGuard in
+      // Node, so the browser never opens its own connections and cannot reach private addresses.
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      await netGuard.guardPlaywrightContext(context);
+      const page = await context.newPage();
       await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
       
       const content = await page.content();

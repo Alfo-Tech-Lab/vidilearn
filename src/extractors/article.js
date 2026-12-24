@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { dynamicExtractor } from './dynamic.js';
+import { netGuard } from '../services/netguard.js';
 
 /**
  * Article Extractor
@@ -7,7 +7,9 @@ import { dynamicExtractor } from './dynamic.js';
 export const articleExtractor = {
   async extract(url) {
     try {
-      const response = await axios.get(url, {
+      // netGuard refuses loopback/private/reserved targets, re-checks every redirect, checks the
+      // DNS answer at connection time and caps the response size (SSRF protection).
+      const response = await netGuard.fetch(url, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
         },
@@ -15,7 +17,7 @@ export const articleExtractor = {
       });
 
       const [{ JSDOM }, { Readability }] = await Promise.all([import('jsdom'), import('@mozilla/readability')]);
-      const dom = new JSDOM(response.data, { url });
+      const dom = new JSDOM(response.data, { url: response.finalUrl || url });
       // Readability mutates the document, so read metadata from a clone first.
       const doc = dom.window.document;
       const meta = {

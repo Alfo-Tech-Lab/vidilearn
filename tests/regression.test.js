@@ -181,8 +181,11 @@ describe('Article extraction', () => {
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     base = `http://127.0.0.1:${server.address().port}`;
+    // The test server is on loopback, which the SSRF guard refuses by default (covered in
+    // tests/ssrf.test.js). These tests check extraction itself, so they use the documented opt-out.
+    process.env.VIDILEARN_ALLOW_PRIVATE_URLS = '1';
   });
-  after(() => server.close());
+  after(() => { delete process.env.VIDILEARN_ALLOW_PRIVATE_URLS; server.close(); });
 
   test('returns articleContent (the field ingestion reads) and metadata', async () => {
     const data = await articleExtractor.extract(`${base}/article`);

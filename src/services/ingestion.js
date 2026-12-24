@@ -127,7 +127,7 @@ export const ingestionService = {
         // Smart fallback: try RSS parse first, if it has items treat as RSS feed
         let isRss = false;
         try {
-          const testFeed = await getRssParser().parseURL(target);
+          const testFeed = await this._fetchFeed(target);
           if (testFeed && testFeed.items && testFeed.items.length > 0) {
             isRss = true;
             results = await this.ingestRss(target, options);
@@ -240,8 +240,18 @@ export const ingestionService = {
     return results;
   },
 
+  // Feeds are downloaded through netGuard (SSRF protection), then parsed from the string.
+  async _fetchFeed(url) {
+    const { netGuard } = await import('./netguard.js');
+    const res = await netGuard.fetch(url, {
+      responseType: 'text',
+      headers: { Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8' }
+    });
+    return getRssParser().parseString(String(res.data));
+  },
+
   async ingestRss(rssUrl, options = {}) {
-    const feed = await getRssParser().parseURL(rssUrl);
+    const feed = await this._fetchFeed(rssUrl);
     const results = [];
 
     console.error(`Ingesting RSS Feed: "${feed.title}" (${feed.items.length} items)...`);

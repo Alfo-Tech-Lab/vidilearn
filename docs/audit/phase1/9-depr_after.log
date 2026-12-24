@@ -1,0 +1,12 @@
+✔ stress still works and warns once on stderr (2524.024655ms)
+✔ test-suite still works and warns (540.637665ms)
+✔ help marks the five commands as deprecated (494.942277ms)
+✔ other commands print no deprecation warning (529.204444ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4175.898973

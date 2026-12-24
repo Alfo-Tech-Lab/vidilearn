@@ -1,0 +1,72 @@
+✖ stress still works and warns once on stderr (2990.150638ms)
+✖ test-suite still works and warns (521.00362ms)
+✖ help marks the five commands as deprecated (534.340769ms)
+✔ other commands print no deprecation warning (550.7992ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4689.350119
+
+✖ failing tests:
+
+test at tests/deprecation.test.js:17:1
+✖ stress still works and warns once on stderr (2990.150638ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<repo>/tests/deprecation.test.js:22:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/deprecation.test.js:27:1
+✖ test-suite still works and warns (521.00362ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /`vidilearn test-suite` is deprecated/. Input:
+  
+  '- Executing mass test-suite...\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/deprecation.test.js:30:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '- Executing mass test-suite...\n',
+    expected: /`vidilearn test-suite` is deprecated/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/deprecation.test.js:34:1
+✖ help marks the five commands as deprecated (534.340769ms)
+  AssertionError [ERR_ASSERTION]: watch
+      at TestContext.<anonymous> (file://<repo>/tests/deprecation.test.js:37:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Usage: vidilearn [options] [command]\n\nAI-native universal knowledge ingestion engine\n\nOptions:\n  -V, --version                   output the version number\n  --debug                         Enable structured debug logs and console\n                                  profiling\n  --json                          Output all results as raw JSON, silencing\n                                  user-facing spinners\n  --ci                            Non-interactive automated execution mode\n  -h, --help                      display help for command\n\nCommands:\n  ingest [options] <target>       Ingest content from a file, directory, RSS\n                                  feed, Git repo, or URL into local memory\n  ask [options] <question>        Retrieve relevant context and optionally\n                                  synthesize an answer using Ollama\n  search [options] <query>        Hybrid search keyword (BM25) and semantic\n                                  vector similarity\n  graph [options]                 Generate auto knowledge graph from local\n                                  memory\n  research [options] <query>      Search YouTube, retrieve context, chunk,\n                                  embed and compile a deep research markdown\n                                  report\n  watch [options] <channelUrl>    Monitor a channel for new video uploads and\n                                  auto-ingest them\n  template [options] <type>       Bootstrap a new AI template directory (rag,\n                                  podcast, youtube-course, newsletter)\n  clips <url>                     Analyze video transcript for pacing and\n                                  highlight hook clip moments\n  summarize [options] <target>    Generate structured summaries locally\n                                  (bullet, twitter-thread, blog, notes,\n                                  podcast-recap)\n  study [options] <target>        Generate Flashcards, Cornell notes, Quizzes,\n                                  and export to Anki/Obsidian\n  dataset [options] <channelUrl>  Compile recent channel transcripts and topics\n                                  into fine-tuning ready JSON dataset\n  tui|dashboard                   Start the offline-first interactive TUI\n                                  dashboard\n  fuse [options] <topic>          Collect the passages most relevant to a topic\n                                  from your memory into one markdown report\n                                  (quoted extracts; an LLM synthesis with\n                                  --ollama)\n  live <url>                      Simulate real-time subtitle scraping and\n                                  rolling intelligence summaries for a live\n                                  video url\n  test-suite <datasetDir>         Execute mass automated test validation suite\n                                  over a directory of JSON cases\n  stress [options]                Profile RAM memory leaks running constant\n                                  chunk ingestion and tokenizer parsing loops\n  benchmark [options]             Benchmark local embedding model processing\n                                  velocity (vectors/sec) and retrieval\n                                  precision\n  rag-test [options]              [deprecated] Check 3 fixed queries for an\n                                  expected document and keywords; prints a pass\n                                  rate\n  metrics                         Display local database document counts,\n                                  memory, and sizing telemetry metrics\n  doctor                          Check embeddings consistency, database\n                                  health, corrupted chunks, and system\n                                  diagnostics\n  audit                           Audit database chunks consistency,\n                                  duplicates, and metadata integrity checks\n  validate [options] [type]       Validate vector embeddings consistency,\n                                  dimensions, and anomalies\n  evaluate [options]              Retrieval metrics (Hit@1/5/10, MRR@10) over a\n                                  ground-truth file of queries and expected\n                                  documents\n  trace <chunkId>                 Trace chunk metadata and origin source\n                                  document details by unique chunk UUID or\n                                  database ID\n  inspect                         Inspect all chunks parameters, overlap\n                                  lengths, token sizes, and duplicates\n  extract [options] <url>         Full extraction (metadata +\n                                  content/transcript)\n  transcript [options] <url>      Extract YouTube transcript only\n  article [options] <url>         Extract clean article content\n  metadata [options] <url>        Extract metadata only\n  subtitles [options] <url>       Extract YouTube subtitles metadata\n  mcp-server                      Start MCP server (stdio)\n  help [command]                  display help for command\n',
+    expected: /\n\s+watch\b[^\n]*\[deprecated\]/,
+    operator: 'match',
+    diff: 'simple'
+  }

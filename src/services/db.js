@@ -588,6 +588,24 @@ class DBService {
     return info.lastInsertRowid;
   }
 
+  /**
+   * Metadata integrity, all computed from the database:
+   * - invalidDocumentMetadata / invalidChunkMetadata: metadata that is not valid JSON;
+   * - orphanChunks: chunks whose document no longer exists (possible in databases written with
+   *   foreign keys off).
+   */
+  getMetadataIntegrity() {
+    const invalidDocumentMetadata = this.db.prepare("SELECT count(*) AS n FROM documents WHERE metadata IS NOT NULL AND json_valid(metadata) = 0").get().n;
+    const invalidChunkMetadata = this.db.prepare("SELECT count(*) AS n FROM chunks WHERE metadata IS NOT NULL AND json_valid(metadata) = 0").get().n;
+    const orphanChunks = this.db.prepare("SELECT count(*) AS n FROM chunks c LEFT JOIN documents d ON d.id = c.document_id WHERE d.id IS NULL").get().n;
+    return {
+      invalidDocumentMetadata,
+      invalidChunkMetadata,
+      orphanChunks,
+      metadataCorruptionCount: invalidDocumentMetadata + invalidChunkMetadata + orphanChunks,
+    };
+  }
+
   getDbHealthStatus() {
     const docsCount = this.db.prepare("SELECT count(*) as count FROM documents").get().count;
     const chunksCount = this.db.prepare("SELECT count(*) as count FROM chunks").get().count;

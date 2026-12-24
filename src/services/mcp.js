@@ -126,104 +126,45 @@ export async function startMcpServer() {
     };
   });
 
-  server.setRequestHandler(CallToolRequestSchema, async (request) => {
-    const { name, arguments: args } = request.params;
+  server.setRequestHandler(CallToolRequestSchema, async (request) =>
+    handleToolCall(request.params.name, request.params.arguments ?? {}));
 
-    try {
-      if (name === "search_memory") {
-        const queryEmbedArr = await embeddingService.embed(args.query);
-        const dbResults = await dbService.search(args.query, queryEmbedArr[0].embedding, args.limit || 5);
-        return {
-          content: [{
-            type: "text",
-            text: JSON.stringify({
-              results: dbResults.map(r => ({
-                documentId: r.document_id,
-                score: parseFloat(r.score.toFixed(4)),
-                chunk: r.text,
-                timestamp: r.metadata.timestamp || 0
-              }))
-            }, null, 2)
-          }],
-        };
-      } else if (name === "get_transcript") {
-        try {
-          const transcript = await youtubeExtractor.getTranscript(args.url, { lang: args.lang });
-          if (!transcript) {
-            return {
-              content: [{
-                type: "text",
-                text: JSON.stringify({
-                  error: {
-                    code: "TRANSCRIPT_NOT_FOUND",
-                    message: "No subtitles available for this video."
-                  }
-                }, null, 2)
-              }],
-              isError: true
-            };
-          }
-          return {
-            content: [{ type: "text", text: transcript }],
-          };
-        } catch (e) {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+  console.error("Vidilearn MCP Server running on stdio");
+}
+
+/** Runs one MCP tool call and returns the MCP result object. Exported for tests. */
+export async function handleToolCall(name, args = {}) {
+
+  try {
+    if (name === "search_memory") {
+      const queryEmbedArr = await embeddingService.embed(args.query);
+      const dbResults = await dbService.search(args.query, queryEmbedArr[0].embedding, args.limit || 5);
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            results: dbResults.map(r => ({
+              documentId: r.document_id,
+              score: parseFloat(r.score.toFixed(4)),
+              chunk: r.text,
+              timestamp: r.metadata.timestamp || 0
+            }))
+          }, null, 2)
+        }],
+      };
+    } else if (name === "get_transcript") {
+      try {
+        const transcript = await youtubeExtractor.getTranscript(args.url, { lang: args.lang });
+        if (!transcript) {
           return {
             content: [{
               type: "text",
               text: JSON.stringify({
                 error: {
                   code: "TRANSCRIPT_NOT_FOUND",
-                  message: e.message
-                }
-              }, null, 2)
-            }],
-            isError: true
-          };
-        }
-      } else if (name === "summarize_document") {
-        const stmt = dbService.db.prepare("SELECT text FROM chunks WHERE document_id = ?");
-        const chunks = stmt.all(args.docId);
-        if (chunks.length === 0) {
-          return {
-            content: [{
-              type: "text",
-              text: JSON.stringify({
-                error: {
-                  code: "DOCUMENT_NOT_FOUND",
-                  message: `No document chunks found for ID: ${args.docId}`
-                }
-              }, null, 2)
-            }],
-            isError: true
-          };
-        }
-        const text = chunks.map(c => c.text).join('\n');
-        const summary = await summarizeService.summarize(text, 'bullet');
-        return {
-          content: [{ type: "text", text: summary }],
-        };
-      } else if (name === "list_documents") {
-        const docs = dbService.getAllDocuments();
-        return {
-          content: [{ type: "text", text: JSON.stringify(docs, null, 2) }],
-        };
-      } else if (name === "retrieve_chunks") {
-        const stmt = dbService.db.prepare("SELECT * FROM chunks WHERE document_id = ?");
-        const chunks = stmt.all(args.docId);
-        return {
-          content: [{ type: "text", text: JSON.stringify(chunks, null, 2) }],
-        };
-      } else if (name === "trace_chunk") {
-        const stmt = dbService.db.prepare("SELECT c.*, d.title, d.url FROM chunks c JOIN documents d ON d.id = c.document_id WHERE c.chunk_uuid = ? OR c.id = ?");
-        const chunk = stmt.get(args.chunkId, args.chunkId);
-        if (!chunk) {
-          return {
-            content: [{
-              type: "text",
-              text: JSON.stringify({
-                error: {
-                  code: "CHUNK_NOT_FOUND",
-                  message: `No chunk found matching ID or UUID: ${args.chunkId}`
+                  message: "No subtitles available for this video."
                 }
               }, null, 2)
             }],
@@ -231,77 +172,139 @@ export async function startMcpServer() {
           };
         }
         return {
-          content: [{ type: "text", text: JSON.stringify(chunk, null, 2) }]
+          content: [{ type: "text", text: transcript }],
         };
-      } else if (name === "validate_retrieval") {
-        const chunks = dbService.db.prepare("SELECT * FROM chunks").all();
-        let validCount = 0;
-        let wrongDimension = 0;
-        chunks.forEach(c => {
-          const floatArr = new Float32Array(c.embedding.buffer, c.embedding.byteOffset, c.embedding.byteLength / 4);
-          if (floatArr.length !== 384) wrongDimension++;
-          else validCount++;
-        });
-        return {
-          content: [{
-            type: "text",
-            text: JSON.stringify({
-              totalChecked: chunks.length,
-              validCount,
-              invalidSizeCount: wrongDimension,
-              status: wrongDimension === 0 ? "CLEAN" : "ANOMALOUS"
-            }, null, 2)
-          }]
-        };
-      } else if (name === "audit_vectors") {
-        const chunks = dbService.db.prepare("SELECT hash FROM chunks").all();
-        const hashes = new Set();
-        let duplicates = 0;
-        chunks.forEach(c => {
-          if (hashes.has(c.hash)) duplicates++;
-          else hashes.add(c.hash);
-        });
-        return {
-          content: [{
-            type: "text",
-            text: JSON.stringify({
-              totalScanned: chunks.length,
-              duplicates,
-              metadataCorruptionCount: 0
-            }, null, 2)
-          }]
-        };
-      } else {
+      } catch (e) {
         return {
           content: [{
             type: "text",
             text: JSON.stringify({
               error: {
-                code: "UNKNOWN_TOOL",
-                message: `The tool ${name} is unrecognized.`
+                code: "TRANSCRIPT_NOT_FOUND",
+                message: e.message
               }
             }, null, 2)
           }],
           isError: true
         };
       }
-    } catch (error) {
+    } else if (name === "summarize_document") {
+      const stmt = dbService.db.prepare("SELECT text FROM chunks WHERE document_id = ?");
+      const chunks = stmt.all(args.docId);
+      if (chunks.length === 0) {
+        return {
+          content: [{
+            type: "text",
+            text: JSON.stringify({
+              error: {
+                code: "DOCUMENT_NOT_FOUND",
+                message: `No document chunks found for ID: ${args.docId}`
+              }
+            }, null, 2)
+          }],
+          isError: true
+        };
+      }
+      const text = chunks.map(c => c.text).join('\n');
+      const summary = await summarizeService.summarize(text, 'bullet');
+      return {
+        content: [{ type: "text", text: summary }],
+      };
+    } else if (name === "list_documents") {
+      const docs = dbService.getAllDocuments();
+      return {
+        content: [{ type: "text", text: JSON.stringify(docs, null, 2) }],
+      };
+    } else if (name === "retrieve_chunks") {
+      const stmt = dbService.db.prepare("SELECT * FROM chunks WHERE document_id = ?");
+      const chunks = stmt.all(args.docId);
+      return {
+        content: [{ type: "text", text: JSON.stringify(chunks, null, 2) }],
+      };
+    } else if (name === "trace_chunk") {
+      const stmt = dbService.db.prepare("SELECT c.*, d.title, d.url FROM chunks c JOIN documents d ON d.id = c.document_id WHERE c.chunk_uuid = ? OR c.id = ?");
+      const chunk = stmt.get(args.chunkId, args.chunkId);
+      if (!chunk) {
+        return {
+          content: [{
+            type: "text",
+            text: JSON.stringify({
+              error: {
+                code: "CHUNK_NOT_FOUND",
+                message: `No chunk found matching ID or UUID: ${args.chunkId}`
+              }
+            }, null, 2)
+          }],
+          isError: true
+        };
+      }
+      return {
+        content: [{ type: "text", text: JSON.stringify(chunk, null, 2) }]
+      };
+    } else if (name === "validate_retrieval") {
+      const chunks = dbService.db.prepare("SELECT * FROM chunks").all();
+      let validCount = 0;
+      let wrongDimension = 0;
+      chunks.forEach(c => {
+        const floatArr = new Float32Array(c.embedding.buffer, c.embedding.byteOffset, c.embedding.byteLength / 4);
+        if (floatArr.length !== 384) wrongDimension++;
+        else validCount++;
+      });
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            totalChecked: chunks.length,
+            validCount,
+            invalidSizeCount: wrongDimension,
+            status: wrongDimension === 0 ? "CLEAN" : "ANOMALOUS"
+          }, null, 2)
+        }]
+      };
+    } else if (name === "audit_vectors") {
+      const chunks = dbService.db.prepare("SELECT hash FROM chunks").all();
+      const hashes = new Set();
+      let duplicates = 0;
+      chunks.forEach(c => {
+        if (hashes.has(c.hash)) duplicates++;
+        else hashes.add(c.hash);
+      });
+      return {
+        content: [{
+          type: "text",
+          text: JSON.stringify({
+            totalScanned: chunks.length,
+            duplicates,
+            ...dbService.getMetadataIntegrity()
+          }, null, 2)
+        }]
+      };
+    } else {
       return {
         content: [{
           type: "text",
           text: JSON.stringify({
             error: {
-              code: "FATAL_ERROR",
-              message: error.message
+              code: "UNKNOWN_TOOL",
+              message: `The tool ${name} is unrecognized.`
             }
           }, null, 2)
         }],
-        isError: true,
+        isError: true
       };
     }
-  });
-
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error("Vidilearn MCP Server running on stdio");
+  } catch (error) {
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          error: {
+            code: "FATAL_ERROR",
+            message: error.message
+          }
+        }, null, 2)
+      }],
+      isError: true,
+    };
+  }
 }

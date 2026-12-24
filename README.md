@@ -353,7 +353,7 @@ Run `vidilearn <command> --help` for every option. Global flags: `--json`, `--de
 | `metrics` | Database size, document and chunk counts, memory |
 | `doctor`, `audit`, `validate`, `inspect` | Health, duplicate, embedding and chunk checks |
 | `trace <chunkId>` | Show where a chunk came from |
-| `evaluate`, `benchmark`, `rag-test` | Retrieval and embedding speed checks |
+| `evaluate`, `benchmark` | Retrieval quality and embedding speed checks (`rag-test` is deprecated) |
 
 ---
 

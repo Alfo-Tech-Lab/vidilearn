@@ -556,10 +556,10 @@ program
 // 13. Fuse command (Multi-source knowledge fusion)
 program
   .command('fuse')
-  .description('Retrieve relevant memory context from multiple source files and compile a fused consensus markdown report')
+  .description('Collect the passages most relevant to a topic from your memory into one markdown report (quoted extracts; an LLM synthesis with --ollama)')
   .argument('<topic>', 'Search topic to fuse')
   .option('-o, --output <file>', 'Output file path')
-  .option('--ollama', 'Use local Ollama to write consensus and contradictions section')
+  .option('--ollama', 'Ask a local Ollama model to write a synthesis (labelled as LLM-written)')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
   .action(async (topic, options) => {
     const spinner = ora(`Fusing resources for "${topic}"...`).start();
@@ -618,15 +618,6 @@ program
     }
   });
 
-// 17. Live stream telemetry tracker
-program
-  .command('live-test')
-  .description('Monitor live stream buffer delays, packet loss, lag and connection drops')
-  .argument('<url>', 'YouTube Live stream endpoint')
-  .action(async (url) => {
-    await testingService.runLiveStreamTest(url);
-  });
-
 // 18. Embedding model speed and retrieval benchmark
 program
   .command('benchmark')
@@ -642,9 +633,10 @@ program
 // 19. RAG verify pipeline accuracy
 program
   .command('rag-test')
-  .description('Perform end-to-end local RAG validation measuring hit rates and retrieval accuracy')
-  .action(async () => {
-    await testingService.runRagPipelineTest();
+  .description('[deprecated] Check 3 fixed queries for an expected document and keywords; prints a pass rate')
+  .option('--ground-truth <file>', 'JSON file of {query, expected_document, expected_keywords}')
+  .action(async (options) => {
+    await testingService.runRagPipelineTest({ groundTruth: options.groundTruth });
   });
 
 import os from 'os';
@@ -763,7 +755,9 @@ program
     console.log(`[Duplicate Chunks]     : ${duplicates === 0 ? chalk.green('0') : chalk.red(duplicates)}`);
     console.log(`[NaN Vectors Found]    : ${nanVectors === 0 ? chalk.green('0') : chalk.red(nanVectors)}`);
     console.log(`[Zero Vectors Found]   : ${zeroVectors === 0 ? chalk.green('0') : chalk.red(zeroVectors)}`);
-    console.log(`[Metadata Corruption]  : ${chalk.green('0 issues')}`);
+    const integrity = dbService.getMetadataIntegrity();
+    const issues = integrity.metadataCorruptionCount;
+    console.log(`[Metadata Corruption]  : ${issues === 0 ? chalk.green('0 issues') : chalk.red(`${issues} issues`)} (invalid JSON: ${integrity.invalidDocumentMetadata} documents, ${integrity.invalidChunkMetadata} chunks; orphan chunks: ${integrity.orphanChunks})`);
     console.log('=======================================\n');
   });
 

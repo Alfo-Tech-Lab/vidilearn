@@ -51,7 +51,7 @@ describe('rerank pool', () => {
   test('the same number of candidates is reranked for limit 1, 5, 10 and 40', async () => {
     for (const limit of [1, 5, 10, 40]) await dbService.searchDetailed('fusion', null, limit, { groupByDocument: false });
     assert.equal(new Set(seenPools).size, 1, `pool sizes: ${seenPools}`);
-    assert.equal(seenPools[0], 20);
+    assert.equal(seenPools[0], 30);
   });
   test('VIDILEARN_RERANK_POOL sets it', async () => {
     process.env.VIDILEARN_RERANK_POOL = '8';
@@ -182,7 +182,7 @@ describe('circuit breaker and rerank status', () => {
     const { rerank } = await dbService.searchDetailed('fusion', null, 3);
     assert.equal(rerank.reranked, true);
     assert.equal(rerank.reason, null);
-    assert.equal(rerank.pool, 20);
+    assert.equal(rerank.pool, 30);
   });
   test('VIDILEARN_RERANK=0 gives reranked:false, reason disabled', async () => {
     process.env.VIDILEARN_RERANK = '0';

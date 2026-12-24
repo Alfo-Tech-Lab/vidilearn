@@ -28,6 +28,7 @@ class RerankerService {
       // is still a correct answer: it is counted in stats.slow and logged, never turned into a
       // silent fallback. Before 3.2 a slow call counted as a failure, so on a slow CPU three slow
       // reranks in a row switched reranking off for 30 s without telling the caller.
+      // 2500 = p99 rerank time at pool 30 on SciFact train (2314 ms), rounded up to 500 ms.
       slowThresholdMs: Number(process.env.VIDILEARN_RERANK_SLOW_MS || 2500),
     };
     // The model is loaded lazily on first rerank (no eager warm-up at import: that cost

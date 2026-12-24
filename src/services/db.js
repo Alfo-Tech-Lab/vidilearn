@@ -15,12 +15,11 @@ const DB_DIR = process.env.VIDILEARN_HOME || path.join(os.homedir(), '.vidilearn
 export const DB_PATH = process.env.VIDILEARN_DB_PATH || path.join(DB_DIR, 'vidilearn.db');
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
-// Max candidates sent to the cross-encoder per query. Larger pools blow the CPU latency budget
-// and trip the circuit breaker; everything past the pool keeps its RRF order.
 // Number of fused candidates the cross-encoder re-scores. Independent of `limit` since 3.2
 // (before, the pool was min(max(limit, 10), 20), so asking for fewer results also reranked fewer
 // candidates and lowered quality). Chosen on the SciFact train split; see docs/BENCHMARKS.md.
-const DEFAULT_RERANK_POOL = 20;
+// Train result (809 queries): pool 30 is the smallest within 0.005 nDCG@10 of pool 40.
+const DEFAULT_RERANK_POOL = 30;
 function rerankPoolSize() {
   const n = Number(process.env.VIDILEARN_RERANK_POOL || DEFAULT_RERANK_POOL);
   return Number.isInteger(n) && n > 0 ? n : DEFAULT_RERANK_POOL;
@@ -50,6 +49,7 @@ export function searchGroupingDefault({ documentId = null } = {}) {
   if (env === '0' || env === '1') return env === '1';
   return GROUP_BY_DOCUMENT_DEFAULT;
 }
+// Chosen on SciFact train: grouped nDCG@10 at limit 10 was 0.7266 vs 0.7193 ungrouped (pool 30).
 const GROUP_BY_DOCUMENT_DEFAULT = true;
 const MAX_FTS_TERMS = 32;
 

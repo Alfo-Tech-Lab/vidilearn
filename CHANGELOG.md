@@ -50,9 +50,9 @@ Security, install and honesty release from the Phase 1 audit. Everything that wo
 - `test/index.js` (never run by `npm test`; its real cache checks moved to `tests/cache.test.js`).
 
 ### Added
-- `VIDILEARN_RERANK_DTYPE` (`fp32` default, `q8` for the int8 cross-encoder) and `VIDILEARN_RERANK_MODEL`. The q8 quality figure (SciFact nDCG@10 0.7131) came from a script outside this repo and has not been re-measured with `scripts/bench/scifact.mjs`.
+- `VIDILEARN_RERANK_DTYPE` (`fp32` default, `q8` for the int8 cross-encoder; q8 quality and speed not measured with the repo script) and `VIDILEARN_RERANK_MODEL`.
 - `VIDILEARN_YTDLP_PATH`, `VIDILEARN_BROWSER_PATH`, `VIDILEARN_ALLOW_PRIVATE_URLS`, `VIDILEARN_MAX_FETCH_BYTES`, `VIDILEARN_MAX_EPUB_BYTES`.
-- `scripts/bench/scifact.mjs`: the SciFact benchmark now lives in the repo, with `compare.mjs` (paired differences with 95% CIs) and `ingest-sample.mjs`; every number in `docs/BENCHMARKS.md` comes from their raw JSON in `docs/benchmarks/raw/`.
+- `scripts/bench/scifact.mjs`: the SciFact benchmark now lives in the repo (`--limit`, per-query timings, a run is marked invalid unless every query was reranked), with `compare.mjs` (paired differences with 95% CIs) and `ingest-sample.mjs`; every number in `docs/BENCHMARKS.md` comes from their raw JSON in `docs/benchmarks/raw/`.
 - `scripts/audit/install-proof.sh`: clean `npm ci`, local and global tarball installs, each followed by a real ingest and search.
 
 ## [3.0.1] - 2026-12-23

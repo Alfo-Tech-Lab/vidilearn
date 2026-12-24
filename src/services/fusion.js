@@ -3,6 +3,7 @@ import path from 'path';
 import { dbService } from './db.js';
 import { embeddingService } from './embedding.js';
 import axios from 'axios';
+import { resolveOutputFile, writeOutputFile } from './output.js';
 
 export const fusionService = {
   async fuseKnowledge(topic, options = {}) {
@@ -34,8 +35,6 @@ export const fusionService = {
     console.log('Sources breakdown:', sourceTypes);
 
     let synthesis = '';
-    let contradictions = '';
-    let consensus = '';
 
     if (options.useOllama) {
       const contextText = results.map((r, idx) => `[Doc ${idx+1}: ${r.title} (${r.source_type})]\n${r.text}`).join('\n\n');
@@ -56,28 +55,33 @@ ${contextText.slice(0, 8000)}`;
       }
     }
 
-    if (!synthesis) {
-      // Fallback rule-based report
-      synthesis = `### Consensus Overview\n\nAll matching documents focus heavily on topics matching "${topic}". The core terminology is used consistently across references.\n`;
-      contradictions = `### Potential Contradictions / Variances\n\nReview individual source specifics. Variances may include differing details between file types and newer online article edits.\n`;
-      consensus = `### Knowledge Matrix\n\n`;
-      sourcesList.forEach(s => {
-        consensus += `- **${s.title}** (${s.type}): [Link](${s.url || '#'}) \n`;
+    if (synthesis) {
+      synthesis = `### Synthesis (written by local LLM: ${options.ollamaModel || 'qwen2.5'})\n\n${synthesis}\n`;
+    } else {
+      // No LLM: quote the retrieved passages verbatim with their sources. Nothing is summarised or
+      // inferred, so the report cannot claim agreement or contradictions that nobody checked.
+      const note = options.useOllama
+        ? 'Ollama was requested but did not answer, so this report contains extracts only.'
+        : 'No LLM was used. These are the passages retrieved for the topic, quoted verbatim; they are not a summary.';
+      synthesis = `### Extracts (no LLM)\n\n_${note}_\n\n`;
+      results.forEach((r, idx) => {
+        const text = String(r.text || '').replace(/\s+/g, ' ').trim();
+        const quoted = text.length > 600 ? `${text.slice(0, 600)}…` : text;
+        const where = r.url ? ` - ${r.url}` : '';
+        synthesis += `${idx + 1}. Source: **${r.title}** (${r.source_type})${where}\n\n   > ${quoted}\n\n`;
       });
-      synthesis += `\n${contradictions}\n${consensus}`;
     }
 
-    const outputFile = options.output || path.join(process.cwd(), `fusion_${topic.toLowerCase().replace(/[^a-z0-9]/g, '_')}.md`);
+    const outputFile = resolveOutputFile(options.output, `fusion_${topic.toLowerCase().replace(/[^a-z0-9]/g, '_')}.md`, { force: options.force });
     
     let report = `# Knowledge Fusion Report: ${topic}\n\n`;
     report += `Generated on: ${new Date().toLocaleDateString()}\n\n`;
-    report += `## Consolidated Knowledge\n${synthesis}\n\n`;
-    report += `## Citations & Sources Fused\n`;
+    report += `## Content\n${synthesis}\n\n`;
+    report += `## Sources\n`;
     sourcesList.forEach((s, idx) => {
       report += `${idx+1}. **${s.title}** (${s.type}) - URL: ${s.url || 'Local source'}\n`;
     });
 
-    fs.writeFileSync(outputFile, report);
-    return outputFile;
+    return writeOutputFile(outputFile, report, { force: options.force });
   }
 };

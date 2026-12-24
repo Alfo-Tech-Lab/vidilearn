@@ -1,0 +1,3 @@
+- Bootstrapping rag template...
+✔ Template bootstrapped successfully!
+Created at: <workdir>/work/vidilearn_template_rag

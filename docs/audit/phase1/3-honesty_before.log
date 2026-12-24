@@ -1,0 +1,533 @@
+▶ 1.2 live-test (simulated telemetry) is removed
+  ✖ the command no longer exists (503.529203ms)
+  ✖ no random numbers are printed as measurements anywhere in testing.js (2.191385ms)
+✖ 1.2 live-test (simulated telemetry) is removed (507.552937ms)
+▶ 1.3 metadata corruption is computed, not hard-coded
+  ✖ MCP audit_vectors counts invalid metadata and orphan chunks (297.195264ms)
+  ✖ CLI audit prints the computed count (528.803884ms)
+✖ 1.3 metadata corruption is computed, not hard-coded (874.454807ms)
+▶ 1.4 fusion without an LLM is extractive and labelled
+  ✖ no invented consensus; quoted passages with their sources (2198.380329ms)
+✖ 1.4 fusion without an LLM is extractive and labelled (2198.733058ms)
+▶ 1.5 rag-test is honest about what it measures
+  ✖ reports a pass rate (not "Precision"), says it is deprecated, exits 1 on failure (494.871957ms)
+✖ 1.5 rag-test is honest about what it measures (495.317595ms)
+▶ benchmark memory figure
+  ✖ reports process RSS and labels heap separately (1868.120969ms)
+✖ benchmark memory figure (1868.335863ms)
+ℹ tests 7
+ℹ suites 5
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6064.464117
+
+✖ failing tests:
+
+test at tests/honesty.test.js:26:3
+✖ the command no longer exists (503.529203ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /live-test/. Input:
+  
+  'Usage: vidilearn [options] [command]\n' +
+    '\n' +
+    'AI-native universal knowledge ingestion engine\n' +
+    '\n' +
+    'Options:\n' +
+    '  -V, --version                   output the version number\n' +
+    '  --debug                         Enable structured debug logs and console\n' +
+    '                                  profiling\n' +
+    '  --json                          Output all results as raw JSON, silencing\n' +
+    '                                  user-facing spinners\n' +
+    '  --ci                            Non-interactive automated execution mode\n' +
+    '  -h, --help                      display help for command\n' +
+    '\n' +
+    'Commands:\n' +
+    '  ingest [options] <target>       Ingest content from a file, directory, RSS\n' +
+    '                                  feed, Git repo, or URL into local memory\n' +
+    '  ask [options] <question>        Retrieve relevant context and optionally\n' +
+    '                                  synthesize an answer using Ollama\n' +
+    '  search [options] <query>        Hybrid search keyword (BM25) and semantic\n' +
+    '                                  vector similarity\n' +
+    '  graph [options]                 Generate auto knowledge graph from local\n' +
+    '                                  memory\n' +
+    '  research [options] <query>      Search YouTube, retrieve context, chunk,\n' +
+    '                                  embed and compile a deep research markdown\n' +
+    '                                  report\n' +
+    '  watch [options] <channelUrl>    Monitor a channel for new video uploads and\n' +
+    '                                  auto-ingest them\n' +
+    '  template [options] <type>       Bootstrap a new AI template directory (rag,\n' +
+    '                                  podcast, youtube-course, newsletter)\n' +
+    '  clips <url>                     Analyze video transcript for pacing and\n' +
+    '                                  highlight hook clip moments\n' +
+    '  summarize [options] <target>    Generate structured summaries locally\n' +
+    '                                  (bullet, twitter-thread, blog, notes,\n' +
+    '                                  podcast-recap)\n' +
+    '  study [options] <target>        Generate Flashcards, Cornell notes, Quizzes,\n' +
+    '                                  and export to Anki/Obsidian\n' +
+    '  dataset [options] <channelUrl>  Compile recent channel transcripts and topics\n' +
+    '                                  into fine-tuning ready JSON dataset\n' +
+    '  tui|dashboard                   Start the offline-first interactive TUI\n' +
+    '                                  dashboard\n' +
+    '  fuse [options] <topic>          Retrieve relevant memory context from\n' +
+    '                                  multiple source files and compile a fused\n' +
+    '                                  consensus markdown report\n' +
+    '  live <url>                      Simulate real-time subtitle scraping and\n' +
+    '                                  rolling intelligence summaries for a live\n' +
+    '                                  video url\n' +
+    '  test-suite <datasetDir>         Execute mass automated test validation suite\n' +
+    '                                  over a directory of JSON cases\n' +
+    '  stress [options]                Profile RAM memory leaks running constant\n' +
+    '                                  chunk ingestion and tokenizer parsing loops\n' +
+    '  live-test <url>                 Monitor live stream buffer delays, packet\n' +
+    '                                  loss, lag and connection drops\n' +
+    '  benchmark [options]             Benchmark local embedding model processing\n' +
+    '                                  velocity (vectors/sec) and retrieval\n' +
+    '                                  precision\n' +
+    '  rag-test                        Perform end-to-end local RAG validation\n' +
+    '                                  measuring hit rates and retrieval accuracy\n' +
+    '  metrics                         Display local database document counts,\n' +
+    '                                  memory, and sizing telemetry metrics\n' +
+    '  doctor                          Check embeddings consistency, database\n' +
+    '                                  health, corrupted chunks, and system\n' +
+    '                                  diagnostics\n' +
+    '  audit                           Audit database chunks consistency,\n' +
+    '                                  duplicates, and metadata integrity checks\n' +
+    '  validate [options] [type]       Validate vector embeddings consistency,\n' +
+    '                                  dimensions, and anomalies\n' +
+    '  evaluate                        Run evaluation of retrieval precision,\n' +
+    '                                  recall, false positive rates, and\n' +
+    '                                  cross-domain leakage metrics\n' +
+    '  trace <chunkId>                 Trace chunk metadata and origin source\n' +
+    '                                  document details by unique chunk UUID or\n' +
+    '                                  database ID\n' +
+    '  inspect                         Inspect all chunks parameters, overlap\n' +
+    '                                  lengths, token sizes, and duplicates\n' +
+    '  extract [options] <url>         Full extraction (metadata +\n' +
+    '                                  content/transcript)\n' +
+    '  transcript [options] <url>      Extract YouTube transcript only\n' +
+    '  article [options] <url>         Extract clean article content\n' +
+    '  metadata <url>                  Extract metadata only\n' +
+    '  subtitles [options] <url>       Extract YouTube subtitles metadata\n' +
+    '  mcp-server                      Start MCP server (stdio)\n' +
+    '  help [command]                  display help for command\n' +
+    '\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Usage: vidilearn [options] [command]\n\nAI-native universal knowledge ingestion engine\n\nOptions:\n  -V, --version                   output the version number\n  --debug                         Enable structured debug logs and console\n                                  profiling\n  --json                          Output all results as raw JSON, silencing\n                                  user-facing spinners\n  --ci                            Non-interactive automated execution mode\n  -h, --help                      display help for command\n\nCommands:\n  ingest [options] <target>       Ingest content from a file, directory, RSS\n                                  feed, Git repo, or URL into local memory\n  ask [options] <question>        Retrieve relevant context and optionally\n                                  synthesize an answer using Ollama\n  search [options] <query>        Hybrid search keyword (BM25) and semantic\n                                  vector similarity\n  graph [options]                 Generate auto knowledge graph from local\n                                  memory\n  research [options] <query>      Search YouTube, retrieve context, chunk,\n                                  embed and compile a deep research markdown\n                                  report\n  watch [options] <channelUrl>    Monitor a channel for new video uploads and\n                                  auto-ingest them\n  template [options] <type>       Bootstrap a new AI template directory (rag,\n                                  podcast, youtube-course, newsletter)\n  clips <url>                     Analyze video transcript for pacing and\n                                  highlight hook clip moments\n  summarize [options] <target>    Generate structured summaries locally\n                                  (bullet, twitter-thread, blog, notes,\n                                  podcast-recap)\n  study [options] <target>        Generate Flashcards, Cornell notes, Quizzes,\n                                  and export to Anki/Obsidian\n  dataset [options] <channelUrl>  Compile recent channel transcripts and topics\n                                  into fine-tuning ready JSON dataset\n  tui|dashboard                   Start the offline-first interactive TUI\n                                  dashboard\n  fuse [options] <topic>          Retrieve relevant memory context from\n                                  multiple source files and compile a fused\n                                  consensus markdown report\n  live <url>                      Simulate real-time subtitle scraping and\n                                  rolling intelligence summaries for a live\n                                  video url\n  test-suite <datasetDir>         Execute mass automated test validation suite\n                                  over a directory of JSON cases\n  stress [options]                Profile RAM memory leaks running constant\n                                  chunk ingestion and tokenizer parsing loops\n  live-test <url>                 Monitor live stream buffer delays, packet\n                                  loss, lag and connection drops\n  benchmark [options]             Benchmark local embedding model processing\n                                  velocity (vectors/sec) and retrieval\n                                  precision\n  rag-test                        Perform end-to-end local RAG validation\n                                  measuring hit rates and retrieval accuracy\n  metrics                         Display local database document counts,\n                                  memory, and sizing telemetry metrics\n  doctor                          Check embeddings consistency, database\n                                  health, corrupted chunks, and system\n                                  diagnostics\n  audit                           Audit database chunks consistency,\n                                  duplicates, and metadata integrity checks\n  validate [options] [type]       Validate vector embeddings consistency,\n                                  dimensions, and anomalies\n  evaluate                        Run evaluation of retrieval precision,\n                                  recall, false positive rates, and\n                                  cross-domain leakage metrics\n  trace <chunkId>                 Trace chunk metadata and origin source\n                                  document details by unique chunk UUID or\n                                  database ID\n  inspect                         Inspect all chunks parameters, overlap\n                                  lengths, token sizes, and duplicates\n  extract [options] <url>         Full extraction (metadata +\n                                  content/transcript)\n  transcript [options] <url>      Extract YouTube transcript only\n  article [options] <url>         Extract clean article content\n  metadata <url>                  Extract metadata only\n  subtitles [options] <url>       Extract YouTube subtitles metadata\n  mcp-server                      Start MCP server (stdio)\n  help [command]                  display help for command\n\n',
+    expected: /live-test/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:34:3
+✖ no random numbers are printed as measurements anywhere in testing.js (2.191385ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Math\.random/. Input:
+  
+  "import fs from 'fs';\n" +
+    "import path from 'path';\n" +
+    "import { performance } from 'perf_hooks';\n" +
+    "import { youtubeExtractor } from '../extractors/youtube.js';\n" +
+    "import { articleExtractor } from '../extractors/article.js';\n" +
+    "import { embeddingService } from './embedding.js';\n" +
+    "import { dbService } from './db.js';\n" +
+    "import { ingestionService } from './ingestion.js';\n" +
+    "import chalk from 'chalk';\n" +
+    '\n' +
+    'export const testingService = {\n' +
+    '  // 1. Mass testing suite\n' +
+    '  async runTestSuite(datasetDir) {\n' +
+    '    if (!fs.existsSync(datasetDir)) {\n' +
+    '      throw new Error(`Dataset directory ${datasetDir} does not exist.`);\n' +
+    '    }\n' +
+    '\n' +
+    '    console.log(`Loading test suite cases from: ${datasetDir}...`);\n' +
+    "    const files = fs.readdirSync(datasetDir).filter(f => f.endsWith('.json'));\n" +
+    '    const results = [];\n' +
+    '\n' +
+    '    const startTime = performance.now();\n' +
+    '\n' +
+    '    for (const file of files) {\n' +
+    '      const filePath = path.join(datasetDir, file);\n' +
+    "      const testCase = JSON.parse(fs.readFileSync(filePath, 'utf8'));\n" +
+    '      \n' +
+    '      console.log(`Running test [${testCase.id}] Category: ${testCase.category} - URL: ${testCase.url}`);\n' +
+    '      \n' +
+    '      const startCaseTime = performance.now();\n' +
+    "      let status = 'PASSED';\n" +
+    '      let errorMsg = null;\n' +
+    '      let data = null;\n' +
+    '\n' +
+    '      try {\n' +
+    "        if (testCase.category === 'web' || testCase.category === 'article') {\n" +
+    '          data = await articleExtractor.extract(testCase.url);\n' +
+    '        } else {\n' +
+    '          data = await youtubeExtractor.extract(testCase.url, { includeTranscript: testCase.expected.hasTranscript });\n' +
+    '        }\n' +
+    '\n' +
+    '        // Validate expectations\n' +
+    '        if (testCase.expected.hasTranscript && (!data.transcript || data.transcript.startsWith("Transcript unavailable"))) {\n' +
+    '          throw new Error("Expected transcript but none found or unavailable.");\n' +
+    '        }\n' +
+    '        if (testCase.expected.minWords) {\n' +
+    "          const wordCount = (data.transcript || data.clean_text || data.articleContent || '').split(/\\s+/).length;\n" +
+    '          if (wordCount < testCase.expected.minWords) {\n' +
+    '            throw new Error(`Expected at least ${testCase.expected.minWords} words but got ${wordCount}.`);\n' +
+    '          }\n' +
+    '        }\n' +
+    '      } catch (err) {\n' +
+    "        status = 'FAILED';\n" +
+    '        errorMsg = err.message;\n' +
+    '        console.error(`Test [${testCase.id}] failed: ${err.message}`);\n' +
+    '      }\n' +
+    '\n' +
+    '      const endCaseTime = performance.now();\n' +
+    '      results.push({\n' +
+    '        id: testCase.id,\n' +
+    '        category: testCase.category,\n' +
+    '        url: testCase.url,\n' +
+    '        status,\n' +
+    '        latencyMs: endCaseTime - startCaseTime,\n' +
+    '        error: errorMsg\n' +
+    '      });\n' +
+    '    }\n' +
+    '\n' +
+    '    const totalDuration = performance.now() - startTime;\n' +
+    "    const passed = results.filter(r => r.status === 'PASSED').length;\n" +
+    "    const failed = results.filter(r => r.status === 'FAILED').length;\n" +
+    '\n' +
+    "    console.log('\\n==================================================');\n" +
+    "    console.log('            GOLDEN BENCHMARK RESULTS');\n" +
+    "    console.log('==================================================');\n" +
+    '    console.log(`Total Cases:  ${results.length}`);\n' +
+    '    console.log(`Passed:       ${passed} (${((passed/results.length)*100).toFixed(1)}%)`);\n' +
+    '    console.log(`Failed:       ${failed}`);\n' +
+    '    console.log(`Avg Latency:  ${(results.reduce((acc, r) => acc + r.latencyMs, 0) / results.length).toFixed(0)}ms`);\n' +
+    '    console.log(`Total Time:   ${(totalDuration/1000).toFixed(2)}s`);\n' +
+    "    console.log('==================================================\\n');\n" +
+    '\n' +
+    '    return { total: results.length, passed, failed, results };\n' +
+    '  },\n' +
+    '\n' +
+    '  // 2. Stress memory leak test\n' +
+    '  async runStressTest(hours = 1) {\n' +
+    '    console.log(`Starting stress test simulation for ${hours} hour(s)...`);\n' +
+    '    console.log(`Tracking heap memory growth...`);\n' +
+    '\n' +
+    '    const end = Date.now() + hours * 3600000;\n' +
+    '    let iteration = 0;\n' +
+    '    const initialMem = process.memoryUsage().heapUsed;\n' +
+    '\n' +
+    '    return new Promise((resolve) => {\n' +
+    '      const interval = setInterval(async () => {\n' +
+    '        if (Date.now() > end) {\n' +
+    '          clearInterval(interval);\n' +
+    '          const finalMem = process.memoryUsage().heapUsed;\n' +
+    '          console.log(`\\nStress test complete. Memory Growth: ${((finalMem - initialMem)/1024/1024).toFixed(2)} MB`);\n' +
+    '          resolve();\n' +
+    '          return;\n' +
+    '        }\n' +
+    '\n' +
+    '        iteration++;\n' +
+    '        const sentences = Array(100).fill("This is a simulated sentence block for memory profiling.");\n' +
+    "        const text = sentences.join(' ');\n" +
+    '        const chunks = embeddingService.chunkText(text);\n' +
+    '        \n' +
+    '        if (iteration % 5 === 0) {\n' +
+    '          const heap = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);\n' +
+    '          console.log(`[Iteration ${iteration}] Active Heap: ${heap} MB`);\n' +
+    '        }\n' +
+    '      }, 1000);\n' +
+    '    });\n' +
+    '  },\n' +
+    '\n' +
+    '  // 3. Live stream tracking\n' +
+    '  async runLiveStreamTest(url) {\n' +
+    '    console.log(`Monitoring live stream telemetry at: ${url}`);\n' +
+    '    \n' +
+    '    let droppedChunks = 0;\n' +
+    '    let reconnectCount = 0;\n' +
+    '    const startTime = Date.now();\n' +
+    '\n' +
+    '    console.log(`Telemetry tracking started. Press Ctrl+C to terminate live test.\\n`);\n' +
+    '    \n' +
+    '    const printReport = () => {\n' +
+    "      console.log('\\n--- LIVE METRICS REPORT ---');\n" +
+    '      console.log(`Run duration:     ${((Date.now() - startTime) / 1000).toFixed(1)}s`);\n' +
+    '      console.log(`Reconnect count:  ${reconnectCount}`);\n' +
+    '      console.log(`Dropped chunks:   ${droppedChunks}`);\n' +
+    '      console.log(`RAM used:         ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB`);\n' +
+    "      console.log('---------------------------\\n');\n" +
+    '    };\n' +
+    '\n' +
+    '    const interval = setInterval(() => {\n' +
+    '      if (Math.random() < 0.1) {\n' +
+    '        droppedChunks++;\n' +
+    '        console.log(`[Warning] Chunk packet dropped.`);\n' +
+    '      }\n' +
+    '      if (Math.random() < 0.05) {\n' +
+    '        reconnectCount++;\n' +
+    '        console.log(`[Network] Reconnecting to stream endpoint...`);\n' +
+    '      }\n' +
+    '      printReport();\n' +
+    '    }, 5000);\n' +
+    '\n' +
+    '    return new Promise((resolve) => {\n' +
+    '      setTimeout(() => {\n' +
+    '        clearInterval(interval);\n' +
+    '        printReport();\n' +
+    '        resolve();\n' +
+    '      }, 16000);\n' +
+    '    });\n' +
+    '  },\n' +
+    '\n' +
+    '  // 4. Embedding performance benchmark\n' +
+    '  async runBenchmarkEmbeddings(isCI = false, parallel = 1) {\n' +
+    '    // Warm up the embedding and reranking models so that cold loading/compiling is not measured in latency\n' +
+    '    const warmupEmbed = await embeddingService.embed("warmup query");\n' +
+    '    await dbService.search("warmup query", warmupEmbed[0].embedding, 1).catch(() => null);\n' +
+    '\n' +
+    '    const sentences = [\n' +
+    `      "Artificial Intelligence and agentic workflows are shaping developers' toolchains.",\n` +
+    '      "Offline-first retrieval engines allow developers to run LLM memory queries locally.",\n' +
+    '      "The database utilizes FTS5 virtual tables to perform hybrid text matches.",\n' +
+    '      "Transformers.js allows browser and server runtime executions without API call latency.",\n' +
+    '      "LanceDB and SQLite are excellent choices for embedded, zero-setup storage systems."\n' +
+    '    ];\n' +
+    '\n' +
+    '    const initialRAM = process.memoryUsage().heapUsed;\n' +
+    '    const startTime = performance.now();\n' +
+    '\n' +
+    '    // Map to parallel runners\n' +
+    '    const runThread = async () => {\n' +
+    '      let threadCount = 0;\n' +
+    '      for (let i = 0; i < Math.max(1, Math.round(20 / parallel)); i++) {\n' +
+    '        for (const sent of sentences) {\n' +
+    '          await embeddingService.embed(sent);\n' +
+    '          threadCount++;\n' +
+    '        }\n' +
+    '      }\n' +
+    '      return threadCount;\n' +
+    '    };\n' +
+    '\n' +
+    '    const threadPromises = [];\n' +
+    '    for (let p = 0; p < parallel; p++) {\n' +
+    '      threadPromises.push(runThread());\n' +
+    '    }\n' +
+    '\n' +
+    '    const counts = await Promise.all(threadPromises);\n' +
+    '    const count = counts.reduce((acc, c) => acc + c, 0);\n' +
+    '\n' +
+    '    const duration = (performance.now() - startTime) / 1000;\n' +
+    '    const finalRAM = process.memoryUsage().heapUsed;\n' +
+    '\n' +
+    '    const vectorsPerMin = (count / duration) * 60;\n' +
+    '    const embeddingLatency = (duration * 1000) / count;\n' +
+    '\n' +
+    '    // Search performance profile\n' +
+    '    const searchStart = performance.now();\n' +
+    '    const mockEmbed = await embeddingService.embed("agentic database");\n' +
+    '    await dbService.search("agentic database", mockEmbed[0].embedding, 5);\n' +
+    '    const searchDuration = performance.now() - searchStart;\n' +
+    '\n' +
+    '    const ramIdleMb = (process.memoryUsage().heapUsed / 1024 / 1024);\n' +
+    '\n' +
+    '    // Performance target metrics validation asserts\n' +
+    '    const targetEmbedThroughputOk = vectorsPerMin >= 500;\n' +
+    '    const targetSearchLatencyOk = searchDuration < 100;\n' +
+    '    const targetRamIdleOk = ramIdleMb < 300;\n' +
+    '\n' +
+    "    console.log('\\n==================================================');\n" +
+    "    console.log('          PERFORMANCE SPEC TELEMETRY REPORT');\n" +
+    "    console.log('==================================================');\n" +
+    "    console.log(`Throughput:      ${vectorsPerMin.toFixed(0)} chunks/min (Target: >500) [${targetEmbedThroughputOk ? 'PASSED' : 'FAILED'}]`);\n" +
+    '    console.log(`Embedding Lat:   ${embeddingLatency.toFixed(1)}ms`);\n' +
+    "    console.log(`Search Latency:  ${searchDuration.toFixed(1)}ms (Target: <100ms) [${targetSearchLatencyOk ? 'PASSED' : 'FAILED'}]`);\n" +
+    "    console.log(`RAM Footprint:   ${ramIdleMb.toFixed(1)} MB (Target: <300MB) [${targetRamIdleOk ? 'PASSED' : 'FAILED'}]`);\n" +
+    "    console.log('==================================================\\n');\n" +
+    '\n' +
+    '    if (isCI) {\n' +
+    '      if (!targetEmbedThroughputOk || !targetSearchLatencyOk || !targetRamIdleOk) {\n' +
+    '        console.error(chalk.red("CI Assertion Failure: Telemetry metrics did not satisfy performance spec thresholds."));\n' +
+    '        process.exit(1);\n' +
+    '      }\n' +
+    '      console.log(chalk.green("CI Telemetry checks passed successfully."));\n' +
+    '    }\n' +
+    '  },\n' +
+    '\n' +
+    '  // 5. RAG Pipeline verification test\n' +
+    '  async runRagPipelineTest() {\n' +
+    "    console.log('Running RAG Pipeline Verification Ground Truth test...');\n" +
+    "    const gtPath = path.join(process.cwd(), 'datasets/ground_truth/rag_ground_truth.json');\n" +
+    '    if (!fs.existsSync(gtPath)) {\n' +
+    '      console.warn("Ground truth dataset not found, running simple check.");\n' +
+    '      return;\n' +
+    '    }\n' +
+    '\n' +
+    "    const testSuite = JSON.parse(fs.readFileSync(gtPath, 'utf8'));\n" +
+    '    let totalPassed = 0;\n' +
+    '\n' +
+    '    console.log(`\\nEvaluating ${testSuite.length} Ground Truth queries...`);\n' +
+    '\n' +
+    '    for (let testCase of testSuite) {\n' +
+    '      console.log(`\\nQuery: "${testCase.query}"`);\n' +
+    '      const queryEmbedArr = await embeddingService.embed(testCase.query);\n' +
+    '      const results = awa'... 1458 more characters
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:36:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import fs from \'fs\';\nimport path from \'path\';\nimport { performance } from \'perf_hooks\';\nimport { youtubeExtractor } from \'../extractors/youtube.js\';\nimport { articleExtractor } from \'../extractors/article.js\';\nimport { embeddingService } from \'./embedding.js\';\nimport { dbService } from \'./db.js\';\nimport { ingestionService } from \'./ingestion.js\';\nimport chalk from \'chalk\';\n\nexport const testingService = {\n  // 1. Mass testing suite\n  async runTestSuite(datasetDir) {\n    if (!fs.existsSync(datasetDir)) {\n      throw new Error(`Dataset directory ${datasetDir} does not exist.`);\n    }\n\n    console.log(`Loading test suite cases from: ${datasetDir}...`);\n    const files = fs.readdirSync(datasetDir).filter(f => f.endsWith(\'.json\'));\n    const results = [];\n\n    const startTime = performance.now();\n\n    for (const file of files) {\n      const filePath = path.join(datasetDir, file);\n      const testCase = JSON.parse(fs.readFileSync(filePath, \'utf8\'));\n      \n      console.log(`Running test [${testCase.id}] Category: ${testCase.category} - URL: ${testCase.url}`);\n      \n      const startCaseTime = performance.now();\n      let status = \'PASSED\';\n      let errorMsg = null;\n      let data = null;\n\n      try {\n        if (testCase.category === \'web\' || testCase.category === \'article\') {\n          data = await articleExtractor.extract(testCase.url);\n        } else {\n          data = await youtubeExtractor.extract(testCase.url, { includeTranscript: testCase.expected.hasTranscript });\n        }\n\n        // Validate expectations\n        if (testCase.expected.hasTranscript && (!data.transcript || data.transcript.startsWith("Transcript unavailable"))) {\n          throw new Error("Expected transcript but none found or unavailable.");\n        }\n        if (testCase.expected.minWords) {\n          const wordCount = (data.transcript || data.clean_text || data.articleContent || \'\').split(/\\s+/).length;\n          if (wordCount < testCase.expected.minWords) {\n            throw new Error(`Expected at least ${testCase.expected.minWords} words but got ${wordCount}.`);\n          }\n        }\n      } catch (err) {\n        status = \'FAILED\';\n        errorMsg = err.message;\n        console.error(`Test [${testCase.id}] failed: ${err.message}`);\n      }\n\n      const endCaseTime = performance.now();\n      results.push({\n        id: testCase.id,\n        category: testCase.category,\n        url: testCase.url,\n        status,\n        latencyMs: endCaseTime - startCaseTime,\n        error: errorMsg\n      });\n    }\n\n    const totalDuration = performance.now() - startTime;\n    const passed = results.filter(r => r.status === \'PASSED\').length;\n    const failed = results.filter(r => r.status === \'FAILED\').length;\n\n    console.log(\'\\n==================================================\');\n    console.log(\'            GOLDEN BENCHMARK RESULTS\');\n    console.log(\'==================================================\');\n    console.log(`Total Cases:  ${results.length}`);\n    console.log(`Passed:       ${passed} (${((passed/results.length)*100).toFixed(1)}%)`);\n    console.log(`Failed:       ${failed}`);\n    console.log(`Avg Latency:  ${(results.reduce((acc, r) => acc + r.latencyMs, 0) / results.length).toFixed(0)}ms`);\n    console.log(`Total Time:   ${(totalDuration/1000).toFixed(2)}s`);\n    console.log(\'==================================================\\n\');\n\n    return { total: results.length, passed, failed, results };\n  },\n\n  // 2. Stress memory leak test\n  async runStressTest(hours = 1) {\n    console.log(`Starting stress test simulation for ${hours} hour(s)...`);\n    console.log(`Tracking heap memory growth...`);\n\n    const end = Date.now() + hours * 3600000;\n    let iteration = 0;\n    const initialMem = process.memoryUsage().heapUsed;\n\n    return new Promise((resolve) => {\n      const interval = setInterval(async () => {\n        if (Date.now() > end) {\n          clearInterval(interval);\n          const finalMem = process.memoryUsage().heapUsed;\n          console.log(`\\nStress test complete. Memory Growth: ${((finalMem - initialMem)/1024/1024).toFixed(2)} MB`);\n          resolve();\n          return;\n        }\n\n        iteration++;\n        const sentences = Array(100).fill("This is a simulated sentence block for memory profiling.");\n        const text = sentences.join(\' \');\n        const chunks = embeddingService.chunkText(text);\n        \n        if (iteration % 5 === 0) {\n          const heap = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);\n          console.log(`[Iteration ${iteration}] Active Heap: ${heap} MB`);\n        }\n      }, 1000);\n    });\n  },\n\n  // 3. Live stream tracking\n  async runLiveStreamTest(url) {\n    console.log(`Monitoring live stream telemetry at: ${url}`);\n    \n    let droppedChunks = 0;\n    let reconnectCount = 0;\n    const startTime = Date.now();\n\n    console.log(`Telemetry tracking started. Press Ctrl+C to terminate live test.\\n`);\n    \n    const printReport = () => {\n      console.log(\'\\n--- LIVE METRICS REPORT ---\');\n      console.log(`Run duration:     ${((Date.now() - startTime) / 1000).toFixed(1)}s`);\n      console.log(`Reconnect count:  ${reconnectCount}`);\n      console.log(`Dropped chunks:   ${droppedChunks}`);\n      console.log(`RAM used:         ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB`);\n      console.log(\'---------------------------\\n\');\n    };\n\n    const interval = setInterval(() => {\n      if (Math.random() < 0.1) {\n        droppedChunks++;\n        console.log(`[Warning] Chunk packet dropped.`);\n      }\n      if (Math.random() < 0.05) {\n        reconnectCount++;\n        console.log(`[Network] Reconnecting to stream endpoint...`);\n      }\n      printReport();\n    }, 5000);\n\n    return new Promise((resolve) => {\n      setTimeout(() => {\n        clearInterval(interval);\n        printReport();\n        resolve();\n      }, 16000);\n    });\n  },\n\n  // 4. Embedding performance benchmark\n  async runBenchmarkEmbeddings(isCI = false, parallel = 1) {\n    // Warm up the embedding and reranking models so that cold loading/compiling is not measured in latency\n    const warmupEmbed = await embeddingService.embed("warmup query");\n    await dbService.search("warmup query", warmupEmbed[0].embedding, 1).catch(() => null);\n\n    const sentences = [\n      "Artificial Intelligence and agentic workflows are shaping developers\' toolchains.",\n      "Offline-first retrieval engines allow developers to run LLM memory queries locally.",\n      "The database utilizes FTS5 virtual tables to perform hybrid text matches.",\n      "Transformers.js allows browser and server runtime executions without API call latency.",\n      "LanceDB and SQLite are excellent choices for embedded, zero-setup storage systems."\n    ];\n\n    const initialRAM = process.memoryUsage().heapUsed;\n    const startTime = performance.now();\n\n    // Map to parallel runners\n    const runThread = async () => {\n      let threadCount = 0;\n      for (let i = 0; i < Math.max(1, Math.round(20 / parallel)); i++) {\n        for (const sent of sentences) {\n          await embeddingService.embed(sent);\n          threadCount++;\n        }\n      }\n      return threadCount;\n    };\n\n    const threadPromises = [];\n    for (let p = 0; p < parallel; p++) {\n      threadPromises.push(runThread());\n    }\n\n    const counts = await Promise.all(threadPromises);\n    const count = counts.reduce((acc, c) => acc + c, 0);\n\n    const duration = (performance.now() - startTime) / 1000;\n    const finalRAM = process.memoryUsage().heapUsed;\n\n    const vectorsPerMin = (count / duration) * 60;\n    const embeddingLatency = (duration * 1000) / count;\n\n    // Search performance profile\n    const searchStart = performance.now();\n    const mockEmbed = await embeddingService.embed("agentic database");\n    await dbService.search("agentic database", mockEmbed[0].embedding, 5);\n    const searchDuration = performance.now() - searchStart;\n\n    const ramIdleMb = (process.memoryUsage().heapUsed / 1024 / 1024);\n\n    // Performance target metrics validation asserts\n    const targetEmbedThroughputOk = vectorsPerMin >= 500;\n    const targetSearchLatencyOk = searchDuration < 100;\n    const targetRamIdleOk = ramIdleMb < 300;\n\n    console.log(\'\\n==================================================\');\n    console.log(\'          PERFORMANCE SPEC TELEMETRY REPORT\');\n    console.log(\'==================================================\');\n    console.log(`Throughput:      ${vectorsPerMin.toFixed(0)} chunks/min (Target: >500) [${targetEmbedThroughputOk ? \'PASSED\' : \'FAILED\'}]`);\n    console.log(`Embedding Lat:   ${embeddingLatency.toFixed(1)}ms`);\n    console.log(`Search Latency:  ${searchDuration.toFixed(1)}ms (Target: <100ms) [${targetSearchLatencyOk ? \'PASSED\' : \'FAILED\'}]`);\n    console.log(`RAM Footprint:   ${ramIdleMb.toFixed(1)} MB (Target: <300MB) [${targetRamIdleOk ? \'PASSED\' : \'FAILED\'}]`);\n    console.log(\'==================================================\\n\');\n\n    if (isCI) {\n      if (!targetEmbedThroughputOk || !targetSearchLatencyOk || !targetRamIdleOk) {\n        console.error(chalk.red("CI Assertion Failure: Telemetry metrics did not satisfy performance spec thresholds."));\n        process.exit(1);\n      }\n      console.log(chalk.green("CI Telemetry checks passed successfully."));\n    }\n  },\n\n  // 5. RAG Pipeline verification test\n  async runRagPipelineTest() {\n    console.log(\'Running RAG Pipeline Verification Ground Truth test...\');\n    const gtPath = path.join(process.cwd(), \'datasets/ground_truth/rag_ground_truth.json\');\n    if (!fs.existsSync(gtPath)) {\n      console.warn("Ground truth dataset not found, running simple check.");\n      return;\n    }\n\n    const testSuite = JSON.parse(fs.readFileSync(gtPath, \'utf8\'));\n    let totalPassed = 0;\n\n    console.log(`\\nEvaluating ${testSuite.length} Ground Truth queries...`);\n\n    for (let testCase of testSuite) {\n      console.log(`\\nQuery: "${testCase.query}"`);\n      const queryEmbedArr = await embeddingService.embed(testCase.query);\n      const results = awa'... 1458 more characters,
+    expected: /Math\.random/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:56:3
+✖ MCP audit_vectors counts invalid metadata and orphan chunks (297.195264ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:60:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:66:3
+✖ CLI audit prints the computed count (528.803884ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\[Metadata Corruption\]\s*:\s*2 issues/. Input:
+  
+  '\n' +
+    '=== VIDILEARN DATABASE AUDIT REPORT ===\n' +
+    '[Total Chunks Scanned] : 3\n' +
+    '[Duplicate Chunks]     : 0\n' +
+    '[NaN Vectors Found]    : 0\n' +
+    '[Zero Vectors Found]   : 0\n' +
+    '[Metadata Corruption]  : 0 issues\n' +
+    '=======================================\n' +
+    '\n' +
+    '\n' +
+    '- Auditing database logs...\n' +
+    'Backfilling 3 existing chunk embeddings into sqlite-vec virtual table...\n' +
+    'sqlite-vec backfill complete!\n' +
+    '✔ Audit complete.\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:68:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\n=== VIDILEARN DATABASE AUDIT REPORT ===\n[Total Chunks Scanned] : 3\n[Duplicate Chunks]     : 0\n[NaN Vectors Found]    : 0\n[Zero Vectors Found]   : 0\n[Metadata Corruption]  : 0 issues\n=======================================\n\n\n- Auditing database logs...\nBackfilling 3 existing chunk embeddings into sqlite-vec virtual table...\nsqlite-vec backfill complete!\n✔ Audit complete.\n',
+    expected: /\[Metadata Corruption\]\s*:\s*2 issues/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:73:3
+✖ no invented consensus; quoted passages with their sources (2198.380329ms)
+  AssertionError [ERR_ASSERTION]: Fusing local memory knowledge for topic: "tidal electricity"...
+  
+  - Fusing resources for "tidal electricity"...
+  ✖ Fusion failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:81:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:91:3
+✖ reports a pass rate (not "Precision"), says it is deprecated, exits 1 on failure (494.871957ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /deprecated/i. Input:
+  
+  'Running RAG Pipeline Verification Ground Truth test...\n' +
+    '\n' +
+    'Ground truth dataset not found, running simple check.\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:94:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Running RAG Pipeline Verification Ground Truth test...\n\nGround truth dataset not found, running simple check.\n',
+    expected: /deprecated/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/honesty.test.js:102:3
+✖ reports process RSS and labels heap separately (1868.120969ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Process RSS:\s+\d+(\.\d)? MB/. Input:
+  
+  '\n' +
+    "Error: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n"
+  
+      at TestContext.<anonymous> (file://<repo>/tests/honesty.test.js:104:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n",
+    expected: /Process RSS:\s+\d+(\.\d)? MB/,
+    operator: 'match',
+    diff: 'simple'
+  }

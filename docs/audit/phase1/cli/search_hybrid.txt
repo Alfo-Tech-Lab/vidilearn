@@ -1,0 +1,17 @@
+
+Hybrid Retrieval Scores:
+
+1. rerank
+Semantic Score: 0.75
+BM25 Score:     1.0
+Fusion Score:   0.03
+
+2. Example Domain
+Semantic Score: -0.02
+BM25 Score:     0.0
+Fusion Score:   0.02
+
+3. sqlite
+Semantic Score: 0.24
+BM25 Score:     0.0
+Fusion Score:   0.02

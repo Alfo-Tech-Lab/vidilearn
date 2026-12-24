@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { prepareOutputDir } from './output.js';
 import path from 'path';
 import axios from 'axios';
 
@@ -84,8 +85,7 @@ export const studyService = {
     }
 
     const safeTitle = title.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 40);
-    const outputDir = path.join(process.cwd(), `study_${Date.now()}_${safeTitle}`);
-    fs.mkdirSync(outputDir, { recursive: true });
+    const outputDir = prepareOutputDir(options.output, `study_${Date.now()}_${safeTitle}`, { force: options.force });
 
     // Save all outputs
     fs.writeFileSync(path.join(outputDir, 'flashcards.json'), JSON.stringify(studyData.flashcards, null, 2));

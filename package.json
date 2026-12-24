@@ -1,6 +1,6 @@
 {
   "name": "vidilearn",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Local-first knowledge ingestion and hybrid retrieval (BM25 + vector search + cross-encoder reranker) for AI agents, with an MCP server, CLI and offline embeddings",
   "type": "module",
   "bin": {
@@ -67,10 +67,16 @@
     "rss-parser": "^3.13.0",
     "sqlite-vec": "^0.1.9",
     "turndown": "^7.1.2",
-    "youtube-transcript": "^1.0.6",
-    "yt-dlp-exec": "^1.0.2"
+    "youtube-transcript": "^1.0.6"
   },
   "optionalDependencies": {
-    "playwright": "^1.40.1"
+    "playwright": "^1.40.1",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "onnxruntime-node": false,
+    "protobufjs": false,
+    "yt-dlp-exec": false
   }
 }

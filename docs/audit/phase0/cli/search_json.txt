@@ -1,0 +1,10 @@
+- Searching for: BM25
+✔ Search completed.
+
+Search Results:
+
+1. rrf (md) - Score: 0.0403
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+2. sqlite (md) - Score: 0.0410
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.

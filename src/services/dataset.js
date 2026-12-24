@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
+import { resolveOutputFile, writeOutputFile } from './output.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { embeddingService } from './embedding.js';
 
@@ -10,10 +11,9 @@ export const datasetService = {
     
     let playlistData;
     try {
-      playlistData = await ytDlp(channelUrl, {
+      playlistData = await (await deps.getYtDlp())(channelUrl, {
         dumpSingleJson: true,
         flatPlaylist: true,
-        noCheckCertificates: true,
         noWarnings: true,
         playlistEnd: options.limit || 5
       });
@@ -65,8 +65,8 @@ export const datasetService = {
       }
     }
 
-    const outputFile = options.output || path.join(process.cwd(), `dataset_${Date.now()}_channel.json`);
-    fs.writeFileSync(outputFile, JSON.stringify(dataset, null, 2));
+    const outputFile = resolveOutputFile(options.output, `dataset_${Date.now()}_channel.json`, { force: options.force });
+    writeOutputFile(outputFile, JSON.stringify(dataset, null, 2), { force: options.force });
     return { outputFile, count: dataset.length };
   }
 };

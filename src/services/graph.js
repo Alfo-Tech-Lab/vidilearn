@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { prepareOutputDir } from './output.js';
 import path from 'path';
 import axios from 'axios';
 import { dbService } from './db.js';
@@ -123,9 +124,8 @@ ${text.slice(0, 1500)}`;
     return mermaid;
   },
 
-  toObsidian(graph) {
-    const vaultPath = path.join(process.cwd(), 'vidilearn_obsidian_vault');
-    if (!fs.existsSync(vaultPath)) fs.mkdirSync(vaultPath, { recursive: true });
+  toObsidian(graph, { output, force = false } = {}) {
+    const vaultPath = prepareOutputDir(output, 'vidilearn_obsidian_vault', { force });
 
     graph.nodes.forEach(n => {
       const fileName = `${n.label.replace(/[/\\?%*:|"<>]/g, '-')}.md`;

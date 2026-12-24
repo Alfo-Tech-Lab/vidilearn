@@ -1,0 +1,12 @@
+Using the 3-query sample ground truth (<repo>/datasets/ground_truth/rag_ground_truth.json); its documents are specific videos, so expect 0 unless you ingested them. Pass --ground-truth for your own.
+
+=== VIDILEARN RETRIEVAL EVALUATION ===
+Ground truth : <repo>/datasets/ground_truth/rag_ground_truth.json
+Queries      : 3
+Hit@1        : 0.00
+Hit@5        : 0.00
+Hit@10       : 0.00
+MRR@10       : 0.00
+A hit is a result whose title contains expected_document.
+======================================
+

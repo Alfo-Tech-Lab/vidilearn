@@ -1,0 +1,17 @@
+
+=== VECTOR CHUNK TRACE REPORT ===
+[Chunk ID]      : chunk_1
+[Chunk UUID]    : 8ae54dea-dcb6-432d-9702-6a60c6641d35
+[Document ID]  : doc_1
+[Source Title]  : rerank
+[Source URL]    : <workdir>/fx/rerank.md
+[Source Type]   : md
+[Chunk Index]   : 0
+[Sha256 Hash]   : ce0ae0a22694c2b79b97bbe83de38251669b4994cff3d2e624de5d7fe84517a2
+[Text Length]   : 182 characters
+
+[TEXT CONTENT]:
+"# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates."
+
+=================================
+

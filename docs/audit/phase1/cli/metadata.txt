@@ -1,0 +1,3 @@
+- Metadata: https://example.com/
+✔ Metadata Complete: Example Domain
+Saved to: <workdir>/work/output/2026-12-24/example-domain/example-domain_1798107299490.json

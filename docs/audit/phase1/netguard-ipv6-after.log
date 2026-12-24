@@ -1,0 +1,13 @@
+64:ff9b:1::7f00:1 blocked= true
+::ffff:0:127.0.0.1 blocked= true
+::ffff:0:8.8.8.8 blocked= true
+5f00::1 blocked= true
+3fff::1 blocked= true
+2001:20::1 blocked= true
+2606:4700:4700::1111 blocked= false
+::ffff:8.8.8.8 blocked= false
+http://[64:ff9b:1::7f00:1]/ SSRF_BLOCKED: 64:ff9b:1::7f00:1 is a blocked address
+http://[::ffff:0:127.0.0.1]/ SSRF_BLOCKED: ::ffff:0:7f00:1 is a blocked address
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0

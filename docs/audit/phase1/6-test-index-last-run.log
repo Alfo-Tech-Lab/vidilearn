@@ -1,0 +1,61 @@
+
+======================================================================
+🧪 VIDILEARN TEST SUITE
+======================================================================
+
+✅ Cache: Store and retrieve (51ms)
+✅ Monitor: Record and aggregate metrics (0ms)
+✅ DataSync: Add single document (5ms)
+✅ Cache: Deterministic keys (0ms)
+⚠️  SLOW QUERY DETECTED: "slow" took 1500.0ms
+✅ Monitor: Detect slow queries (1ms)
+   (Requires production DB, skipping detailed assertions)
+✅ Hybrid Search: FTS5 + ANN fusion (0ms)
+✅ DataSync: Bulk add with progress (3ms)
+✅ DataSync: Integrity verification (0ms)
+⏱️  Benchmarking: Cache: Hit latency (in-memory) (100 iterations)
+   avg: 50.3ms | min: 49ms | max: 52ms | p95: 51ms
+⏱️  Benchmarking: Search: Cold query (database) (50 iterations)
+   avg: 10.3ms | min: 10ms | max: 12ms | p95: 11ms
+⏱️  Benchmarking: Monitor: Record metric overhead (1000 iterations)
+   avg: 0.0ms | min: 0ms | max: 1ms | p95: 0ms
+🔥 Load Test: Cache: 100 concurrent cache hits (100 concurrent, 5000ms)
+   Total: 10000 | Success: 10000 | Errors: 0
+   Throughput: 1984 req/sec | Avg latency: 50.4ms | P99: 52.0ms
+🔥 Load Test: Monitor: 1000 concurrent metric records (1000 concurrent, 5000ms)
+   Total: 8247534 | Success: 8247534 | Errors: 0
+   Throughput: 1649507 req/sec | Avg latency: 0.6ms | P99: 1.0ms
+🔥 Load Test: DataSync: Concurrent document additions (10 concurrent, 3000ms)
+   Total: 8379 | Success: 8379 | Errors: 0
+   Throughput: 2793 req/sec | Avg latency: 3.6ms | P99: 11.0ms
+
+======================================================================
+📊 TEST SUMMARY
+======================================================================
+✅ Passed: 14
+❌ Failed: 0
+⏭️  Skipped: 0
+
+✅ ALL TESTS PASSED
+======================================================================
+
+
+📋 GROUND TRUTH VALIDATION
+
+Validating: Cache hit rate calculation
+✅ Cache hit rate: 49.0% (expected ~50%)
+
+Validating: Latency percentile calculation
+✅ Latency percentiles calculated correctly
+
+Validating: Slow query detection
+⚠️  SLOW QUERY DETECTED: "slow1" took 2000.0ms
+⚠️  SLOW QUERY DETECTED: "slow2" took 1500.0ms
+✅ Slow query detection: 2 slow queries detected
+
+Validating: Request coalescing (Single Flight Pattern)
+✅ 100 concurrent requests completed in 51ms
+   (Without coalescing: expected ~5000ms)
+
+✅ ALL GROUND TRUTH VALIDATIONS PASSED
+

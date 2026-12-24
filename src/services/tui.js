@@ -1,6 +1,6 @@
 import readline from 'readline';
 import chalk from 'chalk';
-import { dbService } from './db.js';
+import { dbService, DB_PATH } from './db.js';
 import { embeddingService } from './embedding.js';
 import { graphService } from './graph.js';
 import { summarizeService } from './summarize.js';
@@ -16,7 +16,7 @@ export const tuiService = {
     console.log(chalk.bold.green('=================================================='));
     console.log(chalk.bold.green('       VIDILEARN OFFLINE-FIRST AI KNOWLEDGE BRAIN'));
     console.log(chalk.bold.green('=================================================='));
-    console.log(`Loaded local memory path: ${chalk.cyan('~/.vidilearn/vidilearn.db')}\n`);
+    console.log(`Loaded local memory path: ${chalk.cyan(DB_PATH)}\n`);
 
     const showMenu = () => {
       console.log(chalk.bold('\nCommands menu:'));

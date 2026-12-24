@@ -1,0 +1,95 @@
+Local transcription requested for /tmp/vidilearn-tempfiles-oNAEBJ/clip.mp3.
+▶ EPUB
+  ✔ extracts text and leaves no temp files (676.722666ms)
+  ✖ refuses an entry that escapes the folder (5.491801ms)
+  ✖ refuses an absolute entry path (4.867542ms)
+  ✖ refuses a book whose declared size is over the limit (4.201317ms)
+✖ EPUB (693.016655ms)
+▶ audio
+  ✖ ffmpeg output goes to an OS temp folder that is removed, even on failure (45.830336ms)
+✖ audio (46.05224ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 852.133722
+
+✖ failing tests:
+
+test at tests/tempfiles.test.js:55:3
+✖ refuses an entry that escapes the folder (5.491801ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:59:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /unsafe path/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/tempfiles.test.js:64:3
+✖ refuses an absolute entry path (4.867542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unsafe path/. Input:
+  
+  "Error: Failed to parse EPUB: simple zip extraction failed. Make sure 'unzip' is installed. Error: Command failed: unzip -q /tmp/vidilearn-tempfiles-oNAEBJ/abs.epub -d /tmp/vidilearn-tempfiles-oNAEBJ/temp_epub_1798106760579"
+  
+      at async TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:68:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Failed to parse EPUB: simple zip extraction failed. Make sure 'unzip' is installed. Error: Command failed: unzip -q /tmp/vidilearn-tempfiles-oNAEBJ/abs.epub -d /tmp/vidilearn-tempfiles-oNAEBJ/temp_epub_1798106760579
+        at Object.parseEpubSimple (file://<repo>/src/services/ingestion.js:357:13)
+        at TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:68:43)
+        at async Test.run (node:internal/test_runner/test:1454:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7),
+    expected: /unsafe path/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/tempfiles.test.js:71:3
+✖ refuses a book whose declared size is over the limit (4.201317ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /too large/. Input:
+  
+  "Error: Failed to parse EPUB: simple zip extraction failed. Make sure 'unzip' is installed. Error: Command failed: unzip -q /tmp/vidilearn-tempfiles-oNAEBJ/bomb.epub -d /tmp/vidilearn-tempfiles-oNAEBJ/temp_epub_1798106760584"
+  
+      at async TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:75:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Failed to parse EPUB: simple zip extraction failed. Make sure 'unzip' is installed. Error: Command failed: unzip -q /tmp/vidilearn-tempfiles-oNAEBJ/bomb.epub -d /tmp/vidilearn-tempfiles-oNAEBJ/temp_epub_1798106760584
+        at Object.parseEpubSimple (file://<repo>/src/services/ingestion.js:357:13)
+        at TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:75:43)
+        at async Test.run (node:internal/test_runner/test:1454:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7),
+    expected: /too large/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/tempfiles.test.js:81:3
+✖ ffmpeg output goes to an OS temp folder that is removed, even on failure (45.830336ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^vidilearn-audio-/. Input:
+  
+  'vidilearn-tempfiles-oNAEBJ'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/tempfiles.test.js:94:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'vidilearn-tempfiles-oNAEBJ',
+    expected: /^vidilearn-audio-/,
+    operator: 'match',
+    diff: 'simple'
+  }

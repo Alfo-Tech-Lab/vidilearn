@@ -8,7 +8,7 @@ export const templatesService = {
     if (!type || !TYPES.includes(type.toLowerCase())) {
       throw new Error(`Unknown template type: ${type}. Choose from: ${TYPES.join(', ')}`);
     }
-    const root = path.join(process.cwd(), targetDir, `vidilearn_template_${type}`);
+    const root = path.resolve(targetDir, `vidilearn_template_${type}`);
     if (fs.existsSync(root)) {
       throw new Error(`Directory ${root} already exists.`);
     }

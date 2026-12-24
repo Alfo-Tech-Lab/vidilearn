@@ -1,0 +1,115 @@
+✖ tui prints the database path under VIDILEARN_HOME (499.909585ms)
+▶ evaluate
+  ✖ works from any folder with the default ground truth and honest metric names (526.770995ms)
+  ✖ --ground-truth with an ingested document scores it (1625.041119ms)
+  ✖ a missing --ground-truth file is a clear error (493.206467ms)
+✖ evaluate (2645.734357ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3248.936828
+
+✖ failing tests:
+
+test at tests/smallfixes.test.js:20:1
+✖ tui prints the database path under VIDILEARN_HOME (499.909585ms)
+  AssertionError [ERR_ASSERTION]: ==================================================
+         VIDILEARN OFFLINE-FIRST AI KNOWLEDGE BRAIN
+  ==================================================
+  Loaded local memory path: ~/.vidilearn/vidilearn.db
+  
+  
+  Commands menu:
+  1. list      - List all ingested documents
+  2. search    - Query memory (keyword + semantic)
+  3. ask       - Ask a question to your local brain
+  4. summary   - Generate summary of a 
+      at TestContext.<anonymous> (file://<repo>/tests/smallfixes.test.js:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/smallfixes.test.js:28:3
+✖ works from any folder with the default ground truth and honest metric names (526.770995ms)
+  AssertionError [ERR_ASSERTION]: 
+  - Evaluating retrieval metrics...
+  ✖ Ground truth dataset not found.
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/smallfixes.test.js:31:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/smallfixes.test.js:37:3
+✖ --ground-truth with an ingested document scores it (1625.041119ms)
+  AssertionError [ERR_ASSERTION]: 
+  error: unknown option '--ground-truth'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/smallfixes.test.js:46:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/smallfixes.test.js:52:3
+✖ a missing --ground-truth file is a clear error (493.206467ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Ground truth file not found: \/nonexistent\/gt\.json/. Input:
+  
+  "\nerror: unknown option '--ground-truth'\n"
+  
+      at TestContext.<anonymous> (file://<repo>/tests/smallfixes.test.js:56:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nerror: unknown option '--ground-truth'\n",
+    expected: /Ground truth file not found: \/nonexistent\/gt\.json/,
+    operator: 'match',
+    diff: 'simple'
+  }

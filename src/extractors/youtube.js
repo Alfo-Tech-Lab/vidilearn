@@ -1,11 +1,15 @@
 import { YoutubeTranscript } from 'youtube-transcript';
 import axios from 'axios';
+import { USER_AGENT } from '../services/useragent.js';
+import { assertYouTubeUrl } from '../services/youtubeurl.js';
 
 // yt-dlp-exec is optional at runtime: its postinstall binary download can fail silently (or be
 // blocked by npm's install-script policy). Load it lazily and fall back to YouTube oEmbed.
 let ytDlpPromise = null;
 async function getYtDlp() {
-  if (!ytDlpPromise) ytDlpPromise = import('yt-dlp-exec').then((m) => m.default || m);
+  if (!ytDlpPromise) {
+    ytDlpPromise = import('../services/deps.js').then(({ deps }) => deps.getYtDlp()).catch((err) => { ytDlpPromise = null; throw err; });
+  }
   return ytDlpPromise;
 }
 
@@ -14,6 +18,7 @@ async function getYtDlp() {
  */
 export const youtubeExtractor = {
   async extract(url, options = {}) {
+    url = assertYouTubeUrl(url);
     try {
       let metadata;
       try {
@@ -42,6 +47,7 @@ export const youtubeExtractor = {
   async getOEmbedMetadata(url, cause) {
     const res = await axios.get('https://www.youtube.com/oembed', {
       params: { url, format: 'json' },
+      headers: { 'User-Agent': USER_AGENT },
       timeout: 10000
     }).catch((err) => {
       throw new Error(`metadata unavailable (yt-dlp: ${cause?.message || 'n/a'}; oEmbed: ${err.message})`);
@@ -60,12 +66,11 @@ export const youtubeExtractor = {
   },
 
   async getMetadata(url) {
+    url = assertYouTubeUrl(url);
     const ytDlp = await getYtDlp();
     const data = await ytDlp(url, {
       dumpSingleJson: true,
-      noCheckCertificates: true,
-      noWarnings: true,
-      addHeader: ['referer:youtube.com', 'user-agent:googlebot']
+      noWarnings: true
     });
 
     return {
@@ -91,6 +96,7 @@ export const youtubeExtractor = {
   },
 
   async getTranscript(url, options = {}) {
+    url = assertYouTubeUrl(url);
     try {
       const segments = await YoutubeTranscript.fetchTranscript(url, {
         lang: options.lang || 'en'
@@ -113,18 +119,19 @@ export const youtubeExtractor = {
   },
 
   async getSubtitles(url) {
+    url = assertYouTubeUrl(url);
     // Returns subtitle info from metadata
     const metadata = await this.getMetadata(url);
     return metadata.subtitles;
   },
 
   async extractPlaylist(url) {
+    url = assertYouTubeUrl(url);
     try {
       const ytDlp = await getYtDlp();
       const data = await ytDlp(url, {
         dumpSingleJson: true,
         flatPlaylist: true,
-        noCheckCertificates: true,
         noWarnings: true
       });
 

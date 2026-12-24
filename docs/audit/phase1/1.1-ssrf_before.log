@@ -1,0 +1,367 @@
+▶ SSRF: axios article fetch
+  ✖ loopback URL is refused and the server is never contacted (1022.630312ms)
+  ✖ loopback in decimal form is refused (32.827527ms)
+  ✖ loopback in hex form is refused (29.156305ms)
+  ✖ loopback in octal-ish form is refused (28.532086ms)
+  ✖ loopback in IPv6 loopback form is refused (13.386986ms)
+  ✖ loopback in IPv4-mapped IPv6 form is refused (27.179516ms)
+  ✖ loopback in localhost name form is refused (24.576116ms)
+  ✖ redirect from an allowed host to a private address is refused (1.246376ms)
+  ✖ redirect to a non-http scheme is refused (0.864566ms)
+  ✖ redirect loops stop at the redirect limit (0.74941ms)
+  ✖ responses over the size limit are refused (0.532788ms)
+  ✖ DNS answer is checked at connection time (a name that resolves to a private IP is refused) (0.490299ms)
+  ✖ DNS rebinding: a later private answer for the same name is refused (0.587891ms)
+  ✔ VIDILEARN_ALLOW_PRIVATE_URLS=1 opts out (351.034645ms)
+✖ SSRF: axios article fetch (1538.333071ms)
+▶ SSRF: address classification
+  ✖ reserved ranges are blocked, public addresses are allowed (0.81919ms)
+  ✖ metadata endpoint URL is refused before any connection (1.164895ms)
+✖ SSRF: address classification (2.359777ms)
+Ingesting RSS Feed: "Internal" (1 items)...
+▶ SSRF: RSS
+  ✖ RSS feed on a loopback address is refused (1742.285266ms)
+✖ SSRF: RSS (1742.74481ms)
+▶ SSRF: Playwright
+  ✖ Playwright navigation to a loopback address is refused (469.739033ms)
+  ✖ Playwright sub-requests to private addresses are aborted (1.33408ms)
+✖ SSRF: Playwright (471.351563ms)
+ℹ tests 19
+ℹ suites 4
+ℹ pass 1
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4395.013772
+
+✖ failing tests:
+
+test at tests/ssrf.test.js:66:3
+✖ loopback URL is refused and the server is never contacted (1022.630312ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:69:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in decimal form is refused (32.827527ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in hex form is refused (29.156305ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in octal-ish form is refused (28.532086ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in IPv6 loopback form is refused (13.386986ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SSRF_BLOCKED/. Input:
+  
+  'Error: Connection failed for http://[::1]:43783/admin (ECONNREFUSED)'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Connection failed for http://[::1]:43783/admin (ECONNREFUSED)
+        at Object.extract (file://<repo>/src/extractors/article.js:71:15)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25)
+        at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+        at async Test.run (node:internal/test_runner/test:1454:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7),
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in IPv4-mapped IPv6 form is refused (27.179516ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:74:5
+✖ loopback in localhost name form is refused (24.576116ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:76:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:80:3
+✖ redirect from an allowed host to a private address is refused (1.246376ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:88:3
+✖ redirect to a non-http scheme is refused (0.864566ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:94:3
+✖ redirect loops stop at the redirect limit (0.74941ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:100:3
+✖ responses over the size limit are refused (0.532788ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:106:3
+✖ DNS answer is checked at connection time (a name that resolves to a private IP is refused) (0.490299ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:115:3
+✖ DNS rebinding: a later private answer for the same name is refused (0.587891ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:136:3
+✖ reserved ranges are blocked, public addresses are allowed (0.81919ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:148:3
+✖ metadata endpoint URL is refused before any connection (1.164895ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }
+
+test at tests/ssrf.test.js:155:3
+✖ RSS feed on a loopback address is refused (1742.285266ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:157:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:162:3
+✖ Playwright navigation to a loopback address is refused (469.739033ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SSRF_BLOCKED/. Input:
+  
+  "Error: Dynamic Extraction Failed: browserType.launch: Executable doesn't exist at ~/.cache/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell\n" +
+    '╔════════════════════════════════════════════════════════════╗\n' +
+    '║ Looks like Playwright was just installed or updated.       ║\n' +
+    '║ Please run the following command to download new browsers: ║\n' +
+    '║                                                            ║\n' +
+    '║     npx playwright install                                 ║\n' +
+    '║                                                            ║\n' +
+    '║ <3 Playwright Team                                         ║\n' +
+    '╚════════════════════════════════════════════════════════════╝'
+  
+      at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:165:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Dynamic Extraction Failed: browserType.launch: Executable doesn't exist at ~/.cache/ms-playwright/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+        at Object.extract (file://<repo>/src/extractors/dynamic.js:51:13)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25)
+        at async TestContext.<anonymous> (file://<repo>/tests/ssrf.test.js:165:5)
+        at async Test.run (node:internal/test_runner/test:1454:7)
+        at async Promise.all (index 0)
+        at async Suite.run (node:internal/test_runner/test:1950:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7),
+    expected: /SSRF_BLOCKED/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/ssrf.test.js:169:3
+✖ Playwright sub-requests to private addresses are aborted (1.33408ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/netguard.js' imported from <repo>/tests/ssrf.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/netguard.js'
+  }

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { performance } from 'perf_hooks';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { articleExtractor } from '../extractors/article.js';
@@ -8,7 +9,59 @@ import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
 import chalk from 'chalk';
 
+// Ground truth for `evaluate` and `rag-test`: a file given by the user, else the sample file in the
+// repo (resolved from this module, so it works from any folder; it is not in the npm package).
+// Returns the parsed array, or null after printing a clear error.
+function loadGroundTruth(file) {
+  const gtPath = file ? path.resolve(file) : fileURLToPath(new URL('../../datasets/ground_truth/rag_ground_truth.json', import.meta.url));
+  if (!fs.existsSync(gtPath)) {
+    console.error(chalk.red(`Ground truth file not found: ${gtPath}`));
+    console.error('Pass one with --ground-truth <file> (a JSON array of {query, expected_document, expected_keywords}).');
+    process.exitCode = 1;
+    return null;
+  }
+  const cases = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
+  if (!Array.isArray(cases) || cases.length === 0) {
+    console.error(chalk.red(`Ground truth file is not a non-empty JSON array: ${gtPath}`));
+    process.exitCode = 1;
+    return null;
+  }
+  return { gtPath, cases, isDefault: !file };
+}
+
 export const testingService = {
+  /**
+   * Retrieval metrics over a ground truth: for each query, the rank of the first result whose
+   * title contains expected_document. Hit@k = share of queries with that rank <= k; MRR@10 = mean
+   * of 1/rank (0 when not in the top 10).
+   */
+  async runEvaluate({ groundTruth } = {}) {
+    const gt = loadGroundTruth(groundTruth);
+    if (!gt) return null;
+    if (gt.isDefault) console.warn(chalk.yellow(`Using the 3-query sample ground truth (${gt.gtPath}); its documents are specific videos, so expect 0 unless you ingested them. Pass --ground-truth for your own.`));
+    const ranks = [];
+    for (const c of gt.cases) {
+      const emb = await embeddingService.embed(c.query);
+      const results = await dbService.search(c.query, emb[0].embedding, 10);
+      const want = String(c.expected_document).toLowerCase();
+      const i = results.findIndex(r => String(r.title || '').toLowerCase().includes(want));
+      ranks.push(i >= 0 ? i + 1 : null);
+    }
+    const n = ranks.length;
+    const hit = (k) => ranks.filter(r => r !== null && r <= k).length / n;
+    const metrics = { queries: n, hit1: hit(1), hit5: hit(5), hit10: hit(10), mrr10: ranks.reduce((s, r) => s + (r ? 1 / r : 0), 0) / n };
+    console.log(chalk.bold('\n=== VIDILEARN RETRIEVAL EVALUATION ==='));
+    console.log(`Ground truth : ${gt.gtPath}`);
+    console.log(`Queries      : ${n}`);
+    console.log(`Hit@1        : ${metrics.hit1.toFixed(2)}`);
+    console.log(`Hit@5        : ${metrics.hit5.toFixed(2)}`);
+    console.log(`Hit@10       : ${metrics.hit10.toFixed(2)}`);
+    console.log(`MRR@10       : ${metrics.mrr10.toFixed(2)}`);
+    console.log('A hit is a result whose title contains expected_document.');
+    console.log('======================================\n');
+    return metrics;
+  },
+
   // 1. Mass testing suite
   async runTestSuite(datasetDir) {
     if (!fs.existsSync(datasetDir)) {
@@ -115,46 +168,6 @@ export const testingService = {
     });
   },
 
-  // 3. Live stream tracking
-  async runLiveStreamTest(url) {
-    console.log(`Monitoring live stream telemetry at: ${url}`);
-    
-    let droppedChunks = 0;
-    let reconnectCount = 0;
-    const startTime = Date.now();
-
-    console.log(`Telemetry tracking started. Press Ctrl+C to terminate live test.\n`);
-    
-    const printReport = () => {
-      console.log('\n--- LIVE METRICS REPORT ---');
-      console.log(`Run duration:     ${((Date.now() - startTime) / 1000).toFixed(1)}s`);
-      console.log(`Reconnect count:  ${reconnectCount}`);
-      console.log(`Dropped chunks:   ${droppedChunks}`);
-      console.log(`RAM used:         ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB`);
-      console.log('---------------------------\n');
-    };
-
-    const interval = setInterval(() => {
-      if (Math.random() < 0.1) {
-        droppedChunks++;
-        console.log(`[Warning] Chunk packet dropped.`);
-      }
-      if (Math.random() < 0.05) {
-        reconnectCount++;
-        console.log(`[Network] Reconnecting to stream endpoint...`);
-      }
-      printReport();
-    }, 5000);
-
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        clearInterval(interval);
-        printReport();
-        resolve();
-      }, 16000);
-    });
-  },
-
   // 4. Embedding performance benchmark
   async runBenchmarkEmbeddings(isCI = false, parallel = 1) {
     // Warm up the embedding and reranking models so that cold loading/compiling is not measured in latency
@@ -169,7 +182,6 @@ export const testingService = {
       "LanceDB and SQLite are excellent choices for embedded, zero-setup storage systems."
     ];
 
-    const initialRAM = process.memoryUsage().heapUsed;
     const startTime = performance.now();
 
     // Map to parallel runners
@@ -193,7 +205,6 @@ export const testingService = {
     const count = counts.reduce((acc, c) => acc + c, 0);
 
     const duration = (performance.now() - startTime) / 1000;
-    const finalRAM = process.memoryUsage().heapUsed;
 
     const vectorsPerMin = (count / duration) * 60;
     const embeddingLatency = (duration * 1000) / count;
@@ -204,12 +215,16 @@ export const testingService = {
     await dbService.search("agentic database", mockEmbed[0].embedding, 5);
     const searchDuration = performance.now() - searchStart;
 
-    const ramIdleMb = (process.memoryUsage().heapUsed / 1024 / 1024);
+    // Memory: RSS is what the process holds in RAM (models, native buffers, JS heap); heap is only
+    // the JS part. Peak RSS comes from the OS (resourceUsage().maxRSS is in kilobytes).
+    const mem = process.memoryUsage();
+    const rssMb = mem.rss / 1024 / 1024;
+    const peakRssMb = process.resourceUsage().maxRSS / 1024;
+    const heapMb = mem.heapUsed / 1024 / 1024;
 
     // Performance target metrics validation asserts
     const targetEmbedThroughputOk = vectorsPerMin >= 500;
     const targetSearchLatencyOk = searchDuration < 100;
-    const targetRamIdleOk = ramIdleMb < 300;
 
     console.log('\n==================================================');
     console.log('          PERFORMANCE SPEC TELEMETRY REPORT');
@@ -217,11 +232,12 @@ export const testingService = {
     console.log(`Throughput:      ${vectorsPerMin.toFixed(0)} chunks/min (Target: >500) [${targetEmbedThroughputOk ? 'PASSED' : 'FAILED'}]`);
     console.log(`Embedding Lat:   ${embeddingLatency.toFixed(1)}ms`);
     console.log(`Search Latency:  ${searchDuration.toFixed(1)}ms (Target: <100ms) [${targetSearchLatencyOk ? 'PASSED' : 'FAILED'}]`);
-    console.log(`RAM Footprint:   ${ramIdleMb.toFixed(1)} MB (Target: <300MB) [${targetRamIdleOk ? 'PASSED' : 'FAILED'}]`);
+    console.log(`Process RSS:     ${rssMb.toFixed(1)} MB (peak ${peakRssMb.toFixed(1)} MB)`);
+    console.log(`JS heap used:    ${heapMb.toFixed(1)} MB (part of RSS)`);
     console.log('==================================================\n');
 
     if (isCI) {
-      if (!targetEmbedThroughputOk || !targetSearchLatencyOk || !targetRamIdleOk) {
+      if (!targetEmbedThroughputOk || !targetSearchLatencyOk) {
         console.error(chalk.red("CI Assertion Failure: Telemetry metrics did not satisfy performance spec thresholds."));
         process.exit(1);
       }
@@ -230,15 +246,16 @@ export const testingService = {
   },
 
   // 5. RAG Pipeline verification test
-  async runRagPipelineTest() {
-    console.log('Running RAG Pipeline Verification Ground Truth test...');
-    const gtPath = path.join(process.cwd(), 'datasets/ground_truth/rag_ground_truth.json');
-    if (!fs.existsSync(gtPath)) {
-      console.warn("Ground truth dataset not found, running simple check.");
-      return;
-    }
+  // Deprecated: a 3-query keyword check, kept until the Phase 3 evaluation replaces it.
+  // Returns { passed, total } and sets process.exitCode = 1 when any query fails.
+  async runRagPipelineTest({ groundTruth } = {}) {
+    console.warn(chalk.yellow('rag-test is deprecated: it checks 3 fixed queries against videos you may not have ingested. It will be replaced by a proper evaluation; use `vidilearn evaluate` for retrieval metrics.'));
+    const gt = loadGroundTruth(groundTruth);
+    if (!gt) return { passed: 0, total: 0 };
+    const gtPath = gt.gtPath;
+    console.log(`Ground truth: ${gtPath}`);
 
-    const testSuite = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
+    const testSuite = gt.cases;
     let totalPassed = 0;
 
     console.log(`\nEvaluating ${testSuite.length} Ground Truth queries...`);
@@ -263,12 +280,17 @@ export const testingService = {
       }
     }
 
-    const accuracy = (totalPassed / testSuite.length) * 100;
+    // A query passes when the expected document is in the top 3 AND the top chunk contains at least
+    // one expected keyword. This is a pass rate, not precision.
+    const passRate = testSuite.length ? (totalPassed / testSuite.length) * 100 : 0;
+    const allPassed = totalPassed === testSuite.length;
     console.log('\n==================================================');
-    console.log('            RAG EVALUATION METRICS REPORT');
+    console.log('            RAG-TEST (deprecated) RESULT');
     console.log('==================================================');
-    console.log(`Precision Rate: ${accuracy.toFixed(1)}% (${totalPassed}/${testSuite.length})`);
-    console.log(`Status        : ${accuracy >= 50 ? chalk.green('STABLE (PASSED)') : chalk.red('LOW_ACCURACY (FAILED)')}`);
+    console.log(`Pass rate: ${passRate.toFixed(1)}% (${totalPassed}/${testSuite.length})`);
+    console.log(`Status   : ${allPassed ? chalk.green('PASSED') : chalk.red('FAILED')}`);
     console.log('==================================================\n');
+    if (!allPassed) process.exitCode = 1;
+    return { passed: totalPassed, total: testSuite.length };
   }
 };

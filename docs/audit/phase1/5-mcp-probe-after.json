@@ -1,0 +1,186 @@
+{
+  "tools": [
+    {
+      "name": "search_memory",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Search query"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Number of results, 1 to 50 (default 5)"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "get_transcript",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "YouTube video URL"
+          },
+          "lang": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 16,
+            "description": "Language code (default: en)"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "summarize_document",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Document ID in database"
+          }
+        },
+        "required": [
+          "docId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "list_documents",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "retrieve_chunks",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Document ID in database"
+          }
+        },
+        "required": [
+          "docId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "trace_chunk",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "chunkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Chunk UUID or database row ID"
+          }
+        },
+        "required": [
+          "chunkId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "validate_retrieval",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": null
+    },
+    {
+      "name": "audit_vectors",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": null
+    }
+  ],
+  "calls": {
+    "search_memory": {
+      "ms": 447.4,
+      "isError": false,
+      "text": "{\n  \"results\": []\n}"
+    },
+    "get_transcript": {
+      "ms": 425.1,
+      "isError": false,
+      "text": "All right, so here we are, in front of the\nelephants the cool thing about these guys is that they\nhave really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to\nsay"
+    },
+    "summarize_document": {
+      "ms": 1.4,
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"INVALID_ARGUMENTS\",\n    \"message\": \"docId is required\"\n  }\n}"
+    },
+    "list_documents": {
+      "ms": 1.3,
+      "isError": false,
+      "text": "[]"
+    },
+    "retrieve_chunks": {
+      "ms": 1.1,
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"INVALID_ARGUMENTS\",\n    \"message\": \"docId is required\"\n  }\n}"
+    },
+    "trace_chunk": {
+      "ms": 1.4,
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"CHUNK_NOT_FOUND\",\n    \"message\": \"No chunk found matching ID or UUID: 1\"\n  }\n}"
+    },
+    "validate_retrieval": {
+      "ms": 2.7,
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"INVALID_ARGUMENTS\",\n    \"message\": \"query is not a known argument (expected: none)\"\n  }\n}"
+    },
+    "audit_vectors": {
+      "ms": 1.9,
+      "isError": false,
+      "text": "{\n  \"totalScanned\": 0,\n  \"duplicates\": 0,\n  \"invalidDocumentMetadata\": 0,\n  \"invalidChunkMetadata\": 0,\n  \"orphanChunks\": 0,\n  \"metadataCorruptionCount\": 0\n}"
+    },
+    "search_memory_invalid_{\"query\":123,\"limit\":\"x\"}": {
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"INVALID_ARGUMENTS\",\n    \"message\": \"query must be a string\"\n  }\n}"
+    },
+    "search_memory_invalid_{\"query\":\"x\",\"limit\":100000}": {
+      "isError": true,
+      "text": "{\n  \"error\": {\n    \"code\": \"INVALID_ARGUMENTS\",\n    \"message\": \"limit must be an integer from 1 to 50\"\n  }\n}"
+    }
+  }
+}

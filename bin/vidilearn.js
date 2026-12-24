@@ -30,6 +30,7 @@ import { tuiService } from '../src/services/tui.js';
 import { fusionService } from '../src/services/fusion.js';
 import { liveService } from '../src/services/live.js';
 import { testingService } from '../src/services/testing.js';
+import { resolveOutputFile, writeOutputFile } from '../src/services/output.js';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -49,11 +50,27 @@ program
   .option('--json', 'Output all results as raw JSON, silencing user-facing spinners')
   .option('--ci', 'Non-interactive automated execution mode');
 
+// Deprecated in 3.1.0, removed in 4.0. They keep working; each run prints one warning on stderr.
+// See docs/audit/phase1/BROKEN-COMMANDS.md for why.
+const DEPRECATED = {
+  watch: 'for a channel URL it lists the channel tabs, not its videos, so it usually ingests nothing',
+  dataset: 'for a channel URL it lists the channel tabs, not its videos, so it usually exports 0 records',
+  live: 'it replays a finished video\'s captions; it does not follow live streams',
+  'test-suite': 'use npm test and the upcoming evaluation instead',
+  stress: 'it only chunks a fixed string; it does not exercise embedding or the database',
+};
+program.hook('preAction', (_root, cmd) => {
+  const why = DEPRECATED[cmd.name()];
+  if (why) process.stderr.write(`Warning: \`vidilearn ${cmd.name()}\` is deprecated and will be removed in 4.0: ${why}.\n`);
+});
+
 // Helper for running extractors with a spinner
 async function runTask(name, url, taskFn, options = {}) {
   const isSilent = program.opts().json || program.opts().ci;
   const spinner = isSilent ? null : ora(`${name}: ${chalk.blue(url)}`).start();
   try {
+    // Check an explicit --output before fetching anything, so a refused path fails fast.
+    if (options.save && options.output) resolveOutputFile(options.output, null, { force: options.force });
     const result = await taskFn(url);
     if (spinner) {
       spinner.succeed(`${name} Complete: ${chalk.green(result.title || 'Success')}`);
@@ -64,7 +81,7 @@ async function runTask(name, url, taskFn, options = {}) {
     }
 
     if (options.save) {
-      const filePath = await storageService.save(result, options.format || 'json');
+      const filePath = await storageService.save(result, options.format || 'json', './output', { output: options.output, force: options.force });
       if (!isSilent) {
         console.log(`${chalk.dim('Saved to:')} ${chalk.cyan(filePath)}`);
       }
@@ -264,7 +281,8 @@ program
   .command('graph')
   .description('Generate auto knowledge graph from local memory')
   .option('-f, --format <type>', 'Output format (mermaid, json, obsidian)', 'mermaid')
-  .option('-o, --output <path>', 'Output file path')
+  .option('-o, --output <path>', 'Output file (mermaid, json) or folder (obsidian; default ./vidilearn_obsidian_vault)')
+  .option('--force', 'Overwrite an existing output file, or write into a non-empty folder')
   .option('--ollama', 'Use local Ollama for advanced entity extraction')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
   .action(async (options) => {
@@ -279,7 +297,7 @@ program
       if (options.format === 'mermaid') {
         outputContent = graphService.toMermaid(graph);
       } else if (options.format === 'obsidian') {
-        const vaultPath = graphService.toObsidian(graph);
+        const vaultPath = graphService.toObsidian(graph, { output: options.output, force: options.force });
         spinner.succeed(`Obsidian vault folder created at: ${chalk.cyan(vaultPath)}`);
         return;
       } else {
@@ -287,8 +305,8 @@ program
       }
 
       if (options.output) {
-        fs.writeFileSync(options.output, outputContent);
-        spinner.succeed(`Graph saved to ${chalk.cyan(options.output)}`);
+        const file = writeOutputFile(resolveOutputFile(options.output, null, { force: options.force }), outputContent, { force: options.force });
+        spinner.succeed(`Graph saved to ${chalk.cyan(file)}`);
       } else {
         spinner.succeed('Graph generated.');
         console.log('\n' + outputContent);
@@ -308,6 +326,8 @@ program
   .option('-p, --provider <type>', 'Embedding provider', 'transformers')
   .option('--ollama', 'Generate summaries and synthesize final report via local Ollama')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
+  .option('-o, --output <dir>', 'Output folder (default: ./research_<timestamp>_<query>)')
+  .option('--force', 'Write into the output folder even if it is not empty')
   .action(async (query, options) => {
     const spinner = ora(`Researching "${query}"...`).start();
     try {
@@ -315,7 +335,9 @@ program
         limit: parseInt(options.limit),
         provider: options.provider,
         useOllama: options.ollama,
-        ollamaModel: options.model
+        ollamaModel: options.model,
+        output: options.output,
+        force: options.force
       });
       spinner.succeed(`Deep Research Complete!`);
       console.log(`\nReport and details saved to: ${chalk.cyan(reportDir)}`);
@@ -329,7 +351,7 @@ program
 // 6. Watch command (Autonomous Channel Watcher)
 program
   .command('watch')
-  .description('Monitor a channel for new video uploads and auto-ingest them')
+  .description('[deprecated] Monitor a channel for new video uploads and auto-ingest them')
   .argument('<channelUrl>', 'YouTube channel URL')
   .option('-l, --limit <n>', 'Check depth limit of recent uploads', '5')
   .option('-p, --provider <type>', 'Embedding provider', 'transformers')
@@ -361,11 +383,12 @@ program
   .command('template')
   .description('Bootstrap a new AI template directory (rag, podcast, youtube-course, newsletter)')
   .argument('<type>', 'Template type: rag, podcast, youtube-course, newsletter')
-  .option('-d, --dir <path>', 'Destination directory path', '.')
+  .option('-d, --dir <path>', 'Destination folder (the template is created inside it)', '.')
+  .option('-o, --output <path>', 'Same as --dir')
   .action(async (type, options) => {
     const spinner = ora(`Bootstrapping ${type} template...`).start();
     try {
-      const templatePath = templatesService.createTemplate(type, options.dir);
+      const templatePath = templatesService.createTemplate(type, options.output || options.dir);
       spinner.succeed(`Template bootstrapped successfully!`);
       console.log(`Created at: ${chalk.cyan(templatePath)}`);
     } catch (err) {
@@ -489,6 +512,8 @@ program
   .argument('<target>', 'YouTube URL, website URL, or local file path')
   .option('--ollama', 'Use local Ollama instance')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
+  .option('-o, --output <dir>', 'Output folder (default: ./study_<timestamp>_<title>)')
+  .option('--force', 'Write into the output folder even if it is not empty')
   .action(async (target, options) => {
     const spinner = ora('Retrieving resource content...').start();
     try {
@@ -509,7 +534,9 @@ program
       spinner.text = 'Generating study materials...';
       const outputFolder = await studyService.generateStudyMaterials(text, title, {
         useOllama: options.ollama,
-        ollamaModel: options.model
+        ollamaModel: options.model,
+        output: options.output,
+        force: options.force
       });
 
       spinner.succeed(`Study materials generated successfully!`);
@@ -525,16 +552,18 @@ program
 // 11. Dataset command (Channel -> Dataset Export)
 program
   .command('dataset')
-  .description('Compile recent channel transcripts and topics into fine-tuning ready JSON dataset')
+  .description('[deprecated] Compile recent channel transcripts and topics into fine-tuning ready JSON dataset')
   .argument('<channelUrl>', 'YouTube channel URL')
   .option('-l, --limit <number>', 'Number of uploads to scrape', '5')
-  .option('-o, --output <file>', 'JSON output file path')
+  .option('-o, --output <file>', 'JSON output file (default: ./dataset_<timestamp>_channel.json)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (channelUrl, options) => {
     const spinner = ora('Compiling channel dataset...').start();
     try {
       const result = await datasetService.exportDataset(channelUrl, {
         limit: parseInt(options.limit),
-        output: options.output
+        output: options.output,
+        force: options.force
       });
       spinner.succeed(`Dataset exported successfully!`);
       console.log(`Saved ${result.count} video records to: ${chalk.cyan(result.outputFile)}`);
@@ -556,16 +585,18 @@ program
 // 13. Fuse command (Multi-source knowledge fusion)
 program
   .command('fuse')
-  .description('Retrieve relevant memory context from multiple source files and compile a fused consensus markdown report')
+  .description('Collect the passages most relevant to a topic from your memory into one markdown report (quoted extracts; an LLM synthesis with --ollama)')
   .argument('<topic>', 'Search topic to fuse')
-  .option('-o, --output <file>', 'Output file path')
-  .option('--ollama', 'Use local Ollama to write consensus and contradictions section')
+  .option('-o, --output <file>', 'Output file (default: ./fusion_<topic>.md)')
+  .option('--force', 'Overwrite the output file if it exists')
+  .option('--ollama', 'Ask a local Ollama model to write a synthesis (labelled as LLM-written)')
   .option('--model <name>', 'Ollama model to use', 'qwen2.5')
   .action(async (topic, options) => {
     const spinner = ora(`Fusing resources for "${topic}"...`).start();
     try {
       const reportFile = await fusionService.fuseKnowledge(topic, {
         output: options.output,
+        force: options.force,
         useOllama: options.ollama,
         ollamaModel: options.model
       });
@@ -580,7 +611,7 @@ program
 // 14. Live command (Real-time stream mode)
 program
   .command('live')
-  .description('Simulate real-time subtitle scraping and rolling intelligence summaries for a live video url')
+  .description('[deprecated] Simulate real-time subtitle scraping and rolling intelligence summaries for a live video url')
   .argument('<url>', 'YouTube stream/video URL')
   .action(async (url) => {
     await liveService.runLiveStream(url);
@@ -589,7 +620,7 @@ program
 // 15. Mass testing test-suite
 program
   .command('test-suite')
-  .description('Execute mass automated test validation suite over a directory of JSON cases')
+  .description('[deprecated] Execute mass automated test validation suite over a directory of JSON cases')
   .argument('<datasetDir>', 'Directory path containing test cases JSON')
   .action(async (datasetDir) => {
     const spinner = ora('Executing mass test-suite...').start();
@@ -605,7 +636,7 @@ program
 // 16. Stress test memory leak profile
 program
   .command('stress')
-  .description('Profile RAM memory leaks running constant chunk ingestion and tokenizer parsing loops')
+  .description('[deprecated] Profile RAM memory leaks running constant chunk ingestion and tokenizer parsing loops')
   .option('--hours <n>', 'Duration threshold to run the stress test', '1')
   .action(async (options) => {
     const spinner = ora('Initializing memory profile test...').start();
@@ -616,15 +647,6 @@ program
       console.error(chalk.red(`Stress test aborted: ${err.message}`));
       process.exitCode = 1;
     }
-  });
-
-// 17. Live stream telemetry tracker
-program
-  .command('live-test')
-  .description('Monitor live stream buffer delays, packet loss, lag and connection drops')
-  .argument('<url>', 'YouTube Live stream endpoint')
-  .action(async (url) => {
-    await testingService.runLiveStreamTest(url);
   });
 
 // 18. Embedding model speed and retrieval benchmark
@@ -642,9 +664,10 @@ program
 // 19. RAG verify pipeline accuracy
 program
   .command('rag-test')
-  .description('Perform end-to-end local RAG validation measuring hit rates and retrieval accuracy')
-  .action(async () => {
-    await testingService.runRagPipelineTest();
+  .description('[deprecated] Check 3 fixed queries for an expected document and keywords; prints a pass rate')
+  .option('--ground-truth <file>', 'JSON file of {query, expected_document, expected_keywords}')
+  .action(async (options) => {
+    await testingService.runRagPipelineTest({ groundTruth: options.groundTruth });
   });
 
 import os from 'os';
@@ -680,6 +703,23 @@ program
   .description('Check embeddings consistency, database health, corrupted chunks, and system diagnostics')
   .action(async () => {
     const spinner = ora('Running Vidilearn Doctor diagnostics...').start();
+    // Dependencies first: if a required one is missing, report it with the fix and stop before
+    // touching the database (which would only fail with the same cause).
+    const { deps } = await import('../src/services/deps.js');
+    const depResults = await deps.checkAll();
+    spinner.stop();
+    console.log(chalk.bold('\n=== DEPENDENCIES ==='));
+    for (const d of depResults) {
+      const mark = d.ok ? chalk.green('OK') : (d.required ? chalk.red('MISSING') : chalk.yellow('MISSING'));
+      console.log(`[${d.name}] : ${d.ok ? mark + ' ' + d.detail : d.detail.replace(/^MISSING/, mark)}`);
+      if (!d.ok && d.fix) console.log(chalk.dim(d.fix.split('\n').map(l => '    ' + l).join('\n')));
+    }
+    if (depResults.some(d => d.required && !d.ok)) {
+      console.log(chalk.red('\nA required dependency is missing; database checks skipped.\n'));
+      process.exitCode = 1;
+      return;
+    }
+    spinner.start('Checking database...');
     try {
       const health = dbService.getDbHealthStatus();
       
@@ -746,7 +786,9 @@ program
     console.log(`[Duplicate Chunks]     : ${duplicates === 0 ? chalk.green('0') : chalk.red(duplicates)}`);
     console.log(`[NaN Vectors Found]    : ${nanVectors === 0 ? chalk.green('0') : chalk.red(nanVectors)}`);
     console.log(`[Zero Vectors Found]   : ${zeroVectors === 0 ? chalk.green('0') : chalk.red(zeroVectors)}`);
-    console.log(`[Metadata Corruption]  : ${chalk.green('0 issues')}`);
+    const integrity = dbService.getMetadataIntegrity();
+    const issues = integrity.metadataCorruptionCount;
+    console.log(`[Metadata Corruption]  : ${issues === 0 ? chalk.green('0 issues') : chalk.red(`${issues} issues`)} (invalid JSON: ${integrity.invalidDocumentMetadata} documents, ${integrity.invalidChunkMetadata} chunks; orphan chunks: ${integrity.orphanChunks})`);
     console.log('=======================================\n');
   });
 
@@ -821,67 +863,13 @@ program
 
 program
   .command('evaluate')
-  .description('Run evaluation of retrieval precision, recall, false positive rates, and cross-domain leakage metrics')
-  .action(async () => {
-    const spinner = ora('Evaluating retrieval metrics...').start();
+  .description('Retrieval metrics (Hit@1/5/10, MRR@10) over a ground-truth file of queries and expected documents')
+  .option('--ground-truth <file>', 'JSON file of {query, expected_document}; default: the 3-query sample in the repo')
+  .action(async (options) => {
     try {
-      const gtPath = path.join(process.cwd(), 'datasets/ground_truth/rag_ground_truth.json');
-      if (!fs.existsSync(gtPath)) {
-        spinner.fail('Ground truth dataset not found.');
-        process.exitCode = 1;
-        return;
-      }
-      
-      const testSuite = JSON.parse(fs.readFileSync(gtPath, 'utf8'));
-      let top5Hits = 0;
-      let top10Hits = 0;
-      let falsePositives = 0;
-      let leakageHits = 0;
-
-      for (let testCase of testSuite) {
-        const queryEmbedArr = await embeddingService.embed(testCase.query);
-        const results = await dbService.search(testCase.query, queryEmbedArr[0].embedding, 10);
-        
-        // Precision@5 Check
-        const top5 = results.slice(0, 5);
-        if (top5.some(r => r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()))) {
-          top5Hits++;
-        }
-
-        // Recall@10 Check
-        if (results.some(r => r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()))) {
-          top10Hits++;
-        }
-
-        // False Positive check: irrelevant results with score above 0.15 threshold
-        results.forEach(r => {
-          if (!r.title.toLowerCase().includes(testCase.expected_document.toLowerCase()) && r.score > 0.15) {
-            falsePositives++;
-          }
-        });
-
-        // Cross-domain leakage: query from domain gets different domain document
-        const firstHit = results[0];
-        if (firstHit && !firstHit.title.toLowerCase().includes(testCase.expected_document.toLowerCase())) {
-          leakageHits++;
-        }
-      }
-
-      const precisionAt5 = (top5Hits / testSuite.length);
-      const recallAt10 = (top10Hits / testSuite.length);
-      const fpr = falsePositives / (testSuite.length * 10);
-      const leakage = (leakageHits / testSuite.length) * 100;
-
-      spinner.succeed('Evaluation complete.');
-
-      console.log(chalk.bold('\n=== VIDILEARN RETRIEVAL PRECISION METRICS ==='));
-      console.log(`Precision@5          : ${precisionAt5.toFixed(2)}`);
-      console.log(`Recall@10            : ${recallAt10.toFixed(2)}`);
-      console.log(`False Positive Rate  : ${fpr.toFixed(2)}`);
-      console.log(`Cross-Domain Leakage : ${leakage.toFixed(0)}%`);
-      console.log('=============================================\n');
+      await testingService.runEvaluate({ groundTruth: options.groundTruth });
     } catch (e) {
-      spinner.fail(`Evaluation failed: ${e.message}`);
+      console.error(chalk.red(`Evaluation failed: ${e.message}`));
       process.exitCode = 1;
     }
   });
@@ -953,6 +941,8 @@ program
   .option('--lang <code>', 'Subtitle language code (e.g., en, es)', 'en')
   .option('--list-langs', 'List available subtitle languages')
   .option('--embed', 'Generate local embeddings for the content')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     const type = detectionService.detect(url);
     if (type === 'youtube' && options.listLangs) {
@@ -961,8 +951,10 @@ program
     }
     const extractor = type === 'youtube' ? youtubeExtractor : articleExtractor;
     let result = await runTask('Full Extract', url, (u) => extractor.extract(u, { stream: options.stream, lang: options.lang }), {
-      save: options.save, 
-      format: options.format 
+      save: options.save,
+      format: options.format,
+      output: options.output,
+      force: options.force
     });
 
     if (options.embed) {
@@ -985,6 +977,8 @@ program
   .option('-p, --print', 'Print to terminal')
   .option('--stream', 'Stream transcript to stdout')
   .option('--lang <code>', 'Subtitle language code (e.g., en, es)', 'en')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     if (!detectionService.isYouTube(url)) {
       console.error(chalk.red('Error: This command only supports YouTube URLs.'));
@@ -993,7 +987,9 @@ program
     await runTask('Transcript', url, (u) => youtubeExtractor.getTranscript(u, { stream: options.stream, lang: options.lang }).then(t => { if (!t) throw new Error('No transcript available for this video'); return { title: 'Transcript', transcript: t }; }), {
       save: !options.print && !options.stream,
       print: options.print,
-      format: 'txt'
+      format: 'txt',
+      output: options.output,
+      force: options.force
     });
   });
 
@@ -1002,10 +998,14 @@ program
   .description('Extract clean article content')
   .argument('<url>', 'Webpage URL')
   .option('-f, --format <type>', 'Export format (json, md, txt)', 'md')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     await runTask('Article Extract', url, (u) => articleExtractor.extract(u), {
       save: true,
-      format: options.format
+      format: options.format,
+      output: options.output,
+      force: options.force
     });
   });
 
@@ -1013,13 +1013,15 @@ program
   .command('metadata')
   .description('Extract metadata only')
   .argument('<url>', 'URL to extract')
-  .action(async (url) => {
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
+  .action(async (url, options) => {
     const type = detectionService.detect(url);
     const task = type === 'youtube' 
       ? (u) => youtubeExtractor.getMetadata(u)
       : (u) => articleExtractor.extract(u).then(r => { delete r.articleContent; return r; });
     
-    await runTask('Metadata', url, task, { save: true, format: 'json' });
+    await runTask('Metadata', url, task, { save: true, format: 'json', output: options.output, force: options.force });
   });
 
 program
@@ -1027,6 +1029,8 @@ program
   .description('Extract YouTube subtitles metadata')
   .argument('<url>', 'YouTube URL')
   .option('--list-langs', 'List available subtitle languages')
+  .option('-o, --output <file>', 'Output file (default: ./output/<date>/<title>/...)')
+  .option('--force', 'Overwrite the output file if it exists')
   .action(async (url, options) => {
     if (!detectionService.isYouTube(url)) {
       console.error(chalk.red('Error: This command only supports YouTube URLs.'));
@@ -1038,7 +1042,9 @@ program
     }
     await runTask('Subtitles', url, (u) => youtubeExtractor.getSubtitles(u).then(s => ({ title: 'Subtitles', data: s })), {
       save: true,
-      format: 'json'
+      format: 'json',
+      output: options.output,
+      force: options.force
     });
   });
 
@@ -1049,4 +1055,12 @@ program
     await startMcpServer();
   });
 
-program.parse();
+// One place for errors no command handled itself: print the message (with its fix, for a missing
+// dependency) and exit 1, instead of a Node stack trace. --debug keeps the stack.
+function reportFatal(err) {
+  if (process.argv.includes('--debug')) console.error(err);
+  else console.error(chalk.red(`Error: ${err?.message || err}`));
+  process.exitCode = 1;
+}
+process.on('unhandledRejection', reportFatal);
+program.parseAsync().catch(reportFatal);

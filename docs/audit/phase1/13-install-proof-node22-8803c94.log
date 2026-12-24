@@ -1,0 +1,12 @@
+node v22.24.0 | npm 10.9.9 | commit 8803c94
+A: npm ci	0
+A: ingest	0
+A: search (top results include rrf.md)	0
+A: full test suite	0
+B: npm init	0
+B: npm install <tgz>	0
+B: ingest	0
+B: search (top results include rrf.md)	0
+C: npm install -g --allow-scripts=better-sqlite3 <tgz>	0
+C: ingest	0
+C: search (top results include rrf.md)	0

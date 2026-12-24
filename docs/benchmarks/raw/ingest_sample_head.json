@@ -1,0 +1,1658 @@
+{
+ "docs": 50,
+ "chunks": 236,
+ "rows": [
+  {
+   "url": "beir:102662",
+   "chunk_index": 0,
+   "text": "A rapid method for extraction of cotton (Gossypium spp.) genomic DNA suitable for RFLP or PCR analysis Extraction of high-quality genomic DNA fromGossypium (cotton) species is difficult due to high levels of polysaccharide, oxidizable quinones, and other interfering substances. We describe a procedure that consistently permits isolation of cotton genomic DNA of satisfactory size and quality for RFLP and PCR analysis, as well as for most routine cloning applications.",
+   "hash": "193fe8a1567f87cc999f85fe1dbb109ab92acdc5c02c27dc18f80c3a158db5ec",
+   "vector_sha256": "6d152a4288d007a57fd9a519466c3e68b28a62c28c67fdbcbda4bdcef2483d95"
+  },
+  {
+   "url": "beir:102662",
+   "chunk_index": 1,
+   "text": "actory size and quality for RFLP and PCR analysis, as well as for most routine cloning applications. Several antioxidants, phenol-binding reagents, and phenol oxidase inhibitors are used throughout the procedure, and most polysaccharides are eliminated early in the procedure by isolation of nuclei.",
+   "hash": "9b37925c12652d176c3bb9b7bcda684f0e8cfee668486932ac4ffcc04b703ba5",
+   "vector_sha256": "8c6ba66938ec4f0a4a77769d83b29dbbaa20584e0b71842d1cb802aba7498d00"
+  },
+  {
+   "url": "beir:103007",
+   "chunk_index": 0,
+   "text": "Cross sectional stature and weight reference curves for the UK, 1990. The current reference curves of stature and weight for the UK were first published in 1966 and have been used ever since despite increasing concern that they may not adequately describe the growth of present day British children. Using current data from seven sources new reference curves have been estimated from birth to 20 years for children in 1990. The great majority of the data are nationally representative.",
+   "hash": "5fe799661b28d4776c25c2af5bacdf0cf344aaf03c1ef509bdc597bc36e7651e",
+   "vector_sha256": "75e140d12438f7bf1d20bfeeffe9ea4268cf9cfa2b808d29f396ab2565d57a29"
+  },
+  {
+   "url": "beir:103007",
+   "chunk_index": 1,
+   "text": "irth to 20 years for children in 1990. The great majority of the data are nationally representative. The analysis used Cole's LMS method and has produced efficient estimates of the conventional centiles and gives a good fit to the data. These curves differ from the currently used curves at key ages for both stature and weight.",
+   "hash": "df04b2381faeaa15b8247edb262ace59354ca185a70242663c985ebfa2a9bdc6",
+   "vector_sha256": "bc8648c09e7c261d0b5c65a3db396ced5e25ffa33bdbc14af77d474168450f11"
+  },
+  {
+   "url": "beir:103007",
+   "chunk_index": 2,
+   "text": "he data. These curves differ from the currently used curves at key ages for both stature and weight. In view of the concerns expressed about the current curves and the differences between them and the new curves, it is proposed that the curves presented here should be adopted as the new UK reference curves.",
+   "hash": "bfe209a88c60bde77efb29e9e5ab5d15b1ec62d9233f47fb38d76cd64e91f425",
+   "vector_sha256": "b766408c081c11a527c88d2891b1d915a1e56b6c12f5c740d7ee1f986f76e460"
+  },
+  {
+   "url": "beir:104130",
+   "chunk_index": 0,
+   "text": "The suture provides a niche for mesenchymal stem cells of craniofacial bones Bone tissue undergoes constant turnover supported by stem cells. Recent studies showed that perivascular mesenchymal stem cells (MSCs) contribute to the turnover of long bones. Craniofacial bones are flat bones derived from a different embryonic origin than the long bones. The identity and regulating niche for craniofacial-bone MSCs remain unknown.",
+   "hash": "e6c6d08d94b92db5779a2ce990e67bb4d801e277a1a0f97074b61e1bcda59574",
+   "vector_sha256": "d737825c2cc2b235a3b93390892ee57c2ecc8951d8512aa589e9a5b48eb426ee"
+  },
+  {
+   "url": "beir:104130",
+   "chunk_index": 1,
+   "text": "in than the long bones. The identity and regulating niche for craniofacial-bone MSCs remain unknown. Here, we identify Gli1+ cells within the suture mesenchyme as the main MSC population for craniofacial bones. They are not associated with vasculature, give rise to all craniofacial bones in the adult and are activated during injury repair. Gli1+ cells are typical MSCs in vitro.",
+   "hash": "824606c462e562edde7147830c0c7f11ac0643283da9b21d91349b10240f42a6",
+   "vector_sha256": "f428dd3b7d380571d690a84bc81af37569e207e6536d4f563e87be956eab3865"
+  },
+  {
+   "url": "beir:104130",
+   "chunk_index": 2,
+   "text": "al bones in the adult and are activated during injury repair. Gli1+ cells are typical MSCs in vitro. Ablation of Gli1+ cells leads to craniosynostosis and arrest of skull growth, indicating that these cells are an indispensable stem cell population. Twist1(+/-) mice with craniosynostosis show reduced Gli1+ MSCs in sutures, suggesting that craniosynostosis may result from diminished suture stem cells.",
+   "hash": "ab82be4292a9c8760f7bdaea0eb383311f946ca0b68e77b80911b5d2060e6c6f",
+   "vector_sha256": "d84a774e6354e267db27a218bcdcf0b2858087b6c661eefd8cdca1d758b2f713"
+  },
+  {
+   "url": "beir:104130",
+   "chunk_index": 3,
+   "text": "li1+ MSCs in sutures, suggesting that craniosynostosis may result from diminished suture stem cells. Our study indicates that craniofacial sutures provide a unique niche for MSCs for craniofacial bone homeostasis and repair.",
+   "hash": "ebcf5e19b8b37d9f4450e5cc3bfc21a4462b518bcf6815edd685348adc14a320",
+   "vector_sha256": "06d36d03c95f7b42f75966e71f85b85d81925fa06c6c55c835be56709ea9d711"
+  },
+  {
+   "url": "beir:106301",
+   "chunk_index": 0,
+   "text": "Cardiac neural crest cells contribute to the dormant multipotent stem cell in the mammalian heart Arodent cardiac side population cell fraction formed clonal spheroids in serum-free medium, which expressed nestin, Musashi-1, and multi-drug resistance transporter gene 1, markers of undifferentiated neural precursor cells. These markers were lost following differentiation, and were replaced by the expression of neuron-, glial-, smooth muscle cell–, or cardiomyocyte-specific proteins.",
+   "hash": "9289284eed871249d7961393287b6225da914640f53487cf7a93a01f72feadce",
+   "vector_sha256": "1366b1f92f04eeeaa1c5b9f2cef6211c72a0081311e19dea6e23c7f13714eaac"
+  },
+  {
+   "url": "beir:106301",
+   "chunk_index": 1,
+   "text": "laced by the expression of neuron-, glial-, smooth muscle cell–, or cardiomyocyte-specific proteins. Cardiosphere-derived cells transplanted into chick embryos migrated to the truncus arteriosus and cardiac outflow tract and contributed to dorsal root ganglia, spinal nerves, and aortic smooth muscle cells. Lineage studies using double transgenic mice encoding protein 0–Cre/Floxed-EGFP revealed undifferentiated and differentiated neural crest-derived cells in the fetal myocardium.",
+   "hash": "db16f2e9256bf47ae9dda1f78705a1ebff93e71626a8e827ca5ae0ac4d4f7d8c",
+   "vector_sha256": "b5073f8bb50fdf016404dffe7fc5632ee79ef41a23683baad39636b2b47528f9"
+  },
+  {
+   "url": "beir:106301",
+   "chunk_index": 2,
+   "text": "GFP revealed undifferentiated and differentiated neural crest-derived cells in the fetal myocardium. Undifferentiated cells expressed GATA-binding protein 4 and nestin, but not actinin, whereas the differentiated cells were identified as cardiomyocytes.",
+   "hash": "5ebfc317e32738b74f966e2c62d355007a962a628ea587b32295ad349af47cdd",
+   "vector_sha256": "0e6ef53b6f6276b438ec837d485f301e3ef7d02c6c100bd438db13db59b3817d"
+  },
+  {
+   "url": "beir:106301",
+   "chunk_index": 3,
+   "text": "n 4 and nestin, but not actinin, whereas the differentiated cells were identified as cardiomyocytes. These results suggest that cardiac neural crest-derived cells migrate into the heart, remain there as dormant multipotent stem cells—and under the right conditions—differentiate into cardiomyocytes and typical neural crest-derived cells, including neurons, glia, and smooth muscle.",
+   "hash": "fbefe6bb8c833174432ab4572da75801b95630fb7a3b773dc20814cffc8a34e2",
+   "vector_sha256": "ba3ab7c867b5c54ffab8046ada811d40588cc1ac3cc4981f58392c2d5512df20"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 0,
+   "text": "The mammalian target of rapamycin signaling pathway mediates epileptogenesis in a model of temporal lobe epilepsy. Understanding molecular mechanisms mediating epileptogenesis is critical for developing more effective therapies for epilepsy. We recently found that the mammalian target of rapamycin (mTOR) signaling pathway is involved in epileptogenesis, and mTOR inhibitors prevent epilepsy in a mouse model of tuberous sclerosis complex.",
+   "hash": "56b9e99edab6e3183a0518fa7943eae7f393bf6e009ca50be3034c2019af0087",
+   "vector_sha256": "04903e42b02e760aef1dc328eac99f785c0a7b96e65a19b9a35ab2d216bab8cf"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 1,
+   "text": "pileptogenesis, and mTOR inhibitors prevent epilepsy in a mouse model of tuberous sclerosis complex. Here, we investigated the potential role of mTOR in a rat model of temporal lobe epilepsy initiated by status epilepticus. Acute kainate-induced seizures resulted in biphasic activation of the mTOR pathway, as evident by an increase in phospho-S6 (P-S6) expression.",
+   "hash": "a7d872a59f57ddbbd4edb2fa30824848ec60a69f485dd367c970ffbb43a960e7",
+   "vector_sha256": "f438c3eb33d3fcb002335ff23a4d7b6109e6611680a3157173a73eb0f4bd938d"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 2,
+   "text": "biphasic activation of the mTOR pathway, as evident by an increase in phospho-S6 (P-S6) expression. An initial rise in P-S6 expression started approximately 1 h after seizure onset, peaked at 3-6 h, and returned to baseline by 24 h in both hippocampus and neocortex, reflecting widespread stimulation of mTOR signaling by acute seizure activity.",
+   "hash": "94ebf7b9c5d3a2d71d4724178086b247de7f2cd7d8036dc8030398daf67c6b42",
+   "vector_sha256": "e90c5830fb0a4a7e1ab04bfa557e6e9d74e6fdb5b0a53f44919bc010688bd1aa"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 3,
+   "text": "campus and neocortex, reflecting widespread stimulation of mTOR signaling by acute seizure activity. After resolution of status epilepticus, a second increase in P-S6 was observed in hippocampus only, which started at 3 d, peaked 5-10 d, and persisted for several weeks after kainate injection, correlating with the development of chronic epileptogenesis within hippocampus.",
+   "hash": "67add32dacd70559153f665651e52f9411b0e92098ffdb16b58bb962bea8b9f6",
+   "vector_sha256": "be43745926d466af2d38135a11f6f078883ec1f7affa0fc666ee8c30ed1f33d6"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 4,
+   "text": "r kainate injection, correlating with the development of chronic epileptogenesis within hippocampus. The mTOR inhibitor rapamycin, administered before kainate, blocked both the acute and chronic phases of seizure-induced mTOR activation and decreased kainate-induced neuronal cell death, neurogenesis, mossy fiber sprouting, and the development of spontaneous epilepsy.",
+   "hash": "189405333e7fdeb2558ae14bac30bd4739a51ea1f693613d7ba865b10e8c23af",
+   "vector_sha256": "f6c34fd383881bc8c80460fffe0781dc0e5938becdfb659163757cabec9bb6cb"
+  },
+  {
+   "url": "beir:116792",
+   "chunk_index": 5,
+   "text": "uronal cell death, neurogenesis, mossy fiber sprouting, and the development of spontaneous epilepsy. Late rapamycin treatment, after termination of status epilepticus, blocked the chronic phase of mTOR activation and reduced mossy fiber sprouting and epilepsy but not neurogenesis or neuronal death. These findings indicate that mTOR signaling mediates mechanisms of epileptogenesis in the kainate rat model and that mTOR inhibitors have potential antiepileptogenic effects in this model.",
+   "hash": "2bb10eca92e86c66d02dd85da2f60432e2b8bd35cc543824446bf81954b9f749",
+   "vector_sha256": "3728b78c18d35b641fc491109d59b5f1d498e5143f101bc78ba249ae6b15dfcf"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 0,
+   "text": "Acute administration of recombinant Angiopoietin-1 ameliorates multiple-organ dysfunction syndrome and improves survival in murine sepsis. INTRODUCTION Endothelial activation leading to vascular barrier breakdown plays an essential role in the pathophysiology of multiple-organ dysfunction syndrome (MODS) in sepsis.",
+   "hash": "e63a089d9d21f2c3b02479c6eac6aec4b9c4291e0067114668109268341f7e3f",
+   "vector_sha256": "347da7721659e0b2bc5050ab9fca2b7d577172717d910386a0c5bd390173c3a4"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 1,
+   "text": "ys an essential role in the pathophysiology of multiple-organ dysfunction syndrome (MODS) in sepsis. Increasing evidence suggests that the function of the vessel-protective factor Angiopoietin-1 (Ang-1), a ligand of the endothelial-specific Tie2 receptor, is inhibited by its antagonist Angiopoietin-2 (Ang-2) during sepsis.",
+   "hash": "c6abb0a39ae5012b130d33363090ba7971efc3ba3370e602070054eb3fbf84cb",
+   "vector_sha256": "947f8620f13492bbcb0485e4d87fe4c858673b860c3331ddb4c1f34c8ad774d1"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 2,
+   "text": "thelial-specific Tie2 receptor, is inhibited by its antagonist Angiopoietin-2 (Ang-2) during sepsis. In order to reverse the effects of the sepsis-induced suppression of Ang-1 and elevation of Ang-2 we aimed to investigate whether an intravenous injection of recombinant human (rh) Ang-1 protects against MODS in murine sepsis. METHODS Polymicrobiological abdominal sepsis was induced by cecal ligation and puncture (CLP).",
+   "hash": "0fcb1c3f6ae4afe24dd96c04fafa687a181e13c98f29e1d966dd983879dfe73a",
+   "vector_sha256": "9ea104f2db6fffcfc7c59b70842b14d9b8785c9b9cf476f44c8d5737e1fee85f"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 3,
+   "text": "psis. METHODS Polymicrobiological abdominal sepsis was induced by cecal ligation and puncture (CLP). Mice were treated with either 1 μg of intravenous rhAng-1 or control buffer immediately after CLP induction and every 8h thereafter. Sham-operated animals served as time-matched controls. RESULTS Compared to buffer-treated controls, rhAng-1 treated septic mice showed significant improvements in several hematologic and biochemical indicators of MODS.",
+   "hash": "87a7562e450646032a279d76c7e1b799d5b3bd85adec602047f068f4456bb79b",
+   "vector_sha256": "cd09dd4b2241f0ca8ef47be0339b1776b81a72f4a0980ed3872f00b09523ce20"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 4,
+   "text": "ptic mice showed significant improvements in several hematologic and biochemical indicators of MODS. Moreover, rhAng-1 stabilized endothelial barrier function, as evidenced by inhibition of protein leakage from lung capillaries into the alveolar compartment. Histological analysis revealed that rhAng-1 treatment attenuated leukocyte infiltration in lungs and kidneys of septic mice, probably due to reduced endothelial adhesion molecule expression in rhAng-1 treated mice.",
+   "hash": "29fe9a0e0f48d7419a56a669ccacfce29bebd2e5781e2c510887b19b507a0822",
+   "vector_sha256": "75bbc371f1c70c9c9f4be10c3ba517bd56d17256434c265e1c34b5f2f4e57a20"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 5,
+   "text": "ptic mice, probably due to reduced endothelial adhesion molecule expression in rhAng-1 treated mice. Finally, the protective effects of rhAng-1 treatment were reflected by an improved survival time in a lethal CLP model. CONCLUSIONS In a clinically relevant murine sepsis model, intravenous rhAng-1 treatment alone is sufficient to significantly improve a variety of sepsis-associated organ dysfunctions and survival time, most likely by preserving endothelial barrier function.",
+   "hash": "86d6842cc0d027bd8dbfb4cb6ff186e7ec9cbf20b5c96107bd7f37f7ec608287",
+   "vector_sha256": "754e9a1cd47e661ed8c3dca55979d8232053d5730f2a6fa25202e9c7820c7aa9"
+  },
+  {
+   "url": "beir:118568",
+   "chunk_index": 6,
+   "text": "ciated organ dysfunctions and survival time, most likely by preserving endothelial barrier function. Further studies are needed to pave the road for clinical application of this therapy concept.",
+   "hash": "359fa70ff2792a76188ba91791c34d43037580a19413354b47b80b037a339cc0",
+   "vector_sha256": "06abc8a8aedccb17dae0ab6b184cd9ef037525268ebd3f8be75cba62d130c0ac"
+  },
+  {
+   "url": "beir:120626",
+   "chunk_index": 0,
+   "text": "Mechanisms linking obesity to insulin resistance and type 2 diabetes Obesity is associated with an increased risk of developing insulin resistance and type 2 diabetes. In obese individuals, adipose tissue releases increased amounts of non-esterified fatty acids, glycerol, hormones, pro-inflammatory cytokines and other factors that are involved in the development of insulin resistance.",
+   "hash": "91e294ff719b4ba52b8ece7568d601b26b032532e4764f7d00e1262ba62088d9",
+   "vector_sha256": "6d34c53b0c0b2325ed48867a7732876367edd0115a88af704ff5876dbd813d44"
+  },
+  {
+   "url": "beir:120626",
+   "chunk_index": 1,
+   "text": "inflammatory cytokines and other factors that are involved in the development of insulin resistance. When insulin resistance is accompanied by dysfunction of pancreatic islet β-cells — the cells that release insulin — failure to control blood glucose levels results. Abnormalities in β-cell function are therefore critical in defining the risk and development of type 2 diabetes.",
+   "hash": "1c1ddf7aa661ed66a6c80ef6843a5065072e97d204b6e56c588b07da5ce9b746",
+   "vector_sha256": "55de1dec7f458724fbbf38230927f42c8bccd48cbf1bb0274b2542ee9a9a7f95"
+  },
+  {
+   "url": "beir:120626",
+   "chunk_index": 2,
+   "text": "s in β-cell function are therefore critical in defining the risk and development of type 2 diabetes. This knowledge is fostering exploration of the molecular and genetic basis of the disease and new approaches to its treatment and prevention.",
+   "hash": "60588c94160fb7c57a43ba324c20d7cc71ef76912293b18cb2d5f5ee9d3e3b58",
+   "vector_sha256": "59e4798b595065e8a106b75c0193852af534742da38ef8abae7fb6962e89e287"
+  },
+  {
+   "url": "beir:123859",
+   "chunk_index": 0,
+   "text": "Tracking the fate of glomerular epithelial cells in vivo using serial multiphoton imaging in novel mouse models with fluorescent lineage tags Podocytes are critical in the maintenance of a healthy glomerular filter; however, they have been difficult to study in the intact kidney because of technical limitations.",
+   "hash": "624142f2915b19a67112d2548f9f31b1f9e8f72c69e3c2cd7abdfdea5c2da741",
+   "vector_sha256": "e97c8ec1a34be02151cb5caced2050162c796e7729fe0043e3aa2e54108c6370"
+  },
+  {
+   "url": "beir:123859",
+   "chunk_index": 1,
+   "text": "r; however, they have been difficult to study in the intact kidney because of technical limitations. Here we report the development of serial multiphoton microscopy (MPM) of the same glomeruli over several days to visualize the motility of podocytes and parietal epithelial cells (PECs) in vivo. In podocin-GFP mice, podocytes formed sporadic multicellular clusters after unilateral ureteral ligation and migrated into the parietal Bowman's capsule.",
+   "hash": "087fa313c07cc115b272dc1ad956a16620cfc703dfdb7f8b8901ead56a68f9d0",
+   "vector_sha256": "a9ea5f8310f42d903c4a0b8f1accba56c0d993a5c88bd222010fd08fa96d208a"
+  },
+  {
+   "url": "beir:123859",
+   "chunk_index": 2,
+   "text": "ellular clusters after unilateral ureteral ligation and migrated into the parietal Bowman's capsule. The tracking of single cells in podocin-confetti mice featuring cell-specific expression of CFP, GFP, YFP or RFP revealed the simultaneous migration of multiple podocytes. In phosphoenolpyruvate carboxykinase (PEPCK)-GFP mice, serial MPM found PEC-to-podocyte migration and nanotubule connections.",
+   "hash": "20ea50a04101081c2921f71e41c109198a6c3f85a76cd92a200a71dbb0795270",
+   "vector_sha256": "8a0ae22ec037f51d5521c5b569645e5a102574e1c30b2f06da1590e93cc9d090"
+  },
+  {
+   "url": "beir:123859",
+   "chunk_index": 3,
+   "text": "rboxykinase (PEPCK)-GFP mice, serial MPM found PEC-to-podocyte migration and nanotubule connections. Our data support a highly dynamic rather than a static nature of the glomerular environment and cellular composition. Future application of this new approach should advance our understanding of the mechanisms of glomerular injury and regeneration.",
+   "hash": "aa61873bc72906b3db5d8fa354258bed28e9066981130856557921b1ea984c7e",
+   "vector_sha256": "8760c25746c7e50cb0925842e2eec24329e602f16ad5842aaf58b13cf19eadd8"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 0,
+   "text": "CTCF binding at the H19 imprinting control region mediates maternally inherited higher-order chromatin conformation to restrict enhancer access to Igf2. It is thought that the H19 imprinting control region (ICR) directs the silencing of the maternally inherited Igf2 allele through a CTCF-dependent chromatin insulator.",
+   "hash": "edbeddd568d7e8e61f92cc25b8819d144563aa59e8986be055e539c1989867f1",
+   "vector_sha256": "81be2faed97927fdd7742a966940522870ded099548a38feb4fff0b188944696"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 1,
+   "text": "the silencing of the maternally inherited Igf2 allele through a CTCF-dependent chromatin insulator. The ICR has been shown to interact physically with a silencer region in Igf2, differentially methylated region (DMR)1, but the role of CTCF in this chromatin loop and whether it restricts the physical access of distal enhancers to Igf2 is not known.",
+   "hash": "39c558451930c6271d2de272236cfef7309f0d8d6a9712d1d3d64f60749c05d6",
+   "vector_sha256": "ca9b47b09d35ef1d0a726e6a7c5e253ef1fa44b1d0112a9ec3a4258f77d64e59"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 2,
+   "text": "hromatin loop and whether it restricts the physical access of distal enhancers to Igf2 is not known. We performed systematic chromosome conformation capture analyses in the Igf2/H19 region over >160 kb, identifying sequences that interact physically with the distal enhancers and the ICR. We found that, on the paternal chromosome, enhancers interact with the Igf2 promoters but that, on the maternal allele, this is prevented by CTCF binding within the H19 ICR.",
+   "hash": "5def0b72dfca34ad7134ea027e21f4452c8ebe590dd2d26650d0048bc250084a",
+   "vector_sha256": "385fc7e68901e17f644c8bf0762840f4fd44432d05773354918faf54093607c2"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 3,
+   "text": "f2 promoters but that, on the maternal allele, this is prevented by CTCF binding within the H19 ICR. CTCF binding in the maternal ICR regulates its interaction with matrix attachment region (MAR)3 and DMR1 at Igf2, thus forming a tight loop around the maternal Igf2 locus, which may contribute to its silencing.",
+   "hash": "7c70257c7262e01f201a7355e80633afb1d355fa52c1bd3b27277fca9655b541",
+   "vector_sha256": "1fa58daf3d5e26e998bd899256e2a0244dc9738786bb7e63673f1ca3d9caa1d9"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 4,
+   "text": "f2, thus forming a tight loop around the maternal Igf2 locus, which may contribute to its silencing. Mutation of CTCF binding sites in the H19 ICR leads to loss of CTCF binding and de novo methylation of a CTCF target site within Igf2 DMR1, showing that CTCF can coordinate regional epigenetic marks.",
+   "hash": "0e4823663b2128e789270da29e0100290f034d78cac420b11039001c3953342c",
+   "vector_sha256": "e76c863ad3fa79cd38d2197cb70263f45bbed0b499593e6893aa1a0b0a0b809e"
+  },
+  {
+   "url": "beir:140874",
+   "chunk_index": 5,
+   "text": "of a CTCF target site within Igf2 DMR1, showing that CTCF can coordinate regional epigenetic marks. This systematic chromosome conformation capture analysis of an imprinting cluster reveals that CTCF has a critical role in the epigenetic regulation of higher-order chromatin structure and gene silencing over considerable distances in the genome.",
+   "hash": "945deeb912fcf001d868df002944c58f78310a5c66726aea4bbafcd985070603",
+   "vector_sha256": "5694e5745ee2313eb07055acf71fba864edbb6df192a8dabb87ff595e788cf07"
+  },
+  {
+   "url": "beir:143251",
+   "chunk_index": 0,
+   "text": "De novo assembly of a PML nuclear subcompartment occurs through multiple pathways and induces telomere elongation. Telomerase-negative tumor cells use an alternative lengthening of telomeres (ALT) pathway that involves DNA recombination and repair to maintain their proliferative potential. The cytological hallmark of this process is the accumulation of promyelocytic leukemia (PML) nuclear protein at telomeric DNA to form ALT-associated PML bodies (APBs).",
+   "hash": "d24f8c21cd1b402ce3bf72a2f95ab7759e9e68726bf8144ecd3967b651166a5b",
+   "vector_sha256": "487b7b5de02832404678dd1e17d0fb02db3883ac2124341a15ad6278ea1c3136"
+  },
+  {
+   "url": "beir:143251",
+   "chunk_index": 1,
+   "text": "myelocytic leukemia (PML) nuclear protein at telomeric DNA to form ALT-associated PML bodies (APBs). Here, the de novo formation of a telomeric PML nuclear subcompartment was investigated by recruiting APB protein components. We show that functionally distinct proteins were able to initiate the formation of bona fide APBs with high efficiency in a self-organizing and self-propagating manner.",
+   "hash": "1319e5aeb7aee0a8b80d0c8d76f980cb994a133d579e446edc08c5a91d72b351",
+   "vector_sha256": "c630cc265330f190ba70b482b73cc593bb1f645319d5819f2926b59d0b522c4a"
+  },
+  {
+   "url": "beir:143251",
+   "chunk_index": 2,
+   "text": "e formation of bona fide APBs with high efficiency in a self-organizing and self-propagating manner. These included: (1) PML and Sp100 as the constituting components of PML nuclear bodies, (2) telomere repeat binding factors 1 and 2 (TRF1 and TRF2, respectively), (3) the DNA repair protein NBS1 and (4) the SUMO E3 ligase MMS21, as well as the isolated SUMO1 domain, through an interacting domain of another protein factor.",
+   "hash": "e030f857341038208e2c213a95dcb58bd58bb4325961534863a2c149c7d4b166",
+   "vector_sha256": "ce27c9a8999a65bff44618235ca92dd25b9bd70695808e937d9a355e0f742187"
+  },
+  {
+   "url": "beir:143251",
+   "chunk_index": 3,
+   "text": "MS21, as well as the isolated SUMO1 domain, through an interacting domain of another protein factor. By contrast, the repair factors Rad9, Rad17 and Rad51 were less efficient in APB nucleation but were recruited to preassembled APBs. The artificially created APBs induced telomeric extension through a DNA repair mechanism, as inferred from their colocalization with sites of non-replicative DNA synthesis and histone H2A.X phosphorylation, and an increase of the telomere repeat length.",
+   "hash": "cfa38fe21cc78ae7053fe6d6674c552baf0a54f009cb4ccfc3098b0a42aa21f3",
+   "vector_sha256": "ad29f10a7385fce7952c370156f31f0885d76b7688ac1453ca0b05ad04060f15"
+  },
+  {
+   "url": "beir:143251",
+   "chunk_index": 4,
+   "text": "tive DNA synthesis and histone H2A.X phosphorylation, and an increase of the telomere repeat length. These activities were absent after recruitment of the APB factors to a pericentric locus and establish APBs as functional intermediates of the ALT pathway.",
+   "hash": "ba34d387628649e19f1b23e0031d45065acbddaf1ff69ad768b1adb970715f2c",
+   "vector_sha256": "8764b5c8dbaea0bb1a1bc81f63bc5def171c30424ae76e4841289284c1f2ceb3"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 0,
+   "text": "Effects of an opal termination codon preceding the nsP4 gene sequence in the O'Nyong-Nyong virus genome on Anopheles gambiae infectivity. The genomic RNA of an alphavirus encodes four different nonstructural proteins, nsP1, nsP2, nsP3, and nsP4. The polyprotein P123 is produced when translation terminates at an opal termination codon between nsP3 and nsP4.",
+   "hash": "509d0658ce977ff684f5c7057caf87624895bb0245a53d822372acfd40b7e9b4",
+   "vector_sha256": "3482049ed5f30877cd27c68ca9ec8ce48ef72b787c6b86099d9c8085df1d0872"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 1,
+   "text": "ein P123 is produced when translation terminates at an opal termination codon between nsP3 and nsP4. The polyprotein P1234 is produced when translational readthrough occurs or when the opal termination codon has been replaced by a sense codon in the alphavirus genome.",
+   "hash": "fda20e7086f95a176f81392b1bcd321cca7252dfee52dfe8857b152bba6c7017",
+   "vector_sha256": "79abb7eee0e37d8b2d22fd381599ee65e016f17ee18edc5722faecac97b3f922"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 2,
+   "text": "curs or when the opal termination codon has been replaced by a sense codon in the alphavirus genome. Evolutionary pressures appear to have maintained genomic sequences encoding both a stop codon (opal) and an open reading frame (arginine) as a general feature of the O'nyong-nyong virus (ONNV) genome, indicating that both are required at some point.",
+   "hash": "9e02b7ced8dca6c068dfb005521a7fea147114edbbe05d4de52d009bbd5c02af",
+   "vector_sha256": "f01de5607bba475a04929d73de89f8e3a767618e49f2261c0e1206281d0bcc44"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 3,
+   "text": "l feature of the O'nyong-nyong virus (ONNV) genome, indicating that both are required at some point. Alternate replication of ONNVs in both vertebrate and invertebrate hosts may determine predominance of a particular codon at this locus in the viral quasispecies. However, no systematic study has previously tested this hypothesis in whole animals.",
+   "hash": "c753f7232fddcad8c4528120e35987e779a52309224d7ead8854047e1eba67fb",
+   "vector_sha256": "e25b3220f5e1168c9ff8bb6a4f20e8e8b173e529093818d790ad95aae2e2dac1"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 4,
+   "text": "l quasispecies. However, no systematic study has previously tested this hypothesis in whole animals. We report here the results of the first study to investigate in a natural mosquito host the functional significance of the opal stop codon in an alphavirus genome. We used a full-length cDNA clone of ONNV to construct a series of mutants in which the arginine between nsP3 and nsP4 was replaced with an opal, ochre, or amber stop codon.",
+   "hash": "0dba5a44086dede8016bf4269eee06da1cad75d8fac3a37e6eef03313c692873",
+   "vector_sha256": "dc1a2dc23cdeb7bdcc983e7849feba22776099e23f674a43a547e1ffd0545248"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 5,
+   "text": "s in which the arginine between nsP3 and nsP4 was replaced with an opal, ochre, or amber stop codon. The presence of an opal stop codon upstream of nsP4 nearly doubled (75.5%) the infectivity of ONNV over that of virus possessing a codon for the amino acid arginine at the corresponding position (39.8%).",
+   "hash": "5b02e3cd8f2653fe93d839bc1f3f211631212ddcd1c57c61a652e7c41fb3663b",
+   "vector_sha256": "c04e596250888cd0a010a0ebbaaafab1b6afd75a6564827e2733c658aa79820e"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 6,
+   "text": "that of virus possessing a codon for the amino acid arginine at the corresponding position (39.8%). Although the frequency with which the opal virus disseminated from the mosquito midgut did not differ significantly from that of the arginine virus on days 8 and 10, dissemination did began earlier in mosquitoes infected with the opal virus.",
+   "hash": "3dee20f65baa7520e92f002b360c6025a1fdfc1a7350509b28a1da1514d5be22",
+   "vector_sha256": "b21776853302e2b328d1c13e3d48eb4540a175796b855c10c19256ec6fb4da78"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 7,
+   "text": "virus on days 8 and 10, dissemination did began earlier in mosquitoes infected with the opal virus. Although a clear fitness advantage is provided to ONNV by the presence of an opal codon between nsP3 and nsP4 in Anopheles gambiae, sequence analysis of ONNV RNA extracted from mosquito bodies and heads indicated codon usage at this position corresponded with that of the virus administered in the blood meal.",
+   "hash": "ddbd01ad23207f4ec4f71f1f7af51f7fc3e37e06270fec6c6b8f9911e1409d11",
+   "vector_sha256": "52fc65add9ed5d6e992ae80e8c33b26bd843b1ebdd3f3a84f0111dcdeb7a6884"
+  },
+  {
+   "url": "beir:152245",
+   "chunk_index": 8,
+   "text": "ted codon usage at this position corresponded with that of the virus administered in the blood meal. These results suggest that while selection of ONNV variants is occurring, de novo mutation at the position between nsP3 and nsP4 does not readily occur in the mosquito. Taken together, these results suggest that the primary fitness advantage provided to ONNV by the presence of an opal codon between nsP3 and nsP4 is related to mosquito infectivity.",
+   "hash": "c8fc8c5d1a866305c743845315c287df0763d3f8c5634edce84d66c687f1478c",
+   "vector_sha256": "862e0b1a49e26197292b4bf3b3d5e094f9d1e8b021607ccdf9160dc93e4ec774"
+  },
+  {
+   "url": "beir:153744",
+   "chunk_index": 0,
+   "text": "Down-regulation of a host microRNA by a Herpesvirus saimiri noncoding RNA. T cells transformed by Herpesvirus saimiri express seven viral U-rich noncoding RNAs of unknown function called HSURs. We noted that conserved sequences in HSURs 1 and 2 constitute potential binding sites for three host-cell microRNAs (miRNAs). Coimmunoprecipitation experiments confirmed that HSURs 1 and 2 interact with the predicted miRNAs in virally transformed T cells.",
+   "hash": "5003826ba7d0f9c7b6252722ca303d2e05bf54d2b8f4886539febbfdb2ad8c28",
+   "vector_sha256": "5595c0636063e433d54fbcf8cadae91f6bb309bd3b88e245332e9f735fadc548"
+  },
+  {
+   "url": "beir:153744",
+   "chunk_index": 1,
+   "text": "ents confirmed that HSURs 1 and 2 interact with the predicted miRNAs in virally transformed T cells. The abundance of one of these miRNAs, miR-27, is dramatically lowered in transformed cells, with consequent effects on the expression of miR-27 target genes. Transient knockdown and ectopic expression of HSUR 1 demonstrate that it directs degradation of mature miR-27 in a sequence-specific and binding-dependent manner.",
+   "hash": "ad25ae5d11b643a0b5df854d71bc62a2354908a170d625e4487c3485e28991c7",
+   "vector_sha256": "fa6663014a98be93749516a2612be9f04a554f59cf2d7f2efe889191dce636bf"
+  },
+  {
+   "url": "beir:153744",
+   "chunk_index": 2,
+   "text": "te that it directs degradation of mature miR-27 in a sequence-specific and binding-dependent manner. This viral strategy illustrates use of a ncRNA to manipulate host-cell gene expression via the miRNA pathway.",
+   "hash": "6927ad02350703f8ef8d4cdc26157455e813ba68f0232d045d54ca1b87c6f454",
+   "vector_sha256": "464738e8e9e207b6da1f6193cfe368fd62c58250e2ede91f89162801c402dbfc"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 0,
+   "text": "HTRF: A Technology Tailored for Drug Discovery –A Review of Theoretical Aspects and Recent Applications HTRF (Homogeneous Time Resolved Fluorescence) is the most frequently used generic assay technology to measure analytes in a homogenous format, which is the ideal platform used for drug target studies in high-throughput screening (HTS). This technology combines fluorescence resonance energy transfer technology (FRET) with time-resolved measurement (TR).",
+   "hash": "2909743170ffbdbd0b00d96576ac47dc3e5c72feecd92de655c007fc284d01b0",
+   "vector_sha256": "7ca9516ace6dfaaefa7f37af1409892cd4219082282cab505d8909afdc1d262b"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 1,
+   "text": "mbines fluorescence resonance energy transfer technology (FRET) with time-resolved measurement (TR). In TR-FRET assays, a signal is generated through fluorescent resonance energy transfer between a donor and an acceptor molecule when in close proximity to each other. Buffer and media interference is dramatically reduced by dual-wavelength detection, and the final signal is proportional to the extent of product formation.",
+   "hash": "99c150ca2c488f76100c9307dfce5593f84ddf032cc76a4162e7613e12877f95",
+   "vector_sha256": "4916d37ebd5241f62d8ca4a475c018e08951fbc2c62ac417ef2c65e3a8e94172"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 2,
+   "text": "dual-wavelength detection, and the final signal is proportional to the extent of product formation. The HTRF assay is usually sensitive and robust that can be miniaturized into the 384 and 1536-well plate formats.",
+   "hash": "216b46a4d62bfc1ad4c58b077a214fdea0d114581dbc5143f690f3181806a1bc",
+   "vector_sha256": "2f479313751f94675c28027dbafeacf0630de6e6101b3cf646dcda5990a097ee"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 3,
+   "text": "y is usually sensitive and robust that can be miniaturized into the 384 and 1536-well plate formats. This assay technology has been applied to many antibody-based assays including GPCR signaling (cAMP and IP-One), kinases, cytokines and biomarkers, bioprocess (antibody and protein production), as well as the assays for protein-protein, proteinpeptide, and protein-DNA/RNA interactions.",
+   "hash": "c6b1c8ec59ac1e08b235df281ba6342e7647a396092b441d8f33c0228b261580",
+   "vector_sha256": "d66a9b90a90b192c13dd786466c2e7232984e26c51991afd462f24649ef23a44"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 4,
+   "text": "ction), as well as the assays for protein-protein, proteinpeptide, and protein-DNA/RNA interactions. Since its introduction to the drug-screening world over ten years ago, researchers have used HTRF to expedite the study of GPCRs, kinases, new biomarkers, protein-protein interactions, and other targets of interest. HTRF has also been utilized as an alternative method for bioprocess monitoring.",
+   "hash": "691601ab9771f6c448bc4146d99195941b64bfe68471c2878a3efea658ec862e",
+   "vector_sha256": "002564f3c45fa896b22765a17c45dfbe026e5363ea37f88eebcf53f85256a834"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 5,
+   "text": "targets of interest. HTRF has also been utilized as an alternative method for bioprocess monitoring. The first-generation HTRF technology, which uses Europium cryptate as a fluorescence donor to monitor reactions between biomolecules, was extended in 2008 through the introduction of a second-generation donor, Terbium cryptate (Tb), enhancing screening performance.",
+   "hash": "e997d8bcc3992a129424a0352001332f13b84f029259ce08bdc67b6babc391a4",
+   "vector_sha256": "dbc165647502de95c8a756eb4636cb5aaa85748dc8f56e1b796f0d84f2f8762f"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 6,
+   "text": "e introduction of a second-generation donor, Terbium cryptate (Tb), enhancing screening performance. Terbium cryptate possesses different photophysical properties compared to Europium, including increased quantum yield and a higher molar extinction coefficient. In addition to being compatible with the same acceptor fluorophors used with Europium, it can serve as a donor fluorophore to green-emitting fluors because it has multiple emission peaks including one at 490 nm.",
+   "hash": "60448b7e936daedeae3e87e2c23e01744aa01fd09fac445f380039b051b98f67",
+   "vector_sha256": "a5da8f9e4e94539c397443b7026a9d6510ae9905809544992885fb725fffa6d3"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 7,
+   "text": "fluorophore to green-emitting fluors because it has multiple emission peaks including one at 490 nm. Moreover, all Terbium HTRF assays can be read on the same HTRF-compatible instruments as Europium HTRF assays. Overall, HTRF is a highly sensitive, robust technology for the detection of molecular interactions in vitro and is widely used for primary and secondary screening phases of drug development.",
+   "hash": "dbfaf9821e735a1b01ec3a4ee07e235e20493d491de387f11bfb82e19f2809ee",
+   "vector_sha256": "d87e5d6403a8f1d752d8ed0b319b03b97388351a5b6ce31ba41e9004cd971cc8"
+  },
+  {
+   "url": "beir:159469",
+   "chunk_index": 8,
+   "text": "ractions in vitro and is widely used for primary and secondary screening phases of drug development. This review addresses the general principles of HTRF and its current applications in drug discovery.",
+   "hash": "a8d679417648640e876851871812af19220aae16cdf619b26158a066d42c47b0",
+   "vector_sha256": "0e406a0349d4c28cce150d1ed3a59542e011f1cb98a50598341f94c3c7adcbf5"
+  },
+  {
+   "url": "beir:164189",
+   "chunk_index": 0,
+   "text": "Chk1 inhibits replication factory activation but allows dormant origin firing in existing factories Replication origins are licensed by loading MCM2-7 hexamers before entry into S phase. However, only ∼10% of licensed origins are normally used in S phase, with the others remaining dormant. When fork progression is inhibited, dormant origins initiate nearby to ensure that all of the DNA is eventually replicated.",
+   "hash": "c3d92981d21d495b29896fefae6b47ac0bf4d79e1558fc8223eaa735866b7035",
+   "vector_sha256": "a51f1b89d21f73dd9840b14fc01abbb6db9d6afc9d8043b19950d3d1cb2a8ecb"
+  },
+  {
+   "url": "beir:164189",
+   "chunk_index": 1,
+   "text": "s inhibited, dormant origins initiate nearby to ensure that all of the DNA is eventually replicated. In apparent contrast, replicative stress activates ataxia telangiectasia and rad-3-related (ATR) and Chk1 checkpoint kinases that inhibit origin firing. In this study, we show that at low levels of replication stress, ATR/Chk1 predominantly suppresses origin initiation by inhibiting the activation of new replication factories, thereby reducing the number of active factories.",
+   "hash": "5c52a7a0b573a2af2c2c13a5c181c882866b5a2295f426f428e3f3cf7dc9c0f1",
+   "vector_sha256": "a7656ff971855277bff2bb929173f776f6e19db09aeb632789160b700b44c584"
+  },
+  {
+   "url": "beir:164189",
+   "chunk_index": 2,
+   "text": "biting the activation of new replication factories, thereby reducing the number of active factories. At the same time, inhibition of replication fork progression allows dormant origins to initiate within existing replication factories. The inhibition of new factory activation by ATR/Chk1 therefore redirects replication toward active factories where forks are inhibited and away from regions that have yet to start replication.",
+   "hash": "ec3a6ccf5be0382b6a4517182487cec2c88314c1bb79a4bada55e70e89945d2a",
+   "vector_sha256": "d7c62e7ef6704c414fe12b215467cfe556636f4c2a329be26f066be91cdf0ee4"
+  },
+  {
+   "url": "beir:164189",
+   "chunk_index": 3,
+   "text": "active factories where forks are inhibited and away from regions that have yet to start replication. This minimizes the deleterious consequences of fork stalling and prevents similar problems from arising in unreplicated regions of the genome.",
+   "hash": "36f48173ca716f0240e7536ec6d6966573339b7554f38eba3fe7c4d63f8e20d9",
+   "vector_sha256": "b85f2f8f9036e92d937fea90bd3117821f76c68c1ee748cfe82dbf562807b021"
+  },
+  {
+   "url": "beir:164985",
+   "chunk_index": 0,
+   "text": "Fra-1 protooncogene regulates IL-6 expression in macrophages and promotes the generation of M2d macrophages The tumor microenvironment (TME) plays a prominent role in the growth of tumor cells. As the major inflammatory component of the TME, M2d macrophages are educated by the TME such that they adopt an immunosuppressive role that promotes tumor metastasis and progression. Fra-1 forms activator protein-1 heterodimers with Jun partners and drives gene transcription.",
+   "hash": "362fc3e52cbec4b8c8256fedb22d6d20d1554d4a734eae631bbe8d9b9ecbb690",
+   "vector_sha256": "3b7c90a15fd831bf4e5190bc7c24ef50ceb3706b99bd4ede9c22f81a452e4023"
+  },
+  {
+   "url": "beir:164985",
+   "chunk_index": 1,
+   "text": "ssion. Fra-1 forms activator protein-1 heterodimers with Jun partners and drives gene transcription. Fra-1 is thought to drastically induce tumorigenesis and progression. However, the functional role of Fra-1 in the generation of M2d macrophages is poorly understood to date. Here, we demonstrate that 4T1 mammary carcinoma cells, when co-cultured with RAW264.7 macrophage cells, skew the RAW264.7 macrophage cell differentiation into M2d macrophages.",
+   "hash": "c585c90f2c12a8d4992fe50ac556e4839775ea3fb0126e9f257eb8f4cffe1172",
+   "vector_sha256": "437497f3ffd94df94171b6f6d69a977d0b922f1275d62502d6ad9c3e9f614524"
+  },
+  {
+   "url": "beir:164985",
+   "chunk_index": 2,
+   "text": "h RAW264.7 macrophage cells, skew the RAW264.7 macrophage cell differentiation into M2d macrophages. The 4T1 cells stimulate de novo overexpression of Fra-1 in RAW264.7 cells, and then Fra-1 binds to the interleukin 6 (IL-6) promoter to increase the production of the cytokine IL-6 in RAW264.7 cells. IL-6 acts in an autocrine fashion to skew RAW264.7 macrophage cell differentiation into M2d macrophages.",
+   "hash": "5cd19af250e3bfa3d8a9168d3deb71efdcf9c7a1d6d25df14be6aafbd0848dfa",
+   "vector_sha256": "ea16d93156df6dcf6308efdda13c2891830a312bdf13c4725a9b86c866588c6d"
+  },
+  {
+   "url": "beir:164985",
+   "chunk_index": 3,
+   "text": "acts in an autocrine fashion to skew RAW264.7 macrophage cell differentiation into M2d macrophages. These findings open new insights into how to reverse M2d macrophage-induced immune tolerance to improve the efficacy of immunotherapeutic approaches.",
+   "hash": "84f3f2fbdc107f7f27c305964c111b60ad67b18185080e50a0608ea203ac3408",
+   "vector_sha256": "588cb792e713b3cf657a993da058f3b6e65675442eb8a5297621fbd390e559c7"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 0,
+   "text": "Analysis of SiO2 nanoparticles binding proteins in rat blood and brain homogenate A multitude of nanoparticles, such as titanium oxide (TiO2), zinc oxide, aluminum oxide, gold oxide, silver oxide, iron oxide, and silica oxide, are found in many chemical, cosmetic, pharmaceutical, and electronic products. Recently, SiO2 nanoparticles were shown to have an inert toxicity profile and no association with an irreversible toxicological change in animal models.",
+   "hash": "65b3b4752b67591a601ce1bba075ac55634c268ae7e65121b99928675dc6b448",
+   "vector_sha256": "cab14772073fd08660fd5d03737404e13ad4a175367247c06bddf372242b8943"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 1,
+   "text": "nert toxicity profile and no association with an irreversible toxicological change in animal models. Hence, exposure to SiO2 nanoparticles is on the increase. SiO2 nanoparticles are routinely used in numerous materials, from strengthening filler for concrete and other construction composites, to nontoxic platforms for biomedical application, such as drug delivery and theragnostics. On the other hand, recent in vitro experiments indicated that SiO2 nanoparticles were cytotoxic.",
+   "hash": "7cfaa850d9341eb05547eb1082b8a74930db107d4604102e746f4eff616c3d4d",
+   "vector_sha256": "1c71e37b6de503cfdbb91fc596bde0892772ab8b726c80164a70ca16c3dfca99"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 2,
+   "text": "cs. On the other hand, recent in vitro experiments indicated that SiO2 nanoparticles were cytotoxic. Therefore, we investigated these nanoparticles to identify potentially toxic pathways by analyzing the adsorbed protein corona on the surface of SiO2 nanoparticles in the blood and brain of the rat. Four types of SiO2 nanoparticles were chosen for investigation, and the protein corona of each type was analyzed using liquid chromatography-tandem mass spectrometry technology.",
+   "hash": "d51878d9da31c589f9691851ad3bc2b41bd152870a2de435a7bbf79d0172ae20",
+   "vector_sha256": "2692d35ad430bd8be8c38cebc425d32637bbfe3a30f24f8269fee32e689bb556"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 3,
+   "text": "in corona of each type was analyzed using liquid chromatography-tandem mass spectrometry technology. In total, 115 and 48 plasma proteins from the rat were identified as being bound to negatively charged 20 nm and 100 nm SiO2 nanoparticles, respectively, and 50 and 36 proteins were found for 20 nm and 100 nm arginine-coated SiO2 nanoparticles, respectively.",
+   "hash": "4d44445fba68670ef64b678409bf4ad2afdbfe22a74ad321d3cf9beb17f65293",
+   "vector_sha256": "fa381d8396bed178d3de7ae8dfd9d7b322d548b44250c8844193ab13a9e3c2fe"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 4,
+   "text": "50 and 36 proteins were found for 20 nm and 100 nm arginine-coated SiO2 nanoparticles, respectively. Higher numbers of proteins were adsorbed onto the 20 nm sized SiO2 nanoparticles than onto the 100 nm sized nanoparticles regardless of charge. When proteins were compared between the two charges, higher numbers of proteins were found for arginine-coated positively charged SiO2 nanoparticles than for the negatively charged nanoparticles.",
+   "hash": "ceaa440eaa67b5a036bc27ae064c8f8395598c58220270ea7d94d4fd3433aeba",
+   "vector_sha256": "f3b09fed62135363bb67505d5ccef255aa2a10108e25330c5d684dd0b1ab7c66"
+  },
+  {
+   "url": "beir:169264",
+   "chunk_index": 5,
+   "text": "arginine-coated positively charged SiO2 nanoparticles than for the negatively charged nanoparticles. The proteins identified as bound in the corona from SiO2 nanoparticles were further analyzed with ClueGO, a Cytoscape plugin used in protein ontology and for identifying biological interaction pathways. Proteins bound on the surface of nanoparticles may affect functional and conformational properties and distributions in complicated biological processes.",
+   "hash": "56805ed53012a1cc2ae38ae1dc4273f686b6756862a5f5af499e8b4139bc1248",
+   "vector_sha256": "90b68f89fd5628ff0ed0f4a91ff992db85ca622e930c2025914ee7c7f5dcba04"
+  },
+  {
+   "url": "beir:175735",
+   "chunk_index": 0,
+   "text": "Inferring nucleosome positions with their histone mark annotation from ChIP data MOTIVATION The nucleosome is the basic repeating unit of chromatin. It contains two copies each of the four core histones H2A, H2B, H3 and H4 and about 147 bp of DNA. The residues of the histone proteins are subject to numerous post-translational modifications, such as methylation or acetylation.",
+   "hash": "6932f9cc69e9a7c622ad2972b29b5a8314f3f9b69147a66bb4a5f04833a40f40",
+   "vector_sha256": "9b43ec836173c797cc0df201052699f26e68674ae39966bd128185edfba883aa"
+  },
+  {
+   "url": "beir:175735",
+   "chunk_index": 1,
+   "text": "oteins are subject to numerous post-translational modifications, such as methylation or acetylation. Chromatin immunoprecipitiation followed by sequencing (ChIP-seq) is a technique that provides genome-wide occupancy data of these modified histone proteins, and it requires appropriate computational methods. RESULTS We present NucHunter, an algorithm that uses the data from ChIP-seq experiments directed against many histone modifications to infer positioned nucleosomes.",
+   "hash": "b02a0f9d32a9bd1ea4e35d5ad7362a6c07523b6b781e70d6b1dddb555c7c8415",
+   "vector_sha256": "924667cfce17716ad4bf38a358061c52664118e1c5d9eb9b36d21a6cae36629a"
+  },
+  {
+   "url": "beir:175735",
+   "chunk_index": 2,
+   "text": "om ChIP-seq experiments directed against many histone modifications to infer positioned nucleosomes. NucHunter annotates each of these nucleosomes with the intensities of the histone modifications. We demonstrate that these annotations can be used to infer nucleosomal states with distinct correlations to underlying genomic features and chromatin-related processes, such as transcriptional start sites, enhancers, elongation by RNA polymerase II and chromatin-mediated repression.",
+   "hash": "acacc6b4944065b5dca5e45a7e99be1fa9f36bcf3ff505f3f206790386abb77e",
+   "vector_sha256": "b54843752d0225d3345189bc337d0a96492b463e9d5a9cc81515fedd09f3e0d4"
+  },
+  {
+   "url": "beir:175735",
+   "chunk_index": 3,
+   "text": "riptional start sites, enhancers, elongation by RNA polymerase II and chromatin-mediated repression. Thus, NucHunter is a versatile tool that can be used to predict positioned nucleosomes from a panel of histone modification ChIP-seq experiments and infer distinct histone modification patterns associated to different chromatin states. AVAILABILITY The software is available at http://epigen.molgen.mpg.de/nuchunter/.",
+   "hash": "b2e499e2688d5d0a856c15f7eb18e4d10d8f52d3935a49df287e2e2d5a631768",
+   "vector_sha256": "1b7edc8412be70fcee7cf41caae42f0426e85c3ac83341607129a914b8d685d6"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 0,
+   "text": "The DNA Methylome of Human Peripheral Blood Mononuclear Cells DNA methylation plays an important role in biological processes in human health and disease. Recent technological advances allow unbiased whole-genome DNA methylation (methylome) analysis to be carried out on human cells. Using whole-genome bisulfite sequencing at 24.7-fold coverage (12.3-fold per strand), we report a comprehensive (92.",
+   "hash": "a6ebb92d5a63bc1759ad495f435f1c596ee3b8134258825ad6b66ff4df7fe489",
+   "vector_sha256": "10f450dc83e8aed217da71c3ea47e436e2d62d25ad656967ee9da36fba429051"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 1,
+   "text": "me bisulfite sequencing at 24.7-fold coverage (12.3-fold per strand), we report a comprehensive (92.62%) methylome and analysis of the unique sequences in human peripheral blood mononuclear cells (PBMC) from the same Asian individual whose genome was deciphered in the YH project. PBMC constitute an important source for clinical blood tests world-wide. We found that 68.4% of CpG sites and <0.",
+   "hash": "c72800abf229ca5c01d78288b8655cec6c26853ddae57e777dc75eca724a43a2",
+   "vector_sha256": "1be417fe81621180dbd180f5b35190652ff25ea3c46a379decb6b15ac5af2c03"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 2,
+   "text": "te an important source for clinical blood tests world-wide. We found that 68.4% of CpG sites and <0.2% of non-CpG sites were methylated, demonstrating that non-CpG cytosine methylation is minor in human PBMC. Analysis of the PBMC methylome revealed a rich epigenomic landscape for 20 distinct genomic features, including regulatory, protein-coding, non-coding, RNA-coding, and repeat sequences.",
+   "hash": "e0a7c11bccb1d90dc6b5370a603fe31e8caf002a0b6004b103b9354d3fc9e93f",
+   "vector_sha256": "83e21fed3b265ad6beed8cb963d828fea36e2537a58ff083c8a7f8cb73587399"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 3,
+   "text": "enomic features, including regulatory, protein-coding, non-coding, RNA-coding, and repeat sequences. Integration of our methylome data with the YH genome sequence enabled a first comprehensive assessment of allele-specific methylation (ASM) between the two haploid methylomes of any individual and allowed the identification of 599 haploid differentially methylated regions (hDMRs) covering 287 genes.",
+   "hash": "c53f6e9ae3568f07982082cb20a7d0cd5cf759301e704e9446fafd646e2ed23f",
+   "vector_sha256": "f8be99fad96b8ebbc3d2b73e33fbd70765540b39fddbb12eaaf24fe237b760e5"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 4,
+   "text": "owed the identification of 599 haploid differentially methylated regions (hDMRs) covering 287 genes. Of these, 76 genes had hDMRs within 2 kb of their transcriptional start sites of which >80% displayed allele-specific expression (ASE). These data demonstrate that ASM is a recurrent phenomenon and is highly correlated with ASE in human PBMCs.",
+   "hash": "14e9baba75e4cc52c4c24672353721e203cc06aceda036615197f0d5d2246dd6",
+   "vector_sha256": "6ae10cc8404812afe7ae550f36f7ac492670bed0ebc1375ac12d80c841a618a9"
+  },
+  {
+   "url": "beir:18670",
+   "chunk_index": 5,
+   "text": "ata demonstrate that ASM is a recurrent phenomenon and is highly correlated with ASE in human PBMCs. Together with recently reported similar studies, our study provides a comprehensive resource for future epigenomic research and confirms new sequencing technology as a paradigm for large-scale epigenomics studies.",
+   "hash": "5bdcf24ba6dff4b8bef9bdeea53af5ff0dae3162172c285f367ee88cbe4b1d48",
+   "vector_sha256": "b0f4070ba5f2e76e766ae903b65822f7de4416c8be0ab1463e18cf5b4756a9df"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 0,
+   "text": "Generation of large numbers of dendritic cells from mouse bone marrow cultures supplemented with granulocyte/macrophage colony-stimulating factor Antigen-presenting, major histocompatibility complex (MHC) class II-rich dendritic cells are known to arise from bone marrow. However, marrow lacks mature dendritic cells, and substantial numbers of proliferating less-mature cells have yet to be identified.",
+   "hash": "dc3b4cb7836d6fbc768a2dd70ab85092167fe9a859388a2a8a10f46445c6f678",
+   "vector_sha256": "5eacd04a99e2fa6fe41fa897c4f88c70c8f36d39fae50b2ecb71ee29ce18f04e"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 1,
+   "text": "ndritic cells, and substantial numbers of proliferating less-mature cells have yet to be identified. The methodology for inducing dendritic cell growth that was recently described for mouse blood now has been modified to MHC class II-negative precursors in marrow. A key step is to remove the majority of nonadherent, newly formed granulocytes by gentle washes during the first 2-4 d of culture. This leaves behind proliferating clusters that are loosely attached to a more firmly adherent \"stroma.",
+   "hash": "95c4c6884301c2dd9717393b58021fbb0c30faf0e4622fbb9e68d79a65288d95",
+   "vector_sha256": "5e1c7340243ed1fb77413fe9170f1d13d35fe9df61999c2f00633bb1ce06ded1"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 2,
+   "text": "is leaves behind proliferating clusters that are loosely attached to a more firmly adherent \"stroma. \" At days 4-6 the clusters can be dislodged, isolated by 1-g sedimentation, and upon reculture, large numbers of dendritic cells are released. The latter are readily identified on the basis of their distinct cell shape, ultrastructure, and repertoire of antigens, as detected with a panel of monoclonal antibodies.",
+   "hash": "eda7627aacd29ce4a0b4fbf819814121419af9a8ee568cc0fb49fbaff2faf100",
+   "vector_sha256": "11f4a798acf21c20ab3930b8fd3153edc07a877c671828523f4d6d27f7bebd3d"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 3,
+   "text": "hape, ultrastructure, and repertoire of antigens, as detected with a panel of monoclonal antibodies. The dendritic cells express high levels of MHC class II products and act as powerful accessory cells for initiating the mixed leukocyte reaction. Neither the clusters nor mature dendritic cells are generated if macrophage colony-stimulating factor rather than granulocyte/macrophage colony-stimulating factor (GM-CSF) is applied.",
+   "hash": "f518bf1e5c14c4ff7f74a9cb33bbe6600f8956f2f4d0982a8d2eb71b50c8cd1b",
+   "vector_sha256": "5ee9be6c8adc92c5cec382e62ea087819938e6c175e5dc14cd49694722ab1df3"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 4,
+   "text": "stimulating factor rather than granulocyte/macrophage colony-stimulating factor (GM-CSF) is applied. Therefore, GM-CSF generates all three lineages of myeloid cells (granulocytes, macrophages, and dendritic cells). Since > 5 x 10(6) dendritic cells develop in 1 wk from precursors within the large hind limb bones of a single animal, marrow progenitors can act as a major source of dendritic cells.",
+   "hash": "3397701a9730e9f072fc76a19fd8ee072a2739a63e6e7a2583f19804bafa217d",
+   "vector_sha256": "bf6b1fd7683079c6d3fd7f5e1c6239b16de45a022f2705a2eb17cc4a40b7e4a8"
+  },
+  {
+   "url": "beir:188911",
+   "chunk_index": 5,
+   "text": "hind limb bones of a single animal, marrow progenitors can act as a major source of dendritic cells. This feature should prove useful for future molecular and clinical studies of this otherwise trace cell type.",
+   "hash": "0580f24451569ef6a8e15e8bf2385fabe0a8eda9d8c356f551e652fcdc688813",
+   "vector_sha256": "9cd8732018a5d7a3d01f8c09005ff4abffc166625b0d186f74ac7c67605a7782"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 0,
+   "text": "The human myelin basic protein gene is included within a 179-kilobase transcription unit: expression in the immune and central nervous systems. Two human Golli (for gene expressed in the oligodendrocyte lineage)-MBP (for myelin basic protein) cDNAs have been isolated from a human oligodendroglioma cell line. Analysis of these cDNAs has enabled us to determine the entire structure of the human Golli-MBP gene.",
+   "hash": "7f51758a71ddcadab312aa080ab1692990a29e9b3701470c8ea5f8f79e0bf2c3",
+   "vector_sha256": "804711750ef3ffc790b93acdb9f9cff30229391a8ef73e397c6579c7ba2c2909"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 1,
+   "text": "nalysis of these cDNAs has enabled us to determine the entire structure of the human Golli-MBP gene. The Golli-MBP gene, which encompasses the MBP transcription unit, is approximately 179 kb in length and consists of 10 exons, seven of which constitute the MBP gene. The human Golli-MBP gene contains two transcription start sites, each of which gives rise to a family of alternatively spliced transcripts.",
+   "hash": "7ca2fc386c66ec0f812f1de8675223ae44d5533c20dc8819e6c67166031cebdb",
+   "vector_sha256": "ad28231079e48011aa51b879c0603af4c8def01417ce96c1a123ffdde6ca673d"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 2,
+   "text": "ranscription start sites, each of which gives rise to a family of alternatively spliced transcripts. At least two Golli-MBP transcripts, containing the first three exons of the gene and one or more MBP exons, are produced from the first transcription start site. The second family of transcripts contains only MBP exons and produces the well-known MBPs.",
+   "hash": "7a2917c2ebc3dd07d172df48dbe3a7db5dfa30fe4c1bb98bf49bbf9f445a3b63",
+   "vector_sha256": "86f3facb155e0e56c5e4d15351e9bd9b5976bf7add68093ee5c54f72a2310b05"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 3,
+   "text": "art site. The second family of transcripts contains only MBP exons and produces the well-known MBPs. In humans, RNA blot analysis revealed that Golli-MBP transcripts were expressed in fetal thymus, spleen, and human B-cell and macrophage cell lines, as well as in fetal spinal cord.",
+   "hash": "7704cc8dfadeb903ef84d0a989987f79ea1ba90658f950c88d9c856ccb763801",
+   "vector_sha256": "40aadcdc29ed4b387b1590068a21522ae80d34af27267d5c8c488534e50468c0"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 4,
+   "text": "n fetal thymus, spleen, and human B-cell and macrophage cell lines, as well as in fetal spinal cord. These findings clearly link the expression of exons encoding the autoimmunogen/encephalitogen MBP in the central nervous system to cells and tissues of the immune system through normal expression of the Golli-MBP gene.",
+   "hash": "a841f9781499bb764b10d1ae865ef74b0b76ef20ce2d84dc83280c9435e9d38c",
+   "vector_sha256": "ea807465e937252aba136a2d1515b66a558c17197d63148ae5037c81dd9eedba"
+  },
+  {
+   "url": "beir:19238",
+   "chunk_index": 5,
+   "text": "us system to cells and tissues of the immune system through normal expression of the Golli-MBP gene. They also establish that this genetic locus, which includes the MBP gene, is conserved among species, providing further evidence that the MBP transcription unit is an integral part of the Golli transcription unit and suggest that this structural arrangement is important for the genetic function and/or regulation of these genes.",
+   "hash": "5614d504e10c5cf94ce309bb4b8cb278d129712c0a6bb42343402ebb5978051f",
+   "vector_sha256": "04b5b135caf3aba11fd30152b7ca31cc9fc0a036d3986ee01ed0a3de49ebb366"
+  },
+  {
+   "url": "beir:195352",
+   "chunk_index": 0,
+   "text": "Insulin action and resistance in obesity and type 2 diabetes Nutritional excess is a major forerunner of type 2 diabetes. It enhances the secretion of insulin, but attenuates insulin's metabolic actions in the liver, skeletal muscle and adipose tissue. However, conflicting evidence indicates a lack of knowledge of the timing of these events during the development of obesity and diabetes, pointing to a key gap in our understanding of metabolic disease.",
+   "hash": "555ae05e71a702c8e9c95d1f62c7ec43ef692d355c03a2d32e62135eae506698",
+   "vector_sha256": "8930e14f8f4fb18e1c68da4fd2b33a90f52ce2d99796cc4029aeab42bf63c426"
+  },
+  {
+   "url": "beir:195352",
+   "chunk_index": 1,
+   "text": "evelopment of obesity and diabetes, pointing to a key gap in our understanding of metabolic disease. This Perspective reviews alternate viewpoints and recent results on the temporal and mechanistic connections between hyperinsulinemia, obesity and insulin resistance. Although much attention has addressed early steps in the insulin signaling cascade, insulin resistance in obesity seems to be largely elicited downstream of these steps.",
+   "hash": "e5e61504c67391e77b27a610e52bcd21fa03f2a5950aa352f04c5d20c3c4561b",
+   "vector_sha256": "bc087b4a3faec8d377076e2f771581cfc5c6419740aeb9ab8edb4f34fc201622"
+  },
+  {
+   "url": "beir:195352",
+   "chunk_index": 2,
+   "text": "aling cascade, insulin resistance in obesity seems to be largely elicited downstream of these steps. New findings also connect insulin resistance to extensive metabolic cross-talk between the liver, adipose tissue, pancreas and skeletal muscle. These and other advances over the past 5 years offer exciting opportunities and daunting challenges for the development of new therapeutic strategies for the treatment of type 2 diabetes.",
+   "hash": "188430de1ecb7787562c58d486a3dcbd17b39425bc18adcb7111ad0720213a0e",
+   "vector_sha256": "aa271bc627b2e61579bf8551efb7ad38c29ecae86869999309be11c574423f7a"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 0,
+   "text": "Effect of lowering blood pressure on cardiovascular events and mortality in patients on dialysis: a systematic review and meta-analysis of randomised controlled trials BACKGROUND Patients undergoing dialysis have a substantially increased risk of cardiovascular mortality and morbidity.",
+   "hash": "979b521b7ca6b8b74394484890e1968ec6022c74d0948a8d1e7787e70cec6cc2",
+   "vector_sha256": "6efd02dc1f8bdd2d216dada0e0b085ac72b7f0d68238ee1cb844805e047dd9e0"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 1,
+   "text": "s undergoing dialysis have a substantially increased risk of cardiovascular mortality and morbidity. Although several trials have shown the cardiovascular benefits of lowering blood pressure in the general population, there is uncertainty about the efficacy and tolerability of reducing blood pressure in patients on dialysis. We did a systematic review and meta-analysis to assess the effect of blood pressure lowering in patients on dialysis.",
+   "hash": "e73f133b570a6f45f4e362306996664050cbb767eef77468c5a09edc67733b5a",
+   "vector_sha256": "35fc27cfc7e935e846843f814c53c8b5c4d24260bfb2eb0f19dfa369a9155557"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 2,
+   "text": "ic review and meta-analysis to assess the effect of blood pressure lowering in patients on dialysis. METHODS We systematically searched Medline, Embase, and the Cochrane Library database for trials reported between 1950 and November, 2008, without language restriction. We extracted a standardised dataset from randomised controlled trials of blood pressure lowering in patients on dialysis that reported cardiovascular outcomes. Meta-analysis was done with a random effects model.",
+   "hash": "d5876972fba9701a298a50e40add51f1f5e13356bbe0671b1eabe08ff6085d10",
+   "vector_sha256": "3ae040779a574a9dc71c5b5e84e085c2b099b510102139d824fb51af86a801a4"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 3,
+   "text": "dialysis that reported cardiovascular outcomes. Meta-analysis was done with a random effects model. FINDINGS We identified eight relevant trials, which provided data for 1679 patients and 495 cardiovascular events. Weighted mean systolic blood pressure was 4.5 mm Hg lower and diastolic blood pressure 2.3 mm Hg lower in actively treated patients than in controls. Blood pressure lowering treatment was associated with lower risks of cardiovascular events (RR 0.71, 95% CI 0.55-0.92; p=0.",
+   "hash": "17e34c4b30c681f491c88859bafb6f565ca8c6da643d13879c981e957ecb8af4",
+   "vector_sha256": "a636ab0b6fdf7e0f5d9d60e71a5d930c6825602e7f1669544dfe666411131c2a"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 4,
+   "text": "treatment was associated with lower risks of cardiovascular events (RR 0.71, 95% CI 0.55-0.92; p=0.009), all-cause mortality (RR 0.80, 0.66-0.96; p=0.014), and cardiovascular mortality (RR 0.71, 0.50-0.99; p=0.044) than control regimens. The effects seem to be consistent across a range of patient groups included in the studies.",
+   "hash": "ef6188c0bf0b4f963731a44021bc2bf8d4ba9431fd24f84d95c45641932fd5cb",
+   "vector_sha256": "fb3377b53488a5041c021299f895cd388990f4afedfed952b0d008095d4f86f5"
+  },
+  {
+   "url": "beir:202259",
+   "chunk_index": 5,
+   "text": "egimens. The effects seem to be consistent across a range of patient groups included in the studies. INTERPRETATION Treatment with agents that lower blood pressure should routinely be considered for individuals undergoing dialysis to reduce the very high cardiovascular morbidity and mortality rate in this population.",
+   "hash": "87d4f554b3ccc0b7ee917bdb225464eaad4858d21b3f6c3dea640419e02e4100",
+   "vector_sha256": "41e9574cb5e9888f2ce0dc21921227f93c01f4ae2ecc5c45222fd312a4553154"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 0,
+   "text": "Interaction of an adenovirus E3 14.7-kilodalton protein with a novel tumor necrosis factor alpha-inducible cellular protein containing leucine zipper domains. Early region 3 (E3) of group C human adenoviruses (Ad) encodes several inhibitors of tumor necrosis factor alpha (TNF-alpha) cytolysis, including an E3 14.7-kDa protein (E3-14.7K) and a heterodimer containing two polypeptides of 10.4 and 14.5 kDa.",
+   "hash": "3bf1a8442f76566474b001374b6d86e509f1fb92f39442be147025bcb02e2bc3",
+   "vector_sha256": "94c6761fdc81524bfab431369a447ab8686762a47dff0f5779d810a63f5391ff"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 1,
+   "text": "n E3 14.7-kDa protein (E3-14.7K) and a heterodimer containing two polypeptides of 10.4 and 14.5 kDa. To understand the mechanism by which the viral proteins inhibit TNF-alpha functions, the E3-14.7K protein was used to screen a HeLa cell cDNA library to search for interacting proteins in the yeast two-hybrid system. A novel protein containing multiple leucine zipper domains without any significant homology with any known protein was identified and has been named FIP-2 (for 14.",
+   "hash": "ca568557a6e56a9ed07956fe48ebde9bcec2d45d4cea42c8911345ebfb43ad17",
+   "vector_sha256": "3795b145f944fd3c8423d0e0ab98c3e1e37a373685f611826cf5438e45c59f00"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 2,
+   "text": "out any significant homology with any known protein was identified and has been named FIP-2 (for 14.7K-interacting protein). FIP-2 interacted with E3-14.7K both in vitro and in vivo. It colocalized with Ad E3-14.7K in the cytoplasm, especially near the nuclear membrane, and caused redistribution of the viral protein. FIP-2 by itself does not cause cell death; however, it can reverse the protective effect of E3-14.",
+   "hash": "10d8361d665708299013b11a87182ff22f6d357ec8577519e993f358b1ffdeaa",
+   "vector_sha256": "0213b8438489f83826ca0a57f564a9be2fc5b517738ee5b3ba0b7bf108bf5ae0"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 3,
+   "text": ". FIP-2 by itself does not cause cell death; however, it can reverse the protective effect of E3-14.7K on cell killing induced by overexpression of the intracellular domain of the 55-kDa TNF receptor or by RIP, a death protein involved in the TNF-alpha and Fas apoptosis pathways. Deletion analysis indicates that the reversal effect of FIP-2 depends on its interaction with E3-14.7K.",
+   "hash": "aba7a48e5e7ad62eee30231ab7ffb9852416d36a8b900b16501e4daf547068aa",
+   "vector_sha256": "db3d58cd3b343d372475758e319835bab0e9fd885f190de6b0552e8311d7d326"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 4,
+   "text": "etion analysis indicates that the reversal effect of FIP-2 depends on its interaction with E3-14.7K. Three major mRNA forms of FIP-2 have been detected in multiple human tissues, and expression of the transcripts was induced by TNF-alpha treatment in a time-dependent manner in two different cell lines. FIP-2 has consensus sequences for several potential posttranslational modifications. These data suggest that FIP-2 is one of the cellular targets for Ad E3-14.",
+   "hash": "7383bb87267fb565d2643268053e3c9d1e821517cc99de9f1304593e3d9c1570",
+   "vector_sha256": "5c40e0f5b1931504710ced2185a88adf3c66e4e61012db8a66eae1d74b1ddb74"
+  },
+  {
+   "url": "beir:207972",
+   "chunk_index": 5,
+   "text": "nslational modifications. These data suggest that FIP-2 is one of the cellular targets for Ad E3-14.7K and that its mechanism of affecting cell death involves the TNF receptor, RIP, or a downstream molecule affected by either of these two molecules.",
+   "hash": "e6cccf5f0bb1f57945d81e222e81556240cfe40da10534a48f21a8c5d9426c59",
+   "vector_sha256": "0c76a36e63d87a8683d4e36530c9fc32a1aedfbab22d2f465b5ff4a790947a31"
+  },
+  {
+   "url": "beir:213017",
+   "chunk_index": 0,
+   "text": "PML induces compaction, TRF2 depletion and DNA damage signaling at telomeres and promotes their alternative lengthening. The alternative lengthening of telomeres (ALT) mechanism allows cancer cells to escape senescence and apoptosis in the absence of active telomerase. A characteristic feature of this pathway is the assembly of ALT-associated promyelocytic leukemia (PML) nuclear bodies (APBs) at telomeres.",
+   "hash": "5d88dbe6071e493d3a00bb3ec181f77608327705717e2f74fbeaf9fd387b8f70",
+   "vector_sha256": "23e870afbb577f1aa2e71541a90fe4a84e3efc02821b0319d055b0edb32c9ca5"
+  },
+  {
+   "url": "beir:213017",
+   "chunk_index": 1,
+   "text": "y is the assembly of ALT-associated promyelocytic leukemia (PML) nuclear bodies (APBs) at telomeres. Here, we dissected the role of APBs in a human ALT cell line by performing an RNA interference screen using an automated 3D fluorescence microscopy platform and advanced 3D image analysis. We identified 29 proteins that affected APB formation, which included proteins involved in telomere and chromatin organization, protein sumoylation and DNA repair.",
+   "hash": "a7afa0f9e688ba5c1ac061f11512184859fdc6c0a9eea6b7bd8ac447a112437d",
+   "vector_sha256": "5944de1f414e8a66dc1e0a48bdcf0d0340b0829062830f00834ea5dc54712503"
+  },
+  {
+   "url": "beir:213017",
+   "chunk_index": 2,
+   "text": "cluded proteins involved in telomere and chromatin organization, protein sumoylation and DNA repair. By integrating and extending these findings, we found that APB formation induced clustering of telomere repeats, telomere compaction and concomitant depletion of the shelterin protein TRF2 (also known as TERF2).",
+   "hash": "63112115fd85310f94abbb20bab449c409e893989e23b32bf39091ecfe7e74d0",
+   "vector_sha256": "ff80e5bf82cfd8019e6cf88d2adc4cc29b103a1e3730a14d0e95bbbb7bc77b40"
+  },
+  {
+   "url": "beir:213017",
+   "chunk_index": 3,
+   "text": ", telomere compaction and concomitant depletion of the shelterin protein TRF2 (also known as TERF2). These APB-dependent changes correlated with the induction of a DNA damage response at telomeres in APBs as evident by a strong enrichment of the phosphorylated form of the ataxia telangiectasia mutated (ATM) kinase.",
+   "hash": "203501ed4b928a49ac36cf351aa02b1f594bf7f1a0fc970e8b63c64958d7bb2a",
+   "vector_sha256": "c9e0cc8a436d69cf58e34ad8217ab52200f5aeee7b5102e28ca50d864f083a2f"
+  },
+  {
+   "url": "beir:213017",
+   "chunk_index": 4,
+   "text": "by a strong enrichment of the phosphorylated form of the ataxia telangiectasia mutated (ATM) kinase. Accordingly, we propose that APBs promote telomere maintenance by inducing a DNA damage response in ALT-positive tumor cells through changing the telomeric chromatin state to trigger ATM phosphorylation.",
+   "hash": "6e9b63ad8f871e3b7d9533b65892b13cf43dff679d0eb0a4085f64ba2269448a",
+   "vector_sha256": "cdb1443d8b025733aac2e46c7f1c077a18b30908be38b4c0f18b3e95d9d280a1"
+  },
+  {
+   "url": "beir:219475",
+   "chunk_index": 0,
+   "text": "Gr-1+CD11b+ myeloid cells tip the balance of immune protection to tumor promotion in the premetastatic lung. The mechanisms by which a primary tumor affects a selected distant organ before tumor cell arrival remain to be elucidated. This report shows that Gr-1+CD11b+ cells are significantly increased in lungs of mice bearing mammary adenocarcinomas before tumor cell arrival.",
+   "hash": "215743b16cedff340e0c7241b8b05985199b7373bc8ee957cb075a3a52756d49",
+   "vector_sha256": "e53286c513beb0790113fc22dd838542e51ae80546093de5f5a0478c9e774db2"
+  },
+  {
+   "url": "beir:219475",
+   "chunk_index": 1,
+   "text": "significantly increased in lungs of mice bearing mammary adenocarcinomas before tumor cell arrival. In the premetastatic lungs, these immature myeloid cells significantly decrease IFN-gamma production and increase proinflammatory cytokines. In addition, they produce large quantities of matrix metalloproteinase 9 (MMP9) and promote vascular remodeling. Deletion of MMP9 normalizes aberrant vasculature in the premetastatic lung and diminishes lung metastasis.",
+   "hash": "4690f1babe1a5beae086a3edff18291ff52ad8439ca5126d4a9d91094cfe2dc8",
+   "vector_sha256": "c1100de64734cccdbf75a3c2fad6bbbbcb84a8a9a82dd79b496df03325785d2e"
+  },
+  {
+   "url": "beir:219475",
+   "chunk_index": 2,
+   "text": "on of MMP9 normalizes aberrant vasculature in the premetastatic lung and diminishes lung metastasis. The production and activity of MMP9 is selectively restricted to lungs and organs with a large number of Gr-1+CD11b+ cells. Our work reveals a novel protumor mechanism for Gr-1+CD11b+ cells that changes the premetastatic lung into an inflammatory and proliferative environment, diminishes immune protection, and promotes metastasis through aberrant vasculature formation.",
+   "hash": "63f34c909a7316aa3a437dd49c9d8f232ecb1f0e6b790fd0137f79d0299a1dc5",
+   "vector_sha256": "05d250b47c1d5915e8dc526a3c0036500335d78cc2ac51f42bb066c4846dce0a"
+  },
+  {
+   "url": "beir:219475",
+   "chunk_index": 3,
+   "text": "nment, diminishes immune protection, and promotes metastasis through aberrant vasculature formation. Thus, inhibition of Gr-1+CD11b+ cells could normalize the premetastatic lung environment, improve host immunosurveillance, and inhibit tumor metastasis.",
+   "hash": "ab25a16afecd6ec4e5f9df6f77878de00d703eef160bd796d5df8cc2caa6f48d",
+   "vector_sha256": "5bc2192b09f1718424e014d4872fd8285990d28a1ee49e9f0c21892687480d10"
+  },
+  {
+   "url": "beir:226488",
+   "chunk_index": 0,
+   "text": "Activin/Nodal signalling in stem cells. Activin/Nodal growth factors control a broad range of biological processes, including early cell fate decisions, organogenesis and adult tissue homeostasis. Here, we provide an overview of the mechanisms by which the Activin/Nodal signalling pathway governs stem cell function in these different stages of development.",
+   "hash": "4287f5e407e39f01da1ca64e1cc794b77f23fd7e06aa9977f7c178ff0fcc755e",
+   "vector_sha256": "f659cac9ba70885d5abf63ed217b864a8eb4aec8ebfb70eb4a768c93f06709ab"
+  },
+  {
+   "url": "beir:226488",
+   "chunk_index": 1,
+   "text": "ctivin/Nodal signalling pathway governs stem cell function in these different stages of development. We describe recent findings that associate Activin/Nodal signalling to pathological conditions, focusing on cancer stem cells in tumorigenesis and its potential as a target for therapies. Moreover, we will discuss future directions and questions that currently remain unanswered on the role of Activin/Nodal signalling in stem cell self-renewal, differentiation and proliferation.",
+   "hash": "3f273d22c5a6874c5cc6abcc7c7d5086c682c183bdb759d3cb5b96e7a9ce2d11",
+   "vector_sha256": "1bb0fafd452a7479e598f8df21f133b0e6ac4446d1b165e67c9c04dda245f2e9"
+  },
+  {
+   "url": "beir:236204",
+   "chunk_index": 0,
+   "text": "Distinct RNA-dependent RNA polymerases are required for RNAi triggered by double-stranded RNA versus truncated transgenes in Paramecium tetraurelia In many eukaryotes, RNA-dependent RNA polymerases (RdRPs) play key roles in the RNAi pathway. They have been implicated in the recognition and processing of aberrant transcripts triggering the process, and in amplification of the silencing response.",
+   "hash": "fa6292e48c704004eeff4c89c4a7d0a883f78aa374af3b746a713bb6114b0dc4",
+   "vector_sha256": "7df50744b6fcaacaba304f69a276fb217bcca65783e17cfbe888009f352ec12b"
+  },
+  {
+   "url": "beir:236204",
+   "chunk_index": 1,
+   "text": "sing of aberrant transcripts triggering the process, and in amplification of the silencing response. We have tested the functions of RdRP genes from the ciliate Paramecium tetraurelia in experimentally induced and endogenous mechanisms of gene silencing. In this organism, RNAi can be triggered either by high-copy, truncated transgenes or by directly feeding cells with double-stranded RNA (dsRNA).",
+   "hash": "c3648b633afcca524d32c5259b532323d4a8e1f922bd335db825af82c80ad5a2",
+   "vector_sha256": "9bb76f251ec50d284920ec0d24f5ca11b2655bbf791e60bafd9854c81d5761a3"
+  },
+  {
+   "url": "beir:236204",
+   "chunk_index": 2,
+   "text": "er by high-copy, truncated transgenes or by directly feeding cells with double-stranded RNA (dsRNA). Surprisingly, dsRNA-induced silencing depends on the putatively functional RDR1 and RDR2 genes, which are required for the accumulation of both primary siRNAs and a distinct class of small RNAs suggestive of secondary siRNAs. In contrast, a third gene with a highly divergent catalytic domain, RDR3, is required for siRNA accumulation when RNAi is triggered by truncated transgenes.",
+   "hash": "95a24a14c1458188ffee17731a3952aac4602f49e295578e4afffa772b31b05f",
+   "vector_sha256": "8cc40628b287790528d898899979b27d1fc0dcebf324902e6ef7097a38b8f504"
+  },
+  {
+   "url": "beir:236204",
+   "chunk_index": 3,
+   "text": "tic domain, RDR3, is required for siRNA accumulation when RNAi is triggered by truncated transgenes. Our data further implicate RDR3 in the accumulation of previously described endogenous siRNAs and in the regulation of the surface antigen gene family. While only one of these genes is normally expressed in any clonal cell line, the knockdown of RDR3 leads to co-expression of multiple antigens.",
+   "hash": "caa688fff6d913f15c1dd482b818432f967132c56258a9dc9c820c4bacfc14eb",
+   "vector_sha256": "e253d00e5223fcc0ca24cfeba2927091c1d805bda24817d793892eabdc96c593"
+  },
+  {
+   "url": "beir:236204",
+   "chunk_index": 4,
+   "text": "xpressed in any clonal cell line, the knockdown of RDR3 leads to co-expression of multiple antigens. These results provide evidence for a functional specialization of Paramecium RdRP genes in distinct RNAi pathways operating during vegetative growth.",
+   "hash": "4b436a6aeed7edf0d62401433f67fb81351805fcec5d4a35945a4a43fe81d342",
+   "vector_sha256": "e7566a7dfa82670c7f9da010b7e539ae7588d1f0546621ca25439b1d1f9bd03a"
+  },
+  {
+   "url": "beir:238409",
+   "chunk_index": 0,
+   "text": "Mechanisms of Renal Cell Apoptosis Induced by Cyclosporine A: A Systematic Review of in vitro Studies Background:Chronic cyclosporine A (CsA) nephrotoxicity (CCN) is a major cause of chronic renal dysfunction and has no effective clinical interventions yet. Objective: To reveal the mechanisms of renal cell apoptosis in CCN, we analyzed all in vitro studies of such mechanisms.",
+   "hash": "21925bf5ec4ea868f4c81a11db837a2c44fc4ad8fe7b103cb4312e233a63c922",
+   "vector_sha256": "b7bbd1d332a5a8568e8599864f6a95eb8f8c13743ed89dc0424ee83636f22a62"
+  },
+  {
+   "url": "beir:238409",
+   "chunk_index": 1,
+   "text": "the mechanisms of renal cell apoptosis in CCN, we analyzed all in vitro studies of such mechanisms. Methods: We collected all in vitro studies about the mechanisms of renal cell apoptosis induced by CsA in Medline (1966 to July 2010), Embase (1980 to July 2010) and ISI (1986 to July 2010), evaluated their quality according to in vitro standards and extracted data following the PICOS principles and synthesized the data.",
+   "hash": "42e7847109ac4e8958b9d118da28853f4685a957d86ac3f4045475d8129a4aa7",
+   "vector_sha256": "ce7539756e280ab3bdcbf7f587fec1fb6036a3340ce3f5736dcfb45f6f37eed6"
+  },
+  {
+   "url": "beir:238409",
+   "chunk_index": 2,
+   "text": "ng to in vitro standards and extracted data following the PICOS principles and synthesized the data. Results: First,CsA could upregulate Fas and Fas-L expression, increase FADD and apoptosis enzymes (caspase-2, -3, -4, -7, -8, -9 and -10) and downregulate the Bcl-2 and Bcl-xL. Second, CsA could induce oxidative stress and damage the antioxidant defense system. Third, CsA could increase the expression of HERP, GRP78 and CHOP.",
+   "hash": "5b875576c8a1b498e3cf538f714f2a057430a95bcb12258b517bfbf40c5d4982",
+   "vector_sha256": "262abea22400a2f9ae0b0889a854251f6b9c962f3df1a9f32098e642138dc1d3"
+  },
+  {
+   "url": "beir:238409",
+   "chunk_index": 3,
+   "text": "ge the antioxidant defense system. Third, CsA could increase the expression of HERP, GRP78 and CHOP. Fourth, CsA could induce renal cell apoptosis and increase their iNOS and p53 expression in cultured cells. Conclusions: At least four pathways are involved in renal cell apoptosis induced by CsA in different cell species. Caspases might be their final common pathway in vitro. They might all provide potential points for interventions, but these need to be confirmed in vivo.",
+   "hash": "cd189bea0fa748e9d4f8db02e22f0315581ee46eda152bbee0d2232eeb54eb81",
+   "vector_sha256": "82af0a5cec89b14845bf3a931e6130efffa42bde4875b71cc6641e7ec961c8ed"
+  },
+  {
+   "url": "beir:243694",
+   "chunk_index": 0,
+   "text": "Blood stem cells emerge from aortic endothelium by a novel type of cell transition The ontogeny of haematopoietic stem cells (HSCs) during embryonic development is still highly debated, especially their possible lineage relationship to vascular endothelial cells. The first anatomical site from which cells with long-term HSC potential have been isolated is the aorta-gonad-mesonephros (AGM), more specifically the vicinity of the dorsal aortic floor.",
+   "hash": "f7b51b3200b23158411a2caec83902cbbf4663b62bbedb1a9a61146c3c1a5712",
+   "vector_sha256": "8f9cfe8b96cd556c5aba44dc5173eefeeeef91c6b052773e3c7bb4c0ad2ec1c0"
+  },
+  {
+   "url": "beir:243694",
+   "chunk_index": 1,
+   "text": "ted is the aorta-gonad-mesonephros (AGM), more specifically the vicinity of the dorsal aortic floor. But although some authors have presented evidence that HSCs may arise directly from the aortic floor into the dorsal aortic lumen, others support the notion that HSCs first emerge within the underlying mesenchyme.",
+   "hash": "f3ae774f6cda9e5a1172752b7c924dd2eae906ec5f4f7b966455300ac2543cf9",
+   "vector_sha256": "0aed4008ad41a73bda1b1352371518383d5c639b02ab555d719dde02434c8b3e"
+  },
+  {
+   "url": "beir:243694",
+   "chunk_index": 2,
+   "text": "sal aortic lumen, others support the notion that HSCs first emerge within the underlying mesenchyme. Here we show by non-invasive, high-resolution imaging of live zebrafish embryos, that HSCs emerge directly from the aortic floor, through a stereotyped process that does not involve cell division but a strong bending then egress of single endothelial cells from the aortic ventral wall into the sub-aortic space, and their concomitant transformation into haematopoietic cells.",
+   "hash": "206c9ad10c872ac3a0bd79dde87ba842adae83af706ba2520da615116f30cabf",
+   "vector_sha256": "1f784a00b47de0fdd32ff3891a483521844dd1f1d7700b69b4788a9b00e153ab"
+  },
+  {
+   "url": "beir:243694",
+   "chunk_index": 3,
+   "text": "tral wall into the sub-aortic space, and their concomitant transformation into haematopoietic cells. The process is polarized not only in the dorso-ventral but also in the rostro-caudal versus medio-lateral direction, and depends on Runx1 expression: in Runx1-deficient embryos, the exit events are initially similar, but much rarer, and abort into violent death of the exiting cell.",
+   "hash": "73d277f845ecb9bcb5bff4d671e9e64f1f4c4b325008518c070012eea1994242",
+   "vector_sha256": "6d148f77850960c821d448c2a1a5c1e442bdc77e78dd590822b5bba93bad3364"
+  },
+  {
+   "url": "beir:243694",
+   "chunk_index": 4,
+   "text": "exit events are initially similar, but much rarer, and abort into violent death of the exiting cell. These results demonstrate that the aortic floor is haemogenic and that HSCs emerge from it into the sub-aortic space, not by asymmetric cell division but through a new type of cell behaviour, which we call an endothelial haematopoietic transition.",
+   "hash": "a577a360bb4c15a131ca350541b12ad179562c361a69c9bc4a39bc75b88e8a9b",
+   "vector_sha256": "8a6b1a7a3824b2f5667a0ad50a98a14d2e9dddc5d7361e6b19b781e28559e59f"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 0,
+   "text": "Probable person to person transmission of novel avian influenza A (H7N9) virus in Eastern China, 2013: epidemiological investigation OBJECTIVE To determine whether the novel avian influenza H7N9 virus can transmit from person to person and its efficiency. DESIGN Epidemiological investigations conducted after a family cluster of two patients with avian H7N9 in March 2013. SETTING Wuxi, Eastern China. PARTICIPANTS Two patients, their close contacts, and relevant environments.",
+   "hash": "46ad246c5cd83a18ecc2d071e91fd9e56933a4b254008be66e91c457824201d9",
+   "vector_sha256": "69b5a228342b7bede947bfab478611a012017503e2f8e704c20e071695dcc74a"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 1,
+   "text": "ING Wuxi, Eastern China. PARTICIPANTS Two patients, their close contacts, and relevant environments. Samples from the patients and environments were collected and tested by real time reverse transcriptase-polymerase chain reaction (rRT-PCR), viral culture, and haemagglutination inhibition assay. Any contacts who became ill had samples tested for avian H7N9 by rRT-PCR. Paired serum samples were obtained from contacts for serological testing by haemagglutination inhibition assays.",
+   "hash": "5d479fd3b5a55376cb4c120e9cd9b7413b7193431b267bf4d598b3edd128443d",
+   "vector_sha256": "ca7e10ac591d31dd3d12f6ff32bc3953643b8031977206a8e77b42ae763f52fd"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 2,
+   "text": "samples were obtained from contacts for serological testing by haemagglutination inhibition assays. MAIN OUTCOMES MEASURES Clinical data, history of exposure before the onset of illnesses, and results of laboratory testing of pathogens and further analysis of sequences and phylogenetic tree to isolated strains. RESULTS The index patient became ill five to six days after his last exposure to poultry.",
+   "hash": "2f435b15b85eab64812e2cb9d90d4a47500ab795eabf6b38e9b223c1a09d941a",
+   "vector_sha256": "7d00276e7484d07f3bf0250f913893ccf61d9970349e59ea51dbb350eceed7c4"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 3,
+   "text": "d strains. RESULTS The index patient became ill five to six days after his last exposure to poultry. The second patient, his daughter aged 32, who provided unprotected bedside care in the hospital, had no known exposure to poultry. She developed symptoms six days after her last contact with her father. Two strains were isolated successfully from the two patients. Genome sequence and analyses of phylogenetic trees showed that both viruses were almost genetically identical.",
+   "hash": "05cdb81565b79793ce9ec27b2c07f55d6c8aa12d2da4bf234bd7ef8f190c7b43",
+   "vector_sha256": "66d1331f834e4030722af97442f3aab3b6d49e8a96f627b726e2221f22cbd06a"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 4,
+   "text": "uence and analyses of phylogenetic trees showed that both viruses were almost genetically identical. Forty three close contacts of both patients were identified. One had mild illness but had negative results for avian H7N9 by rRT-PCR. All 43 close contacts tested negative for haemagglutination inhibition antibodies specific for avian H7N9.",
+   "hash": "fda1a638ec4e54c9869cc0cb4c1a70255c45d232a36008e3b1f12de2557d4452",
+   "vector_sha256": "d3f62faa49c4bdb7150a61d9a7dbb01d059a0d3365a895726ea1bec38bf60637"
+  },
+  {
+   "url": "beir:253672",
+   "chunk_index": 5,
+   "text": "close contacts tested negative for haemagglutination inhibition antibodies specific for avian H7N9. CONCLUSIONS The infection of the daughter probably resulted from contact with her father (the index patient) during unprotected exposure, suggesting that in this cluster the virus was able to transmit from person to person. The transmissibility was limited and non-sustainable.",
+   "hash": "af2ffbafe555f61b7fb1a28c449fe4c423625c0b274e2fc8a39500e256addddb",
+   "vector_sha256": "286a581c55aaa89464dbc638ccadd66b7f36d4b79132aa5942febf68e2028e90"
+  },
+  {
+   "url": "beir:263364",
+   "chunk_index": 0,
+   "text": "Genetic Variation in the Interleukin-28B Gene Is Associated with Spontaneous Clearance and Progression of Hepatitis C Virus in Moroccan Patients BACKGROUND Genetic variation in the IL28B gene has been strongly associated with treatment outcomes, spontaneous clearance and progression of the hepatitis C virus infection (HCV). The aim of the present study was to investigate the role of polymorphisms at this locus with progression and outcome of HCV infection in a Moroccan population.",
+   "hash": "e20b2bb4bee8a45ba2b2fe259213e433e2393309b15800d2f0172b7352f3afd4",
+   "vector_sha256": "178852ac7afa2ff89a53c04488974779a68371aa190d34ac6ed7bf6035a7dcef"
+  },
+  {
+   "url": "beir:263364",
+   "chunk_index": 1,
+   "text": "polymorphisms at this locus with progression and outcome of HCV infection in a Moroccan population. METHODS We analyzed a cohort of 438 individuals among them 232 patients with persistent HCV infection, of whom 115 patients had mild chronic hepatitis and 117 had advanced liver disease (cirrhosis and hepatocellular carcinoma), 68 individuals who had naturally cleared HCV and 138 healthy subjects.",
+   "hash": "ca7e22e6260e03813420896f23d06c74bd5bf868337285c4dc0f777719a0cd5c",
+   "vector_sha256": "6b81f28f64b8c89a450c593f5a153e9b9fae6b819b1e9fc282b3434a99a2dbca"
+  },
+  {
+   "url": "beir:263364",
+   "chunk_index": 2,
+   "text": "nd hepatocellular carcinoma), 68 individuals who had naturally cleared HCV and 138 healthy subjects. The IL28B SNPs rs12979860 and rs8099917 were genotyped using a TaqMan 5' allelic discrimination assay. RESULTS The protective rs12979860-C and rs8099917-T alleles were more common in subjects with spontaneous clearance (77.9% vs 55.2%; p = 0.00001 and 95.6% vs 83.2%; p = 0.0025, respectively). Individuals with clearance were 4.69 (95% CI, 1.99-11.",
+   "hash": "d09d5a8470ac02bd689f236e46fc5530e51d9c2aaa212837d6d5ec372f29b50a",
+   "vector_sha256": "f2692f7e0ca7e8dfad4975d9a0aae01b9c318eb5d3889ca8fba5360b7afbec77"
+  },
+  {
+   "url": "beir:263364",
+   "chunk_index": 3,
+   "text": "nd 95.6% vs 83.2%; p = 0.0025, respectively). Individuals with clearance were 4.69 (95% CI, 1.99-11.07) times more likely to have the C/C genotype for rs12979860 polymorphism (p = 0.0017) and 3.55 (95% CI, 0.19-66.89) times more likely to have the T/T genotype at rs8099917. Patients with advanced liver disease carried the rs12979860-T/T genotype more frequently than patients with mild chronic hepatitis C (OR = 1.89; 95% CI, 0.99-3.61; p = 0.",
+   "hash": "0a7ccca83dc0256d83750d7c8a36c3b70e0c12332422e80bd535f9fc0ba48d37",
+   "vector_sha256": "32632de6f815ce8a03030273053a6f31320dbf88772c0ef432941a0a0d191c9d"
+  },
+  {
+   "url": "beir:263364",
+   "chunk_index": 4,
+   "text": "pe more frequently than patients with mild chronic hepatitis C (OR = 1.89; 95% CI, 0.99-3.61; p = 0.0532) and this risk was even more pronounced when we compared them with healthy controls (OR = 4.27; 95% CI, 2.08-8.76; p = 0.0005). The rs8099917-G allele was also associated with advanced liver disease (OR = 2.34; 95% CI, 1.40-3.93; p = 0.0100). CONCLUSIONS In the Moroccan population, polymorphisms near the IL28B gene play a role both in spontaneous clearance and progression of HCV infection.",
+   "hash": "908c5e5b2d0d1c0fd3068e43e16733e31e8505c0362a8c8ff80d36d7aac1f4dd",
+   "vector_sha256": "ce9d58259751dcdb17ceec5d94e42db5984b4b24cbe23f8f3c52e4430e00473e"
+  },
+  {
+   "url": "beir:266641",
+   "chunk_index": 0,
+   "text": "CD127 expression inversely correlates with FoxP3 and suppressive function of human CD4+ T reg cells Regulatory T (T reg) cells are critical regulators of immune tolerance. Most T reg cells are defined based on expression of CD4, CD25, and the transcription factor, FoxP3. However, these markers have proven problematic for uniquely defining this specialized T cell subset in humans. We found that the IL-7 receptor (CD127) is down-regulated on a subset of CD4+ T cells in peripheral blood.",
+   "hash": "dbafba140c2490d41ac68b0e008f185ca569ba1e2d49b197c5951f9b538b6a3e",
+   "vector_sha256": "4e465f529b731c59cb2d60d7edde4620cdb9460b1c00967b172cba7f9a01520b"
+  },
+  {
+   "url": "beir:266641",
+   "chunk_index": 1,
+   "text": "nd that the IL-7 receptor (CD127) is down-regulated on a subset of CD4+ T cells in peripheral blood. We demonstrate that the majority of these cells are FoxP3+, including those that express low levels or no CD25. A combination of CD4, CD25, and CD127 resulted in a highly purified population of T reg cells accounting for significantly more cells that previously identified based on other cell surface markers. These cells were highly suppressive in functional suppressor assays.",
+   "hash": "873661ce070803155068224466a2b9a7705138af9c121a4e14a745b20780e043",
+   "vector_sha256": "83f1766e6616d5ae67008dc6f57f1050a025679655af62dbeb4366f0b87ced01"
+  },
+  {
+   "url": "beir:266641",
+   "chunk_index": 2,
+   "text": "on other cell surface markers. These cells were highly suppressive in functional suppressor assays. In fact, cells separated based solely on CD4 and CD127 expression were anergic and, although representing at least three times the number of cells (including both CD25+CD4+ and CD25−CD4+ T cell subsets), were as suppressive as the “classic” CD4+CD25hi T reg cell subset.",
+   "hash": "d7abace30198d3c7534d7cb82d69da5beba1cc9c7ad081d0f6c37678a090b727",
+   "vector_sha256": "326bdb339692f5460fd4c5daea17c03bceaf63870b09f256e55857cd4d00bfe7"
+  },
+  {
+   "url": "beir:266641",
+   "chunk_index": 3,
+   "text": "4+ and CD25−CD4+ T cell subsets), were as suppressive as the “classic” CD4+CD25hi T reg cell subset. Finally, we show that CD127 can be used to quantitate T reg cell subsets in individuals with type 1 diabetes supporting the use of CD127 as a biomarker for human T reg cells.",
+   "hash": "a249f663d57f8caa1d143a8f4e1aa2a1982fe64daf54c77962defe3ee15a2504",
+   "vector_sha256": "c49ea174056971790d41f533e70d66df64796a2b1af8729ed3a1e12d3555ff28"
+  },
+  {
+   "url": "beir:275294",
+   "chunk_index": 0,
+   "text": "Environmental factors that influence the cutaneous production of vitamin D All vertebrates, including humans, obtain most of their daily vitamin D requirement from casual exposure to sunlight. During exposure to sunlight, the solar ultraviolet B photons (290-315 nm) penetrate into the skin where they cause the photolysis of 7-dehydrocholesterol to precholecalciferol. Once formed, precholecalciferol undergoes a thermally induced rearrangement of its double bonds to form cholecalciferol.",
+   "hash": "9fbc8e6421bcafc2663e7c9389ecf57fb4e3dffd12ed5e85508fa8b76434d823",
+   "vector_sha256": "48b4ca1b0ccde981e348db4bd8aaea98d167a2933f167075d37fb021baa9043b"
+  },
+  {
+   "url": "beir:275294",
+   "chunk_index": 1,
+   "text": "ecalciferol undergoes a thermally induced rearrangement of its double bonds to form cholecalciferol. An increase in skin pigmentation, aging, and the topical application of a sunscreen diminishes the cutaneous production of cholecalciferol. Latitude, season, and time of day as well as ozone pollution in the atmosphere influence the number of solar ultraviolet B photons that reach the earth's surface, and thereby, alter the cutaneous production of cholecalciferol.",
+   "hash": "4c3367f3be6ccb33677f8f1d2c687c2cdd42ebfcbd3009ef21a803f3f5c02cd4",
+   "vector_sha256": "4ea38bc2bf574204dd9ebbe5c297e822605613dd1feab9a9a173eb0da942915b"
+  },
+  {
+   "url": "beir:275294",
+   "chunk_index": 2,
+   "text": "tons that reach the earth's surface, and thereby, alter the cutaneous production of cholecalciferol. In Boston, exposure to sunlight during the months of November through February will not produce any significant amounts of cholecalciferol in the skin. Because windowpane glass absorbs ultraviolet B radiation, exposure of sunlight through glass windows will not result in any production of cholecalciferol.",
+   "hash": "838d31f2a51aa861821f45d95ec4ec158cb1abe0dd67d99b6ad550a904a74209",
+   "vector_sha256": "8766ba4c41260987d411de491429fbdcc3725b5e5cb5f48fa0327a048e1a73cc"
+  },
+  {
+   "url": "beir:275294",
+   "chunk_index": 3,
+   "text": "on, exposure of sunlight through glass windows will not result in any production of cholecalciferol. It is now recognized that vitamin D insufficiency and vitamin D deficiency are common in elderly people, especially in those who are infirm and not exposed to sunlight or who live at latitudes that do not provide them with sunlight-mediated cholecalciferol during the winter months.",
+   "hash": "9854607d68c9c3b3b0fa60cbdc650a4c555af13cec628fcc7eb2ed0bbdcd7e33",
+   "vector_sha256": "1b60499c84a096b702c7612057442f85f0cd2e0644c28f60018abe4ff0717f1a"
+  },
+  {
+   "url": "beir:275294",
+   "chunk_index": 4,
+   "text": "latitudes that do not provide them with sunlight-mediated cholecalciferol during the winter months. Vitamin D insufficiency and deficiency exacerbate osteoporosis, cause osteomalacia, and increase the risk of skeletal fractures. Vitamin D insufficiency and deficiency can be prevented by encouraging responsible exposure to sunlight and/or consumption of a multivitamin tablet that contains 10 micrograms (400 IU) vitamin D.",
+   "hash": "4e61ed9ee2cf445814ed46108acc12d19afd22e54f48bf9952b3d27b05b1d651",
+   "vector_sha256": "ad2bf4b779402c819b56f5d234eede8f0001b046b609b82fb37a3bb9dfe1f0d9"
+  },
+  {
+   "url": "beir:279052",
+   "chunk_index": 0,
+   "text": "Genomic imprinting in development, growth, behavior and stem cells. Genes that are subject to genomic imprinting in mammals are preferentially expressed from a single parental allele. This imprinted expression of a small number of genes is crucial for normal development, as these genes often directly regulate fetal growth. Recent work has also demonstrated intricate roles for imprinted genes in the brain, with important consequences on behavior and neuronal function.",
+   "hash": "1a8c3692320b89ce6ae917d60841fee37a498cf0df74e13926fbf831416ef96d",
+   "vector_sha256": "2db4a5544f99038b80c4581e41740378ae38530b515ba70294b9ed5d000062a3"
+  },
+  {
+   "url": "beir:279052",
+   "chunk_index": 1,
+   "text": "les for imprinted genes in the brain, with important consequences on behavior and neuronal function. Finally, new studies have revealed the importance of proper expression of specific imprinted genes in induced pluripotent stem cells and in adult stem cells. As we review here, these findings highlight the complex nature and developmental importance of imprinted genes.",
+   "hash": "06d38624c2b3a945cbf3bc9fe59e905c8b2ce2a4cbfb9e4aa41b89bc8ecee452",
+   "vector_sha256": "a49a6f3f0f129bbbb22aed56d0599196fa675cb2440eb616de1534eef3735da6"
+  },
+  {
+   "url": "beir:285794",
+   "chunk_index": 0,
+   "text": "Quantitative Detection of Hepatitis C Virus RNA by Light Cycler PCR and Comparison with Two Different PCR Assays The new Light Cycler technology was adapted to the detection of hepatitis C virus (HCV) RNA in clinical samples. Sera from 81 patients were tested by Light Cycler PCR, AMPLICOR HCV Monitor assay, and in-house PCR. Our data demonstrate that Light Cycler is a fast and reliable method for the detection and quantitation of HCV RNA.",
+   "hash": "81835a0c6f219ec54b5b6abf95ccba1a66abfd8571c080c805c34f421df02152",
+   "vector_sha256": "bd8e7bf8eee523c0ae64b6a8802060537c6adacaf5e915ef45cf2c761e3fea3b"
+  },
+  {
+   "url": "beir:293661",
+   "chunk_index": 0,
+   "text": "Targeting arginine metabolism pathway to treat arginine-dependent cancers. The significant disparities in metabolism between tumor and normal cells have inspired the development of metabolism-based anti-tumor therapeutics. Arginine is a semi-essential amino acid because normal cells can not only synthesize arginine de novo but also take up extracellular arginine.",
+   "hash": "d0d8de9bbd5ee42e45da2d283834687919a9df42d0796463eef41d261d52f87c",
+   "vector_sha256": "29c757ef45a4b67a282101100c87084565b5beb941a2c3fe682154e743cf5f66"
+  },
+  {
+   "url": "beir:293661",
+   "chunk_index": 1,
+   "text": "cause normal cells can not only synthesize arginine de novo but also take up extracellular arginine. Several types of tumors have abnormalities in arginine metabolism enzymes and completely rely on extracellular arginine to support necessary biological processes. This property is referred to as arginine auxotrophy.",
+   "hash": "1cbebed6fe0650343ab3c1489756d47a7eb5b795e7d03737f2f1090035cc6688",
+   "vector_sha256": "4903763c90693a5b78594d1e302c71514e1fe00548804186e92f4a4907284c62"
+  },
+  {
+   "url": "beir:293661",
+   "chunk_index": 2,
+   "text": "nine to support necessary biological processes. This property is referred to as arginine auxotrophy. Taking advantage of characteristic arginine auxotrophy in tumors, arginine deprivation, which is generally induced by the use of arginine deiminase (ADI) and arginase I, has been investigated as a novel strategy for cancer therapy. Arginine deprivation demonstrated promising efficacy against arginine-auxotrophic tumors.",
+   "hash": "da08ec10672a4ca9e32a64f1d0a4f98f7d24fec89a9dece9c982817929b9a8dd",
+   "vector_sha256": "b8f5147d69e054192d67b948095a4e18040fb6d09b43f0938bca3b58c882f547"
+  },
+  {
+   "url": "beir:293661",
+   "chunk_index": 3,
+   "text": "r therapy. Arginine deprivation demonstrated promising efficacy against arginine-auxotrophic tumors. By integrating perspectives from both clinical oncologists and laboratory scientists, this article reviews the important aspects of arginine deprivation as a promising anticancer therapy.",
+   "hash": "1a5f7b737abe38a681e9493020862b76a9857d9372154f6b041a0c3c10bd7bd5",
+   "vector_sha256": "2e2220590263800d893abca888ad3de2eb66c34bb8eb3e9e3c8d402d66cae25a"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 0,
+   "text": "Targeting A20 Decreases Glioma Stem Cell Survival and Tumor Growth Glioblastomas are deadly cancers that display a functional cellular hierarchy maintained by self-renewing glioblastoma stem cells (GSCs). GSCs are regulated by molecular pathways distinct from the bulk tumor that may be useful therapeutic targets.",
+   "hash": "76526523d6a15452aa456691c03fe27f00b5e4fdf3d05068ed61ed96e36f8d45",
+   "vector_sha256": "9080e55aae4ab6ba95d1731447851e5ecb4ff021c46db58678c47097c1c18bdc"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 1,
+   "text": "regulated by molecular pathways distinct from the bulk tumor that may be useful therapeutic targets. We determined that A20 (TNFAIP3), a regulator of cell survival and the NF-kappaB pathway, is overexpressed in GSCs relative to non-stem glioblastoma cells at both the mRNA and protein levels. To determine the functional significance of A20 in GSCs, we targeted A20 expression with lentiviral-mediated delivery of short hairpin RNA (shRNA).",
+   "hash": "348148b3b5e97a89fdd8bcdcd5b00329670cd0e8de790a8541993208b43fd587",
+   "vector_sha256": "029fb245ef79a542346751ac344269bef9f0831a03028cdaa90b89264f578da7"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 2,
+   "text": "in GSCs, we targeted A20 expression with lentiviral-mediated delivery of short hairpin RNA (shRNA). Inhibiting A20 expression decreased GSC growth and survival through mechanisms associated with decreased cell-cycle progression and decreased phosphorylation of p65/RelA. Elevated levels of A20 in GSCs contributed to apoptotic resistance: GSCs were less susceptible to TNFalpha-induced cell death than matched non-stem glioma cells, but A20 knockdown sensitized GSCs to TNFalpha-mediated apoptosis.",
+   "hash": "d73c88206cff0589b5b1ede80cc590492a8fc5edfa52f6aa1270f0dbd4621062",
+   "vector_sha256": "53d713ffb058f026f3acf7ca748f5a7441ccc5de48096e5cfe2060723b47fa54"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 3,
+   "text": "han matched non-stem glioma cells, but A20 knockdown sensitized GSCs to TNFalpha-mediated apoptosis. The decreased survival of GSCs upon A20 knockdown contributed to the reduced ability of these cells to self-renew in primary and secondary neurosphere formation assays. The tumorigenic potential of GSCs was decreased with A20 targeting, resulting in increased survival of mice bearing human glioma xenografts.",
+   "hash": "016a9033db65396336fea978dd271885005bf91969b9525a20ad5057b8de404c",
+   "vector_sha256": "8f3322f9749ecb133c905ceaa44d70d508f2bddef086203d6fb3ab592afae24c"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 4,
+   "text": "creased with A20 targeting, resulting in increased survival of mice bearing human glioma xenografts. In silico analysis of a glioma patient genomic database indicates that A20 overexpression and amplification is inversely correlated with survival. Together these data indicate that A20 contributes to glioma maintenance through effects on the glioma stem cell subpopulation.",
+   "hash": "ba5f08d09c0a0274c5bfb62c5b07f0aebeb6eb96d33181f4cfb8a3f0c6311874",
+   "vector_sha256": "851d57fa6ef07ea28ad26d7e8eee5c8a7030a71a5659b1d9aa2c809947745792"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 5,
+   "text": "te that A20 contributes to glioma maintenance through effects on the glioma stem cell subpopulation. Although inactivating mutations in A20 in lymphoma suggest A20 can act as a tumor suppressor, similar point mutations have not been identified through glioma genomic sequencing: in fact, our data suggest A20 may function as a tumor enhancer in glioma through promotion of GSC survival.",
+   "hash": "124168d03c3b65bca32c3e45741ae51f0ca8b5ecf44bd128ae6da1edcb275cf8",
+   "vector_sha256": "b4a0707e4c7dc5195e0761525a4cb5c2f16fde1be64f4157c22976faaadae801"
+  },
+  {
+   "url": "beir:33370",
+   "chunk_index": 6,
+   "text": ", our data suggest A20 may function as a tumor enhancer in glioma through promotion of GSC survival. A20 anticancer therapies should therefore be viewed with caution as effects will likely differ depending on the tumor type.",
+   "hash": "0c4e63366b2b40a04f211731b24994d6e0d7a04e15e2e427be5d4ae7c1a5fbe1",
+   "vector_sha256": "d477e99e174c500507d6a7f7a5c7d38b05db1995dcca4e17e74b487a0485805a"
+  },
+  {
+   "url": "beir:36474",
+   "chunk_index": 0,
+   "text": "Efficient targeting of expressed and silent genes in human ESCs and iPSCs using zinc-finger nucleases Realizing the full potential of human embryonic stem cells (hESCs) and induced pluripotent stem cells (hiPSCs) requires efficient methods for genetic modification. However, techniques to generate cell type–specific lineage reporters, as well as reliable tools to disrupt, repair or overexpress genes by gene targeting, are inefficient at best and thus are not routinely used.",
+   "hash": "9381310615b467c1d359611d2a84348ae80f08b3190245620103efba3038e31e",
+   "vector_sha256": "0fe5ecfbe6bc727771212b952d8b35223186aa176ed1e592357d455ac8959f64"
+  },
+  {
+   "url": "beir:36474",
+   "chunk_index": 1,
+   "text": "air or overexpress genes by gene targeting, are inefficient at best and thus are not routinely used. Here we report the highly efficient targeting of three genes in human pluripotent cells using zinc-finger nuclease (ZFN)–mediated genome editing. First, using ZFNs specific for the OCT4 (POU5F1) locus, we generated OCT4-eGFP reporter cells to monitor the pluripotent state of hESCs.",
+   "hash": "1cb6cde3af3a29ff329b7885d3cb868e53c286f845b4d65e09ea72d8036934dd",
+   "vector_sha256": "6adcd3544082fde49c0aa6475d0116ff2c058ba40c83460333360af5083b06e3"
+  },
+  {
+   "url": "beir:36474",
+   "chunk_index": 2,
+   "text": "CT4 (POU5F1) locus, we generated OCT4-eGFP reporter cells to monitor the pluripotent state of hESCs. Second, we inserted a transgene into the AAVS1 locus to generate a robust drug-inducible overexpression system in hESCs. Finally, we targeted the PITX3 gene, demonstrating that ZFNs can be used to generate reporter cells by targeting non-expressed genes in hESCs and hiPSCs.",
+   "hash": "1997ba2300b603d0fdf3188036501a84a5e2fa9d38a8a1dda4d4f4d7d74d5ed2",
+   "vector_sha256": "92ba0d4b528e5b0801d3a6af38e90decd09c942ea4cf378b993abf808cb4c8a5"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 0,
+   "text": "Microstructural development of human newborn cerebral white matter assessed in vivo by diffusion tensor magnetic resonance imaging. Alterations of the architecture of cerebral white matter in the developing human brain can affect cortical development and result in functional disabilities.",
+   "hash": "115369a4e241176eb82d53fbff83687221a03c086df575d0e543a65ac878ba60",
+   "vector_sha256": "89f76cd3b23e57b3b6ecf4d652a54feebc5b01c35c38c93dd6e9f4c68bc19e10"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 1,
+   "text": "in the developing human brain can affect cortical development and result in functional disabilities. A line scan diffusion-weighted magnetic resonance imaging (MRI) sequence with diffusion tensor analysis was applied to measure the apparent diffusion coefficient, to calculate relative anisotropy, and to delineate three-dimensional fiber architecture in cerebral white matter in preterm (n = 17) and full-term infants (n = 7).",
+   "hash": "de08c288f633a2bab8a51b3301d55271c256247f1eeece42506885c2d9986031",
+   "vector_sha256": "441eb5a87d5da3cbd1ff63445b938b9d5d691ace77bfef6f734b42337e178456"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 2,
+   "text": "ional fiber architecture in cerebral white matter in preterm (n = 17) and full-term infants (n = 7). To assess effects of prematurity on cerebral white matter development, early gestation preterm infants (n = 10) were studied a second time at term. In the central white matter the mean apparent diffusion coefficient at 28 wk was high, 1.8 microm2/ms, and decreased toward term to 1.2 microm2/ms.",
+   "hash": "624d611dc0dd594cf8c6db6f3db1a848407c471ce2fd582eaa5a2cc4213753f1",
+   "vector_sha256": "39171b38dd1fa438d9ec3873ff3fe4acce6dbe262b548a969c5fbc1512401f1a"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 3,
+   "text": "iffusion coefficient at 28 wk was high, 1.8 microm2/ms, and decreased toward term to 1.2 microm2/ms. In the posterior limb of the internal capsule, the mean apparent diffusion coefficients at both times were similar (1.2 versus 1.1 microm2/ms). Relative anisotropy was higher the closer birth was to term with greater absolute values in the internal capsule than in the central white matter. Preterm infants at term showed higher mean diffusion coefficients in the central white matter (1.4 +/- 0.",
+   "hash": "5d3af2bdc1e8da16f93a425515b90ddb4efa4471538271b807c44c67079ab611",
+   "vector_sha256": "6c88cc6e78c4fb6a1f9b6d901cfeb3f06f5cbef265217e7ada0630cb1aaa56cd"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 4,
+   "text": "rm infants at term showed higher mean diffusion coefficients in the central white matter (1.4 +/- 0.24 versus 1.15 +/- 0.09 microm2/ms, p = 0.016) and lower relative anisotropy in both areas compared with full-term infants (white matter, 10.9 +/- 0.6 versus 22.9 +/- 3.0%, p = 0.001; internal capsule, 24.0 +/- 4.44 versus 33.1 +/- 0.6% p = 0.006).",
+   "hash": "f87bdd005a18b96414a220aa8949bad0f7ed6ab48a116fa615000f1ff521af2b",
+   "vector_sha256": "118e5355b303c797eba2c574de02e25e784b5dfcb9e8a42429b111ab483d0576"
+  },
+  {
+   "url": "beir:4983",
+   "chunk_index": 5,
+   "text": ".6 versus 22.9 +/- 3.0%, p = 0.001; internal capsule, 24.0 +/- 4.44 versus 33.1 +/- 0.6% p = 0.006). Nonmyelinated fibers in the corpus callosum were visible by diffusion tensor MRI as early as 28 wk; full-term and preterm infants at term showed marked differences in white matter fiber organization. The data indicate that quantitative assessment of water diffusion by diffusion tensor MRI provides insight into microstructural development in cerebral white matter in living infants.",
+   "hash": "ad2bb1a82d435eb7149a5ff7722b5fb91f8d866dbd76d8218462bf58ab096dab",
+   "vector_sha256": "3cc6d1beb871bb4036dae6bbfc92c00bd686915572528708f070554969261198"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 0,
+   "text": "Empirical Bayesian models for analysing molecular serotyping microarrays BACKGROUND Microarrays offer great potential as a platform for molecular diagnostics, testing clinical samples for the presence of numerous biomarkers in highly multiplexed assays. In this study applied to infectious diseases, data from a microarray designed for molecular serotyping of Streptococcus pneumoniae was used, identifying the presence of any one of 91 known pneumococcal serotypes from DNA extracts.",
+   "hash": "169dd149cadf0a271fa917e46b4c7a8153309f06f648cdebc2aa3c72389353e2",
+   "vector_sha256": "d15890c02c994d636d43858e204c71afccc69378d0a1101e053930c898238462"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 1,
+   "text": "was used, identifying the presence of any one of 91 known pneumococcal serotypes from DNA extracts. This microarray incorporated oligonucleotide probes for all known capsular polysaccharide synthesis genes and required a statistical analysis of the microarray intensity data to determine which serotype, or combination of serotypes, were present within a sample based on the combination of genes detected.",
+   "hash": "2f693a903e17386724c332535f4d4896f9ba880352a9ab96791c87f5c76603f6",
+   "vector_sha256": "92c66fc8863069011b529a93c1d51054b86e81fe30edccd8f9fcb810ca3d7a84"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 2,
+   "text": "r combination of serotypes, were present within a sample based on the combination of genes detected. RESULTS We propose an empirical Bayesian model for calculating the probabilities of combinations of serotypes from the microarray data. The model takes into consideration the dependencies between serotypes, induced by genes they have in common, and by homologous genes which, although not identical, are similar to each other in sequence.",
+   "hash": "42a7b9f83bf1a9ae71025daba62740a2b412dc730e96e306b92225693fb9cd51",
+   "vector_sha256": "1f3719a1dfaeb898bb0d1e4e88b6dbee6347cfdd808aa9e601cdfbbe1202a7a3"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 3,
+   "text": "ommon, and by homologous genes which, although not identical, are similar to each other in sequence. For serotypes which are very similar in capsular gene composition, extra probes are included on the microarray, providing additional information which is integrated into the Bayesian model. For each serotype combination with high probability, a second model, a Bayesian random effects model is applied to determine the relative abundance of each serotype.",
+   "hash": "84668d33b8a685a9653c1052e1e330033ec75a8389a4db1bbd50df0843819b08",
+   "vector_sha256": "886837fc1f580b78426e98b5da62b85904364104659361eb9da2caad07cd99de"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 4,
+   "text": "el, a Bayesian random effects model is applied to determine the relative abundance of each serotype. CONCLUSIONS To assess the accuracy of the proposed analysis we applied our methods to experimental data from samples containing individual serotypes and samples containing combinations of serotypes with known levels of abundance. All but two of the known serotypes of S. pneumoniae that were tested as individual samples could be uniquely determined by the Bayesian model.",
+   "hash": "b2ccfe028f5a605d759ec92e5eb6383676eb6d220902e8d30b5c61bf6d332e55",
+   "vector_sha256": "859d39de3d1c3d88ae221f6fa392ebde056a2847b519c80aea1eac6b41643c3b"
+  },
+  {
+   "url": "beir:54440",
+   "chunk_index": 5,
+   "text": "neumoniae that were tested as individual samples could be uniquely determined by the Bayesian model. The model also enabled the presence of combinations of serotypes within samples to be determined. Serotypes with very low abundance within a combination of serotypes can be detected (down to 2% abundance in this study). As well as detecting the presence of serotype combinations, an approximate measure of the percentage abundance of the serotypes within the combination can be obtained.",
+   "hash": "a2e36444fc98728d52951e20247191c921c881295309789949c76069e09677ab",
+   "vector_sha256": "5555cf047e3fc2c541c1129f712246c3552fca6f3975c2ba3a37e46bd8746264"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 0,
+   "text": "Induction of myelodysplasia by myeloid-derived suppressor cells. Myelodysplastic syndromes (MDS) are age-dependent stem cell malignancies that share biological features of activated adaptive immune response and ineffective hematopoiesis.",
+   "hash": "f31f960ddcc66d842f21be37e2bfd598a6fc4b6041e0bf0188c508e9a505c8fa",
+   "vector_sha256": "bc386d37d30eedf66637cb068dc19db97fa592a7afeeb150f9ce56d948fb4650"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 1,
+   "text": "that share biological features of activated adaptive immune response and ineffective hematopoiesis. Here we report that myeloid-derived suppressor cells (MDSC), which are classically linked to immunosuppression, inflammation, and cancer, were markedly expanded in the bone marrow of MDS patients and played a pathogenetic role in the development of ineffective hematopoiesis.",
+   "hash": "494a3515ae09522e9cf6abceeb2203f1326ef86e16ca5af91aec3a2d27bab785",
+   "vector_sha256": "b16d2c76ce90fd6045deb4d9aa25027b4949a7aec152a4f98f4ca6fa75a364f3"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 2,
+   "text": "rrow of MDS patients and played a pathogenetic role in the development of ineffective hematopoiesis. These clonally distinct MDSC overproduce hematopoietic suppressive cytokines and function as potent apoptotic effectors targeting autologous hematopoietic progenitors. Using multiple transfected cell models, we found that MDSC expansion is driven by the interaction of the proinflammatory molecule S100A9 with CD33.",
+   "hash": "d176129993f437f8fc005b48c1b7d6eca8146dcad4c51d04fe8df8f2e438cd9f",
+   "vector_sha256": "2bee5f85bafb6d3bb1169f34d1652c53c981854c5f727827a4f1d8964dddaecd"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 3,
+   "text": "d that MDSC expansion is driven by the interaction of the proinflammatory molecule S100A9 with CD33. These 2 proteins formed a functional ligand/receptor pair that recruited components to CD33’s immunoreceptor tyrosine-based inhibition motif (ITIM), inducing secretion of the suppressive cytokines IL-10 and TGF-β by immature myeloid cells. S100A9 transgenic mice displayed bone marrow accumulation of MDSC accompanied by development of progressive multilineage cytopenias and cytological dysplasia.",
+   "hash": "c9a5a4ca2299fa28962f0d097a9529a1816e4a32ba2cb770ed2b0c3ee9731557",
+   "vector_sha256": "28d7d5928cfac29092bf0eb242334f9789be051693d86553d2d3498debcfa4a3"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 4,
+   "text": "of MDSC accompanied by development of progressive multilineage cytopenias and cytological dysplasia. Importantly, early forced maturation of MDSC by either all-trans-retinoic acid treatment or active immunoreceptor tyrosine-based activation motif–bearing (ITAM-bearing) adapter protein (DAP12) interruption of CD33 signaling rescued the hematologic phenotype.",
+   "hash": "10c349f93e739d736cd132267658f330f682eef53f02d6548b4825aaaf86145b",
+   "vector_sha256": "addf3fd0dd706854cfb93cd07ba6867e4f14a5ad2affa9f7ec217bdbbaa5dde4"
+  },
+  {
+   "url": "beir:5836",
+   "chunk_index": 5,
+   "text": "M-bearing) adapter protein (DAP12) interruption of CD33 signaling rescued the hematologic phenotype. These findings indicate that primary bone marrow expansion of MDSC driven by the S100A9/CD33 pathway perturbs hematopoiesis and contributes to the development of MDS.",
+   "hash": "c98d482cb154b7133b6650985a7d289bff7bceb28c91beaa8bca15bb2f4980a4",
+   "vector_sha256": "4f8d2d95ea1578a2894fdad9dd414aae2948ce3523e46e81a629120ba474224b"
+  },
+  {
+   "url": "beir:70115",
+   "chunk_index": 0,
+   "text": "Bayesian measures of model complexity and fit Summary. We consider the problem of comparing complex hierarchical models in which the number of parameters is not clearly defined. Using an information theoretic argument we derive a measure pD for the effective number of parameters in a model as the difference between the posterior mean of the deviance and the deviance at the posterior means of the parameters of interest.",
+   "hash": "50b1fc6af06ef05adf64802bf3070bb70ab38c752f24582c9ab0fb3bd72306d6",
+   "vector_sha256": "f9aeb39529dce2708e58e186d4962bdbeb691696245f71a7e217d631e94f3caf"
+  },
+  {
+   "url": "beir:70115",
+   "chunk_index": 1,
+   "text": "osterior mean of the deviance and the deviance at the posterior means of the parameters of interest. In general pD approximately corresponds to the trace of the product of Fisher's information and the posterior covariance, which in normal models is the trace of the ‘hat’ matrix projecting observations onto fitted values. Its properties in exponential families are explored.",
+   "hash": "5ee77b91e12fc8aed6c8e2c4f6aa9cfbada2f151cb8f2f51aaa78acc0ff34349",
+   "vector_sha256": "ed8fd79cda833fd64e4d39b48048263d62049ac7dc541e3621a8d9a764dc61e3"
+  },
+  {
+   "url": "beir:70115",
+   "chunk_index": 2,
+   "text": "rix projecting observations onto fitted values. Its properties in exponential families are explored. The posterior mean deviance is suggested as a Bayesian measure of fit or adequacy, and the contributions of individual observations to the fit and complexity can give rise to a diagnostic plot of deviance residuals against leverages.",
+   "hash": "8f1bebeb5f12f1a38ead2810d2474996b981845dc2e1cb8fa54dd8bc8e35c1de",
+   "vector_sha256": "34736ed7ddd624f5149ae5f22af7f35ca1a710dd06ce354e1de7c98134ced591"
+  },
+  {
+   "url": "beir:70115",
+   "chunk_index": 3,
+   "text": "o the fit and complexity can give rise to a diagnostic plot of deviance residuals against leverages. Adding pD to the posterior mean deviance gives a deviance information criterion for comparing models, which is related to other information criteria and has an approximate decision theoretic justification. The procedure is illustrated in some examples, and comparisons are drawn with alternative Bayesian and classical proposals.",
+   "hash": "88e5c1a5ead47ed1c544b510f35fd9718b175a3aba676afc4378d9c8dfbc49b3",
+   "vector_sha256": "bcaccbb4cddd5fce832d3303d00366727c16c604889639513d623ce5d2258448"
+  },
+  {
+   "url": "beir:70115",
+   "chunk_index": 4,
+   "text": "rated in some examples, and comparisons are drawn with alternative Bayesian and classical proposals. Throughout it is emphasized that the quantities required are trivial to compute in a Markov chain Monte Carlo analysis.",
+   "hash": "cc4188562606139366b753e2546a9b3db04ec4f68a0ef981b42e63085006a93b",
+   "vector_sha256": "c2e4bf4f15c2efe358c913994567445a89311d48cafc7bbfd7caa99206824c4e"
+  },
+  {
+   "url": "beir:70490",
+   "chunk_index": 0,
+   "text": "Simplifying likelihood ratios Likelihood ratios are one of the best measures of diagnostic accuracy, although they are seldom used, because interpreting them requires a calculator to convert back and forth between “probability” and “odds” of disease. This article describes a simpler method of interpreting likelihood ratios, one that avoids calculators, nomograms, and conversions to “odds” of disease.",
+   "hash": "d4e44e4304bb531db98e24f0a45e19c3b3336b69cb06d4d11e5195d7b9d7cddb",
+   "vector_sha256": "81761c559f54e86abfc0a767ae424ac1da5300c0bc2cdaac7d22c8a7345abbda"
+  },
+  {
+   "url": "beir:70490",
+   "chunk_index": 1,
+   "text": "ing likelihood ratios, one that avoids calculators, nomograms, and conversions to “odds” of disease. Several examples illustrate how the clinician can use this method to refine diagnostic decisions at the bedside.",
+   "hash": "8201f4b9ff132eeea6291f99f1a93003120dc547ea9fd51b87f5a47ffca3af2b",
+   "vector_sha256": "622aa9647781e2415158a01c3608de2143e1abe68d2ce3b609de804f4ed70837"
+  },
+  {
+   "url": "beir:72159",
+   "chunk_index": 0,
+   "text": "induction of early IFN-inducible genes in the absence of type On recognition of influenza virus (Flu) by TLR7, plasmacytoid dendritic cells (pDCs) produce type I IFN in significant amounts. Synthetic TLR7 ligands induce the maturation of pDCs, as evidenced by the expression of costimulatory molecules and the production of proinflammatory cytokines; however, they induce only low-level production of IFN-alpha.",
+   "hash": "17c6553e9e267f66d847ffddb2ece6b564891cbcb5fde762b3a6aa4c98a25550",
+   "vector_sha256": "1414b879889ed92f3805e9ec75321f3ebca798389aeec8b83d0d239123969d96"
+  },
+  {
+   "url": "beir:72159",
+   "chunk_index": 1,
+   "text": "roduction of proinflammatory cytokines; however, they induce only low-level production of IFN-alpha. To dissect the TLR7 signaling in pDCs and how these different profiles are induced, we studied the effects of 2 TLR7 ligands (Flu and CL097) on the activation of blood-isolated pDCs and the human GEN2.2 pDC cell line. Type I IFN production by pDCs correlates with differential interferon regulatory factor 7 (IRF7) translocation into the nucleus induced by the 2 TLR7 ligands.",
+   "hash": "b6809a569d9a80f76386bb354a51f12402a8aa4f385c1dd8814a9ee9f47015ec",
+   "vector_sha256": "810eb80fc5e72d26785e0ddd4a09c6c34ad49f1a93f6254a9e8a7239d8cc3ed2"
+  },
+  {
+   "url": "beir:72159",
+   "chunk_index": 2,
+   "text": "interferon regulatory factor 7 (IRF7) translocation into the nucleus induced by the 2 TLR7 ligands. Surprisingly, with both activators we nevertheless observed the rapid expression of the IFN-inducible genes mxa, cxcl10, and trail within 4 hours of stimulation. This expression, controlled by STAT1 phosphorylation, was independent of type I IFN.",
+   "hash": "d432ae4258b68ffd3179690683b37dd14f31264144f65ff09d692ef0f0762a93",
+   "vector_sha256": "1d68b2905a8eab79822f8956c75f00c4855c3f64c0dd60f38bd11d515d77f386"
+  },
+  {
+   "url": "beir:72159",
+   "chunk_index": 3,
+   "text": "of stimulation. This expression, controlled by STAT1 phosphorylation, was independent of type I IFN. STAT1 activation was found to be strictly dependent on the PI3K-p38MAPK pathway, showing a new signaling pathway leading to rapid expression of IFN-inducible genes after TLR7 triggering. Thus, pDCs, through this unusual TLR7 signaling, have the capacity to promptly respond to viral infection during the early phases of the innate immune response.",
+   "hash": "d94a1f2fbce9f79f86ca4615122b4545b6b6232cfda2b103db838891726f6497",
+   "vector_sha256": "27e1140b25cbd881baf0ceef655c81727ba2e076c80d8a544c33214589774755"
+  },
+  {
+   "url": "beir:7912",
+   "chunk_index": 0,
+   "text": "BC1 RNA, the transcript from a master gene for ID element amplification, is able to prime its own reverse transcription. ID elements are short interspersed elements (SINEs) found in high copy number in many rodent genomes. BC1 RNA, an ID-related transcript, is derived from the single copy BC1 RNA gene. The BC1 RNA gene has been shown to be a master gene for ID element amplification in rodent genomes. ID elements are dispersed through a process termed retroposition.",
+   "hash": "9079734ed11416d91129279d53e0458bbaf1e380b09af1488add74b8180e5449",
+   "vector_sha256": "887dfbcb4e891a0fea7f46c4fef258acc57947dd1b5d029ac75b3c6622be1481"
+  },
+  {
+   "url": "beir:7912",
+   "chunk_index": 1,
+   "text": "t amplification in rodent genomes. ID elements are dispersed through a process termed retroposition. The retroposition process involves a number of potential regulatory steps. These regulatory steps may include transcription in the appropriate tissue, transcript stability, priming of the RNA transcript for reverse transcription and integration. This study focuses on priming of the RNA transcript for reverse transcription.",
+   "hash": "024c25bb08ace9ae1a4722c1578f4bf432e30fa1ed1ea812e296739faa40bfad",
+   "vector_sha256": "830d78f01125c85a5237a7a84d69a415797998fd8883fa29272fc807081ed9a1"
+  },
+  {
+   "url": "beir:7912",
+   "chunk_index": 2,
+   "text": "tion and integration. This study focuses on priming of the RNA transcript for reverse transcription. BC1 RNA gene transcripts are shown to be able to prime their own reverse transcription in an efficient intramolecular and site-specific fashion. This self-priming ability is a consequence of the secondary structure of the 3'-unique region.",
+   "hash": "b67bb79334c02e8465c97d70a920b05681fc38a267d3adf66212421a8bb3cc0b",
+   "vector_sha256": "560333a9cc3053ffeeb8af459ec2826588c0f6249a0b53209ca21234e477cef5"
+  },
+  {
+   "url": "beir:7912",
+   "chunk_index": 3,
+   "text": "hion. This self-priming ability is a consequence of the secondary structure of the 3'-unique region. The observation that a gene actively amplified throughout rodent evolution makes a RNA capable of efficient self-primed reverse transcription strongly suggests that self-priming is at least one feature establishing the BC1 RNA gene as a master gene for amplification of ID elements.",
+   "hash": "48e1792cd15b78e21212db9d190df131558695b49cb0b49ed178fff162915ee8",
+   "vector_sha256": "42efc33f2feae39e1b6dfd40fb48d5800b80ecfa9a08a06bfc1adf622c656360"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 0,
+   "text": "Arteriolar function in visceral adipose tissue is impaired in human obesity. OBJECTIVE The purpose of this study was to characterize the relationship between adipose tissue phenotype and depot-specific microvascular function in fat. METHODS AND RESULTS In 30 obese subjects (age 42±11 years, body mass index 46±11 kg/m(2)) undergoing bariatric surgery, we intraoperatively collected visceral and subcutaneous adipose tissue and characterized depot-specific adipose phenotypes.",
+   "hash": "91cc244a89b5fe684a1029f14f31514d567b510ef6732a38510623915cbe7f23",
+   "vector_sha256": "c15117d009efd44f91dc80a865a90258fe9c140a150e23f23b3d5ea09c6668d6"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 1,
+   "text": "lected visceral and subcutaneous adipose tissue and characterized depot-specific adipose phenotypes. We assessed vasomotor function of the adipose microvasculature using videomicroscopy of small arterioles (75-250 μm) isolated from different fat compartments. Endothelium-dependent, acetylcholine-mediated vasodilation was severely impaired in visceral arterioles, compared to the subcutaneous depot (P<0.001 by ANOVA). Nonendothelium dependent responses to papaverine and nitroprusside were similar.",
+   "hash": "f7686f7826c02357f5f340d718466247ca721969a2007c2379b7f5493e502c4a",
+   "vector_sha256": "484ab22710c580cedeb87e0aa940f12e5f296d45eb5e2d034d108785c2f81e37"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 2,
+   "text": "(P<0.001 by ANOVA). Nonendothelium dependent responses to papaverine and nitroprusside were similar. Endothelial nitric oxide synthase inhibition with N(ω)-nitro-l-arginine methyl ester reduced subcutaneous vasodilation but had no effect on severely blunted visceral arteriolar responses.",
+   "hash": "bd1ee5080b8f98039a3716ab9f88f92d1cb859db3281ee49a3fbf21c97d8e48a",
+   "vector_sha256": "da37502ba04ef60e80cdb79ca1bcba299123f843a991acd4b8505a97511b76ee"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 3,
+   "text": "duced subcutaneous vasodilation but had no effect on severely blunted visceral arteriolar responses. Visceral fat exhibited greater expression of proinflammatory, oxidative stress-related, hypoxia-induced, and proangiogenic genes; increased activated macrophage populations; and had a higher capacity for cytokine production ex vivo.",
+   "hash": "9c2d5662b4cc64d59b52eac59d1733177bc9c8d0d8e55bd0697eec922a287307",
+   "vector_sha256": "dd65780d5c86b52a5d6c79618679f7f9057be75c6a9a27bc413baf08817df80e"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 4,
+   "text": "creased activated macrophage populations; and had a higher capacity for cytokine production ex vivo. CONCLUSIONS Our findings provide clinical evidence that the visceral microenvironment may be intrinsically toxic to arterial health providing a potential mechanism by which visceral adiposity burden is linked to atherosclerotic vascular disease.",
+   "hash": "bd475f2709e1ef3f56ac8b54b5390311d814543451cb7beb034c5be52799d795",
+   "vector_sha256": "d2971eae8bd074947b71e085d8b3344a5735ebc99fd47f06f272c5d0226c57e2"
+  },
+  {
+   "url": "beir:79447",
+   "chunk_index": 5,
+   "text": "otential mechanism by which visceral adiposity burden is linked to atherosclerotic vascular disease. Our findings also support the evolving concept that both adipose tissue quality and quantity may play significant roles in shaping cardiovascular phenotypes in human obesity.",
+   "hash": "7eaf73d7790b6afc3c05b3ef7bdbc3509bbfd2872792259a84db38cce5276838",
+   "vector_sha256": "2966a807f0c0dcc80589cb80d5c61422ade6483221a409468c51a1edfd0bf1e3"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 0,
+   "text": "Common Carotid Intima Media Thickness and Ankle-Brachial Pressure Index Correlate with Local but Not Global Atheroma Burden: A Cross Sectional Study Using Whole Body Magnetic Resonance Angiography BACKGROUND Common carotid intima media thickness (CIMT) and ankle brachial pressure index (ABPI) are used as surrogate marker of atherosclerosis, and have been shown to correlate with arterial stiffness, however their correlation with global atherosclerotic burden has not been previously assessed.",
+   "hash": "837d51b66f6a94fc018248d5d70312cbfb819dd4e8d15e1f88800fea555c214a",
+   "vector_sha256": "489e488a59066ba7eccbc79d6918f6f0d68898876de0d228da7471947df5911f"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 1,
+   "text": "ness, however their correlation with global atherosclerotic burden has not been previously assessed. We compare CIMT and ABPI with atheroma burden as measured by whole body magnetic resonance angiography (WB-MRA). METHODS 50 patients with symptomatic peripheral arterial disease were recruited. CIMT was measured using ultrasound while rest and exercise ABPI were performed. WB-MRA was performed in a 1.",
+   "hash": "058bda2e1fecd697776fbff7c146dedee0bdae5b814088ef5099648582d8268e",
+   "vector_sha256": "4a78e675c23c5936f91279d809db30a5e54c01711a174d2dcf49aa4ccdee0e1f"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 2,
+   "text": "measured using ultrasound while rest and exercise ABPI were performed. WB-MRA was performed in a 1.5T MRI scanner using 4 volume acquisitions with a divided dose of intravenous gadolinium gadoterate meglumine (Dotarem, Guerbet, FR). The WB-MRA data was divided into 31 anatomical arterial segments with each scored according to degree of luminal narrowing: 0 = normal, 1 = <50%, 2 = 50-70%, 3 = 70-99%, 4 = vessel occlusion.",
+   "hash": "84e564da53bcf1b444ab2c0fb271a682d0b6e18e0bd80ab11ad7afe578109308",
+   "vector_sha256": "f911b835b2caa093f9b2ef3ef8cfd6550698ec941ea29f8c704015876ec023d0"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 3,
+   "text": "to degree of luminal narrowing: 0 = normal, 1 = <50%, 2 = 50-70%, 3 = 70-99%, 4 = vessel occlusion. The segment scores were summed and from this a standardized atheroma score was calculated. RESULTS The atherosclerotic burden was high with a standardised atheroma score of 39.5±11. Common CIMT showed a positive correlation with the whole body atheroma score (β 0.32, p = 0.045), however this was due to its strong correlation with the neck and thoracic segments (β 0.42 p = 0.",
+   "hash": "2c9c4ce636c0a3e0dd6db7a1996ded68195e03c41d1744ee9fdd95a84aee6179",
+   "vector_sha256": "c90391e9ccb8214c416c38a5e752d1bd838ebef98968e7a3e2cd6d79998d6023"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 4,
+   "text": "), however this was due to its strong correlation with the neck and thoracic segments (β 0.42 p = 0.01) with no correlation with the rest of the body. ABPI correlated with the whole body atheroma score (β -0.39, p = 0.012), which was due to a strong correlation with the ilio-femoral vessels with no correlation with the thoracic or neck vessels. On multiple linear regression, no correlation between CIMT and global atheroma burden was present (β 0.13 p = 0.",
+   "hash": "51f435c245f6a1a25dd843cdaf3a57ee4ae095fd50fd5ff50e600d57d1d0db12",
+   "vector_sha256": "e65cf8f0abc6db9ee6291f96d008f258adb5805e030762614d44155c33aed79c"
+  },
+  {
+   "url": "beir:87758",
+   "chunk_index": 5,
+   "text": "linear regression, no correlation between CIMT and global atheroma burden was present (β 0.13 p = 0.45), while the correlation between ABPI and atheroma burden persisted (β -0.45 p = 0.005). CONCLUSION ABPI but not CIMT correlates with global atheroma burden as measured by whole body contrast enhanced magnetic resonance angiography in a population with symptomatic peripheral arterial disease. However this is primarily due to a strong correlation with ilio-femoral atheroma burden.",
+   "hash": "3df68aae50b16e4e3740f5aa9132480addf058d30a33fbe4cad62c06716813b1",
+   "vector_sha256": "75afe8324f4e734005de2bf55d993a5a521c4e5d91f49db5c9c376661e5d5aaf"
+  },
+  {
+   "url": "beir:92308",
+   "chunk_index": 0,
+   "text": "Loss of immune escape mutations during persistent HCV infection in pregnancy enhances replication of vertically transmitted viruses Globally, about 1% of pregnant women are persistently infected with the hepatitis C virus (HCV). Mother-to-child transmission of HCV occurs in 3-5% of pregnancies and accounts for most new childhood infections.",
+   "hash": "fe03d5ce62c8a9748134380b7a06d8b9840e3a5b7bf207fd722af82d03223b82",
+   "vector_sha256": "cf9d6c1a62d69b021d665fa5ebaa1f096d0d883b50849e40b755e3ef7b57e616"
+  },
+  {
+   "url": "beir:92308",
+   "chunk_index": 1,
+   "text": "ld transmission of HCV occurs in 3-5% of pregnancies and accounts for most new childhood infections. HCV-specific CD8(+) cytotoxic T lymphocytes (CTLs) are vital in the clearance of acute HCV infections, but in the 60-80% of infections that persist, these cells become functionally exhausted or select for mutant viruses that escape T cell recognition.",
+   "hash": "40a2377c6b6f4ad4a7034f30b3e362c90b5ae7f07e2ad2b2a796b1cbd2448de4",
+   "vector_sha256": "4801ea43540ba899b720160ff0991dfd85b066808d45d3bc9a3e8124a06392f1"
+  },
+  {
+   "url": "beir:92308",
+   "chunk_index": 2,
+   "text": "ese cells become functionally exhausted or select for mutant viruses that escape T cell recognition. Increased HCV replication during pregnancy suggests that maternofetal immune tolerance mechanisms may further impair HCV-specific CTLs, limiting their selective pressure on persistent viruses. To assess this possibility, we characterized circulating viral quasispecies during and after consecutive pregnancies in two women.",
+   "hash": "8fcf5e7f7daf5691967ee8532a4b9653fe9e2637bfb21990d26e583a2df45c36",
+   "vector_sha256": "496ab2d4bbfae893b48bd7345207b4f5afccb6e490f1c5566d29ead6440049a1"
+  },
+  {
+   "url": "beir:92308",
+   "chunk_index": 3,
+   "text": "characterized circulating viral quasispecies during and after consecutive pregnancies in two women. This revealed a loss of some escape mutations in HLA class I epitopes during pregnancy that was associated with emergence of more fit viruses. CTL selective pressure was reimposed after childbirth, at which point escape mutations in these epitopes again predominated in the quasispecies and viral load dropped sharply.",
+   "hash": "2d25c6f56d55b74327c6591c1b1cecfa21b2cffc05aad99e037d78d841cb506f",
+   "vector_sha256": "0dbec3b0dee82de120184f906c47719166bc4492ae4516d6f06632f5935cb8cd"
+  },
+  {
+   "url": "beir:92308",
+   "chunk_index": 4,
+   "text": "e mutations in these epitopes again predominated in the quasispecies and viral load dropped sharply. Importantly, the viruses transmitted perinatally were those with enhanced fitness due to reversion of escape mutations. Our findings indicate that the immunoregulatory changes of pregnancy reduce CTL selective pressure on HCV class I epitopes, thereby facilitating vertical transmission of viruses with optimized replicative fitness.",
+   "hash": "2489771141151ab72079c3b7974fcce1eea7b128e28b386c866e45eb6465e731",
+   "vector_sha256": "d935374d520f67a0d6add30bf7c55e2e88b1bf9a241fa1331adef657a17a3c3f"
+  },
+  {
+   "url": "beir:92499",
+   "chunk_index": 0,
+   "text": "The journey of developing hematopoietic stem cells. Hematopoietic stem cells (HSCs) develop during embryogenesis in a complex process that involves multiple anatomical sites. Once HSC precursors have been specified from mesoderm, they have to mature into functional HSCs and undergo self-renewing divisions to generate a pool of HSCs.",
+   "hash": "4fffaf3281a50bd81e88138e9c7e7221ae1ce082172a3c33187188d108c6b6a0",
+   "vector_sha256": "ff04b9bbbaf88ae9369339205ac0051d344dc1d4b630210629fac29d8b90ccba"
+  },
+  {
+   "url": "beir:92499",
+   "chunk_index": 1,
+   "text": "have to mature into functional HSCs and undergo self-renewing divisions to generate a pool of HSCs. During this process, developing HSCs migrate through various embryonic niches, which provide signals for their establishment and the conservation of their self-renewal ability. These processes have to be recapitulated to generate HSCs from embryonic stem cells.",
+   "hash": "16761f498f5216cadbc9dbb126bbf41f0f64d618a6548d88c47a32f1aa9a572a",
+   "vector_sha256": "4bd5801741b9d82ee484a4021900fddc622398be53ecdfef7f4f943637d3e06b"
+  },
+  {
+   "url": "beir:92499",
+   "chunk_index": 2,
+   "text": "enewal ability. These processes have to be recapitulated to generate HSCs from embryonic stem cells. Elucidating the interactions between developing HSCs and their niches should facilitate the generation and expansion of HSCs in vitro to exploit their clinical potential.",
+   "hash": "717a050f4edbe2f05673ae5b3d08bb4ea2ad69684e9bebcde2411532782c9201",
+   "vector_sha256": "1b700f93af7537e03ad4ba8caee05690c5926c1da895382800d6803f40cabd12"
+  },
+  {
+   "url": "beir:97884",
+   "chunk_index": 0,
+   "text": "The sacroiliac joint in the spondyloarthropathies. The term spondyloarthropathy (SpA) describes and defines a group of related inflammatory joint disease that share characteristic clinical features and a unique association with the major histocompatibility complex class I molecule HLA-B27. Five subgroups can be differentiated: ankylosing spondylitis, reactive arthritis, psoriatic arthritis, arthritis associated with inflammatory bowel disease, and undifferentiated SpA.",
+   "hash": "c1afc2127cb7eb362efde3ab927c32d738141c8f74618c387b90f7f990d171f4",
+   "vector_sha256": "0312d17cc96dd358340fe0a2195158cad43c537cb29504e3a829d79641077ade"
+  },
+  {
+   "url": "beir:97884",
+   "chunk_index": 1,
+   "text": "psoriatic arthritis, arthritis associated with inflammatory bowel disease, and undifferentiated SpA. The sacroiliac joints are centrally involved in the SpA, most clearly and pathognomonic in ankylosing spondylitis, in which most patients are affected early in the disease. Overcoming some of the diagnostic difficulties of early sacroiliitis, dynamic magnetic resonance imaging was shown to visualize both acute and chronic changes in the sacroiliac joints.",
+   "hash": "cb258dd0a6830f471fcccea6313d0ebaada508b9461cd4b6b5a607487d95eb48",
+   "vector_sha256": "514c360156cbec91eed8d11d749f12b7a2a8f6085d499523ea999fc6c8b053cd"
+  },
+  {
+   "url": "beir:97884",
+   "chunk_index": 2,
+   "text": "ic resonance imaging was shown to visualize both acute and chronic changes in the sacroiliac joints. The inflammation in the sacroiliac joints in patients with SpA was recently examined in more detail; using immunohistology and in situ hybridrization, T cells, macrophages, and various cytokines were found in infiltrates. Biopsy specimens were obtained under guided computed tomography, and in the same study, intra-articular corticosteroid treatment was successfully undertaken.",
+   "hash": "5d0cc7c7b20b3c9b252cb4e28fd13a7492d224d29b4eaa33251eaa535366be1c",
+   "vector_sha256": "04dcf7fa5342ff9c510c650cbff79f8af237b99eb8ffc3d31e5b24af114d5376"
+  },
+  {
+   "url": "beir:97884",
+   "chunk_index": 3,
+   "text": "graphy, and in the same study, intra-articular corticosteroid treatment was successfully undertaken. Further investigation of such biopsy specimens showed the absence of DNA of reactive arthritis-associated bacteria. The pathogenesis of the SpA and the reason for the tropism for the sacroiliac joints is still obscure. The nature of the relation of the genetic background of SpA to initially triggering bacterial infections remains to be established.",
+   "hash": "4b6963c755526ebdc5be5730f2eaf704155df443dae65288c0056650016d756a",
+   "vector_sha256": "b81e0e834aa80f9220d62f622553e96fa3e9855a3e3e6b18006f6c6649ece8f4"
+  },
+  {
+   "url": "beir:97884",
+   "chunk_index": 4,
+   "text": "he genetic background of SpA to initially triggering bacterial infections remains to be established. In chronic disease, autoimmune mechanisms might be more important.",
+   "hash": "bd1d07a0cebcfff405281667d0bb1ec249db88542837827c991117ff78dd2328",
+   "vector_sha256": "9dd08bb6e217bdebf71e911a152c930356cd384e764896d73901bf9149076a5c"
+  }
+ ]
+}

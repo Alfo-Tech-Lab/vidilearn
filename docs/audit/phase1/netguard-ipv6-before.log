@@ -1,0 +1,9 @@
+64:ff9b:1::7f00:1 blocked= false
+::ffff:0:127.0.0.1 blocked= false
+::ffff:0:8.8.8.8 blocked= false
+5f00::1 blocked= false
+3fff::1 blocked= false
+2001:20::1 blocked= false
+ℹ pass 0
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: 64:ff9b:1::7f00:1 should be blocked

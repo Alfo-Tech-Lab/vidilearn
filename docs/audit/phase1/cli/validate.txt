@@ -1,0 +1,10 @@
+
+Validating embeddings...
+
+=== EMBEDDINGS VALIDATION REPORT ===
+Total checked vectors : 5
+Valid 384-dim vectors : 5
+Invalid size vectors  : 0
+Anomaly status        : CLEAN
+====================================
+

@@ -1,8 +1,18 @@
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
-import axios from 'axios';
+import { netGuard } from './netguard.js';
+
+/** POST a JSON event through the SSRF guard (no private addresses, no redirects). Never throws. */
+export async function notifyWebhook(url, payload) {
+  try {
+    await netGuard.fetch(url, { method: 'POST', data: payload, headers: { 'Content-Type': 'application/json' }, followRedirects: false, timeout: 10000 });
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
 
 export const watcherService = {
   async watchChannel(channelUrl, options = {}) {
@@ -10,10 +20,9 @@ export const watcherService = {
     
     let playlistData;
     try {
-      playlistData = await ytDlp(channelUrl, {
+      playlistData = await (await deps.getYtDlp())(channelUrl, {
         dumpSingleJson: true,
         flatPlaylist: true,
-        noCheckCertificates: true,
         noWarnings: true,
         playlistEnd: options.limit || 5
       });
@@ -68,11 +77,9 @@ export const watcherService = {
         // If webhook configured, notify
         if (options.webhook) {
           try {
-            await axios.post(options.webhook, {
-              event: 'video_ingested',
-              video: result
-            });
-            console.log(`Webhook triggered successfully for: ${video.title}`);
+            const hook = await notifyWebhook(options.webhook, { event: 'video_ingested', video: result });
+            if (hook.ok) console.log(`Webhook triggered successfully for: ${video.title}`);
+            else console.warn(`Webhook request failed: ${hook.error}`);
           } catch (webhookErr) {
             console.warn(`Webhook request failed: ${webhookErr.message}`);
           }

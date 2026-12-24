@@ -1,0 +1,17 @@
+▶ HTTP requests send the vidilearn user agent
+  ✔ article extraction (822.502296ms)
+  ✔ RSS feed fetch (69.987282ms)
+✔ HTTP requests send the vidilearn user agent (899.480391ms)
+▶ yt-dlp calls
+  ✔ metadata: honest user agent, certificates checked (74.901216ms)
+  ✔ playlist: honest user agent, certificates checked (54.805904ms)
+✔ yt-dlp calls (131.23919ms)
+✔ no source file disables certificate checks or claims to be Googlebot (2.827418ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1166.072607

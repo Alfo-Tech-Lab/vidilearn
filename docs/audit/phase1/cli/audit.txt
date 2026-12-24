@@ -1,0 +1,11 @@
+- Auditing database logs...
+✔ Audit complete.
+
+=== VIDILEARN DATABASE AUDIT REPORT ===
+[Total Chunks Scanned] : 5
+[Duplicate Chunks]     : 0
+[NaN Vectors Found]    : 0
+[Zero Vectors Found]   : 0
+[Metadata Corruption]  : 0 issues (invalid JSON: 0 documents, 0 chunks; orphan chunks: 0)
+=======================================
+

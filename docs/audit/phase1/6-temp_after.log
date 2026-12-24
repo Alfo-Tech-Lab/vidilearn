@@ -1,0 +1,18 @@
+Local transcription requested for /tmp/vidilearn-tempfiles-usyM4p/clip.mp3.
+▶ EPUB
+  ✔ extracts text and leaves no temp files (175.763853ms)
+  ✔ refuses an entry that escapes the folder (1.434864ms)
+  ✔ refuses an absolute entry path (0.784086ms)
+  ✔ refuses a book whose declared size is over the limit (0.926798ms)
+✔ EPUB (180.497935ms)
+▶ audio
+  ✔ ffmpeg output goes to an OS temp folder that is removed, even on failure (44.097911ms)
+✔ audio (44.369445ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328.64471

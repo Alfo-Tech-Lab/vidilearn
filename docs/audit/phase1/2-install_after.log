@@ -1,0 +1,21 @@
+▶ missing better-sqlite3 native binding
+  ✔ --help still works (763.200099ms)
+  ✔ `metrics` prints one clear error with the exact fix and exits 1 (794.472774ms)
+  ✔ `search` prints one clear error with the exact fix and exits 1 (1391.388049ms)
+  ✔ `ingest` prints one clear error with the exact fix and exits 1 (760.475897ms)
+  ✔ doctor reports the missing module with the fix instead of crashing (794.290261ms)
+✔ missing better-sqlite3 native binding (4506.080247ms)
+▶ yt-dlp binary
+  ✔ a missing yt-dlp gives one clear error with the fix (522.684446ms)
+  ✔ VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such (4.259067ms)
+  ✔ yt-dlp on PATH is found (0.954282ms)
+  ✔ doctor reports yt-dlp status (546.256375ms)
+✔ yt-dlp binary (1074.773502ms)
+ℹ tests 9
+ℹ suites 2
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5672.74017

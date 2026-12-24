@@ -1,4 +1,5 @@
 import Database from 'better-sqlite3';
+import { isNativeBindingError, nativeBindingError } from './deps.js';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
@@ -51,9 +52,23 @@ export function buildFtsQuery(query) {
   return terms.join(' OR ');
 }
 
+// Chunk metadata is stored as JSON text. A row with invalid JSON (see `audit`) must not make
+// every search throw, so it is returned as an empty object.
+function parseChunkMetadata(raw) {
+  if (raw && typeof raw === 'object') return raw;
+  if (!raw) return {};
+  try { return JSON.parse(raw); } catch { return {}; }
+}
+
 class DBService {
   constructor() {
-    this.db = new Database(DB_PATH);
+    try {
+      this.db = new Database(DB_PATH);
+    } catch (err) {
+      // npm 12 blocks better-sqlite3's build script unless it is approved: say so, with the fix.
+      if (isNativeBindingError(err)) throw nativeBindingError(err);
+      throw err;
+    }
     
     // SQLite performance tuning
     this.db.pragma('journal_mode = WAL');
@@ -508,7 +523,7 @@ class DBService {
           document_id: rawData.document_id,
           text: rawData.text,
           chunk_index: rawData.chunk_index,
-          metadata: typeof rawData.metadata === 'string' ? JSON.parse(rawData.metadata || '{}') : rawData.metadata || {},
+          metadata: parseChunkMetadata(rawData.metadata),
           title: rawData.title,
           url: rawData.url,
           source_type: rawData.source_type,
@@ -581,6 +596,24 @@ class DBService {
     return info.lastInsertRowid;
   }
 
+  /**
+   * Metadata integrity, all computed from the database:
+   * - invalidDocumentMetadata / invalidChunkMetadata: metadata that is not valid JSON;
+   * - orphanChunks: chunks whose document no longer exists (possible in databases written with
+   *   foreign keys off).
+   */
+  getMetadataIntegrity() {
+    const invalidDocumentMetadata = this.db.prepare("SELECT count(*) AS n FROM documents WHERE metadata IS NOT NULL AND json_valid(metadata) = 0").get().n;
+    const invalidChunkMetadata = this.db.prepare("SELECT count(*) AS n FROM chunks WHERE metadata IS NOT NULL AND json_valid(metadata) = 0").get().n;
+    const orphanChunks = this.db.prepare("SELECT count(*) AS n FROM chunks c LEFT JOIN documents d ON d.id = c.document_id WHERE d.id IS NULL").get().n;
+    return {
+      invalidDocumentMetadata,
+      invalidChunkMetadata,
+      orphanChunks,
+      metadataCorruptionCount: invalidDocumentMetadata + invalidChunkMetadata + orphanChunks,
+    };
+  }
+
   getDbHealthStatus() {
     const docsCount = this.db.prepare("SELECT count(*) as count FROM documents").get().count;
     const chunksCount = this.db.prepare("SELECT count(*) as count FROM chunks").get().count;
@@ -603,5 +636,21 @@ class DBService {
   }
 }
 
-export const dbService = new DBService();
+// Opened on first use rather than at import, so `vidilearn --help`, `doctor` and modules that never
+// touch the database still work when the native module is missing (and the error can be shown
+// once, cleanly, by the command that needs it).
+let dbInstance = null;
+function getDb() {
+  if (!dbInstance) dbInstance = new DBService();
+  return dbInstance;
+}
+export const dbService = new Proxy({}, {
+  get(_t, prop) {
+    const inst = getDb();
+    const value = inst[prop];
+    return typeof value === 'function' ? value.bind(inst) : value;
+  },
+  set(_t, prop, value) { getDb()[prop] = value; return true; },
+  has(_t, prop) { return prop in getDb(); },
+});
 export { searchCache, performanceMonitor };

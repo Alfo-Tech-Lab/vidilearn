@@ -1,17 +1,15 @@
 import fs from 'fs';
 import path from 'path';
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
+import { prepareOutputDir } from './output.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
-import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
 import axios from 'axios';
 
 export const researchService = {
   async runResearch(query, options = {}) {
     const limit = options.limit || 3;
-    const outputDir = path.join(process.cwd(), `research_${Date.now()}_${query.toLowerCase().replace(/[^a-z0-9]/g, '_')}`);
-    
-    fs.mkdirSync(outputDir, { recursive: true });
+    const outputDir = prepareOutputDir(options.output, `research_${Date.now()}_${query.toLowerCase().replace(/[^a-z0-9]/g, '_')}`, { force: options.force });
     fs.mkdirSync(path.join(outputDir, 'summaries'), { recursive: true });
     fs.mkdirSync(path.join(outputDir, 'citations'), { recursive: true });
 
@@ -21,10 +19,9 @@ export const researchService = {
     const searchUrl = `ytsearch${limit}:${query}`;
     console.log(`Searching YouTube for top ${limit} videos...`);
     
-    const searchResults = await ytDlp(searchUrl, {
+    const searchResults = await (await deps.getYtDlp())(searchUrl, {
       dumpSingleJson: true,
       flatPlaylist: true,
-      noCheckCertificates: true,
       noWarnings: true
     });
 
@@ -49,15 +46,17 @@ export const researchService = {
       try {
         const data = await youtubeExtractor.extract(video.url);
         
-        // Ingest into local SQLite memory DB
-        const docId = dbService.insertDocument(data.title, video.url, 'youtube', {
+        // Store through the same path as `ingest`: content hash, unchanged/duplicate detection and
+        // an atomic replace, so re-running a research does not add the same video again.
+        const text = data.transcript || data.description || '';
+        if (!text.trim()) throw new Error('no transcript or description');
+        const stored = await ingestionService.storeDocument(data.title, video.url, 'youtube', {
           author: data.author,
           publishedDate: data.publishedDate,
           extractedAt: data.extractedAt
-        });
+        }, text, { provider: options.provider });
+        const docId = stored.id ?? stored.duplicateOf;
 
-        const chunks = await ingestionService.saveChunksToDb(docId, data.transcript || data.description || '', options.provider || 'transformers');
-        
         ingestedDocs.push({
           id: docId,
           title: data.title,
@@ -66,7 +65,7 @@ export const researchService = {
           publishedDate: data.publishedDate,
           transcript: data.transcript,
           description: data.description,
-          chunksCount: chunks.length
+          chunksCount: stored.chunksCount
         });
 
         // Add to timeline

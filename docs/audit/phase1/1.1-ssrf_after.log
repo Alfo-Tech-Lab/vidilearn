@@ -1,0 +1,35 @@
+▶ SSRF: axios article fetch
+  ✔ loopback URL is refused and the server is never contacted (101.908728ms)
+  ✔ loopback in decimal form is refused (0.594638ms)
+  ✔ loopback in hex form is refused (0.374887ms)
+  ✔ loopback in octal-ish form is refused (0.471589ms)
+  ✔ loopback in IPv6 loopback form is refused (8.362173ms)
+  ✔ loopback in IPv4-mapped IPv6 form is refused (1.918804ms)
+  ✔ loopback in localhost name form is refused (0.493813ms)
+  ✔ redirect from an allowed host to a private address is refused (26.564736ms)
+  ✔ redirect to a non-http scheme is refused (4.845481ms)
+  ✔ redirect loops stop at the redirect limit (17.842687ms)
+  ✔ responses over the size limit are refused (65.104315ms)
+  ✔ DNS answer is checked at connection time (a name that resolves to a private IP is refused) (4.517958ms)
+  ✔ DNS rebinding: a later private answer for the same name is refused (709.011783ms)
+  ✔ VIDILEARN_ALLOW_PRIVATE_URLS=1 opts out (33.451574ms)
+✔ SSRF: axios article fetch (979.555372ms)
+▶ SSRF: address classification
+  ✔ reserved ranges are blocked, public addresses are allowed (0.884071ms)
+  ✔ metadata endpoint URL is refused before any connection (0.344475ms)
+✔ SSRF: address classification (1.464927ms)
+▶ SSRF: RSS
+  ✔ RSS feed on a loopback address is refused (37.127214ms)
+✔ SSRF: RSS (37.292454ms)
+▶ SSRF: Playwright
+  ✔ Playwright navigation to a loopback address is refused (403.054392ms)
+  ✔ Playwright sub-requests to private addresses are aborted (2741.446524ms)
+✔ SSRF: Playwright (3144.980454ms)
+ℹ tests 19
+ℹ suites 4
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4307.597177

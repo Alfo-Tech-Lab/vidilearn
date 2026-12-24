@@ -1,0 +1,988 @@
+
+> vidilearn@3.0.1 test
+> node --test "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: store and retrieve: a miss, then a hit
+ok 1 - store and retrieve: a miss, then a hit
+  ---
+  duration_ms: 2.180593
+  type: 'test'
+  ...
+# Subtest: evicts the least recently used entry when full
+ok 2 - evicts the least recently used entry when full
+  ---
+  duration_ms: 0.294031
+  type: 'test'
+  ...
+# Subtest: entries expire after their TTL
+ok 3 - entries expire after their TTL
+  ---
+  duration_ms: 40.637334
+  type: 'test'
+  ...
+# Subtest: search cache keys are deterministic and depend on options
+ok 4 - search cache keys are deterministic and depend on options
+  ---
+  duration_ms: 0.941258
+  type: 'test'
+  ...
+# Subtest: stress still works and warns once on stderr
+ok 5 - stress still works and warns once on stderr
+  ---
+  duration_ms: 2735.690166
+  type: 'test'
+  ...
+# Subtest: test-suite still works and warns
+ok 6 - test-suite still works and warns
+  ---
+  duration_ms: 976.89103
+  type: 'test'
+  ...
+# Subtest: help marks the five commands as deprecated
+ok 7 - help marks the five commands as deprecated
+  ---
+  duration_ms: 903.237731
+  type: 'test'
+  ...
+# Subtest: other commands print no deprecation warning
+ok 8 - other commands print no deprecation warning
+  ---
+  duration_ms: 978.864447
+  type: 'test'
+  ...
+# Subtest: 1.2 live-test (simulated telemetry) is removed
+    # Subtest: the command no longer exists
+    ok 1 - the command no longer exists
+      ---
+      duration_ms: 1215.290422
+      type: 'test'
+      ...
+    # Subtest: no random numbers are printed as measurements anywhere in testing.js
+    ok 2 - no random numbers are printed as measurements anywhere in testing.js
+      ---
+      duration_ms: 0.4225
+      type: 'test'
+      ...
+    1..2
+ok 9 - 1.2 live-test (simulated telemetry) is removed
+  ---
+  duration_ms: 1217.285108
+  type: 'suite'
+  ...
+# Subtest: 1.3 metadata corruption is computed, not hard-coded
+    # Subtest: MCP audit_vectors counts invalid metadata and orphan chunks
+    ok 1 - MCP audit_vectors counts invalid metadata and orphan chunks
+      ---
+      duration_ms: 340.886216
+      type: 'test'
+      ...
+    # Subtest: CLI audit prints the computed count
+    ok 2 - CLI audit prints the computed count
+      ---
+      duration_ms: 735.2551
+      type: 'test'
+      ...
+    1..2
+ok 10 - 1.3 metadata corruption is computed, not hard-coded
+  ---
+  duration_ms: 1132.987058
+  type: 'suite'
+  ...
+# Subtest: 1.4 fusion without an LLM is extractive and labelled
+    # Subtest: no invented consensus; quoted passages with their sources
+    ok 1 - no invented consensus; quoted passages with their sources
+      ---
+      duration_ms: 4698.257792
+      type: 'test'
+      ...
+    1..1
+ok 11 - 1.4 fusion without an LLM is extractive and labelled
+  ---
+  duration_ms: 4698.61849
+  type: 'suite'
+  ...
+# Subtest: 1.5 rag-test is honest about what it measures
+    # Subtest: reports a pass rate (not "Precision"), says it is deprecated, exits 1 on failure
+    ok 1 - reports a pass rate (not "Precision"), says it is deprecated, exits 1 on failure
+      ---
+      duration_ms: 2979.006513
+      type: 'test'
+      ...
+    1..1
+ok 12 - 1.5 rag-test is honest about what it measures
+  ---
+  duration_ms: 2979.285273
+  type: 'suite'
+  ...
+# Subtest: benchmark memory figure
+    # Subtest: reports process RSS and labels heap separately
+    ok 1 - reports process RSS and labels heap separately
+      ---
+      duration_ms: 3784.747822
+      type: 'test'
+      ...
+    1..1
+ok 13 - benchmark memory figure
+  ---
+  duration_ms: 3784.964275
+  type: 'suite'
+  ...
+# Subtest: missing better-sqlite3 native binding
+    # Subtest: --help still works
+    ok 1 - --help still works
+      ---
+      duration_ms: 1442.272082
+      type: 'test'
+      ...
+    # Subtest: `metrics` prints one clear error with the exact fix and exits 1
+    ok 2 - `metrics` prints one clear error with the exact fix and exits 1
+      ---
+      duration_ms: 715.206097
+      type: 'test'
+      ...
+    # Subtest: `search` prints one clear error with the exact fix and exits 1
+    ok 3 - `search` prints one clear error with the exact fix and exits 1
+      ---
+      duration_ms: 2098.32181
+      type: 'test'
+      ...
+    # Subtest: `ingest` prints one clear error with the exact fix and exits 1
+    ok 4 - `ingest` prints one clear error with the exact fix and exits 1
+      ---
+      duration_ms: 1494.227923
+      type: 'test'
+      ...
+    # Subtest: doctor reports the missing module with the fix instead of crashing
+    ok 5 - doctor reports the missing module with the fix instead of crashing
+      ---
+      duration_ms: 1620.455952
+      type: 'test'
+      ...
+    1..5
+ok 14 - missing better-sqlite3 native binding
+  ---
+  duration_ms: 7375.582897
+  type: 'suite'
+  ...
+# Subtest: yt-dlp binary
+    # Subtest: a missing yt-dlp gives one clear error with the fix
+    ok 1 - a missing yt-dlp gives one clear error with the fix
+      ---
+      duration_ms: 845.93272
+      type: 'test'
+      ...
+    # Subtest: VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such
+    ok 2 - VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such
+      ---
+      duration_ms: 10.899189
+      type: 'test'
+      ...
+    # Subtest: yt-dlp on PATH is found
+    ok 3 - yt-dlp on PATH is found
+      ---
+      duration_ms: 2.046872
+      type: 'test'
+      ...
+    # Subtest: a bundled yt-dlp whose interpreter is missing is not used (npm 10 runs the download; python3 may be absent)
+    ok 4 - a bundled yt-dlp whose interpreter is missing is not used (npm 10 runs the download; python3 may be absent)
+      ---
+      duration_ms: 3.414767
+      type: 'test'
+      ...
+    # Subtest: yt-dlp-exec is an optional dependency, so a failed binary download does not fail the install
+    ok 5 - yt-dlp-exec is an optional dependency, so a failed binary download does not fail the install
+      ---
+      duration_ms: 1.573715
+      type: 'test'
+      ...
+    # Subtest: without the yt-dlp-exec package, a yt-dlp on PATH still runs (same arguments and JSON parsing)
+    ok 6 - without the yt-dlp-exec package, a yt-dlp on PATH still runs (same arguments and JSON parsing)
+      ---
+      duration_ms: 76.390582
+      type: 'test'
+      ...
+    # Subtest: doctor reports yt-dlp status
+    ok 7 - doctor reports yt-dlp status
+      ---
+      duration_ms: 1064.513263
+      type: 'test'
+      ...
+    1..7
+ok 15 - yt-dlp binary
+  ---
+  duration_ms: 2006.454713
+  type: 'suite'
+  ...
+# Subtest: invalid arguments return INVALID_ARGUMENTS
+    # Subtest: search_memory {"query":123,"limit":"x"}
+    ok 1 - search_memory {"query":123,"limit":"x"}
+      ---
+      duration_ms: 591.905321
+      type: 'test'
+      ...
+    # Subtest: search_memory {}
+    ok 2 - search_memory {}
+      ---
+      duration_ms: 0.38584
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":""}
+    ok 3 - search_memory {"query":""}
+      ---
+      duration_ms: 0.27646
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","limit":0}
+    ok 4 - search_memory {"query":"a","limit":0}
+      ---
+      duration_ms: 0.270324
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","limit":51}
+    ok 5 - search_memory {"query":"a","limit":51}
+      ---
+      duration_ms: 0.408815
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","limit":100000}
+    ok 6 - search_memory {"query":"a","limit":100000}
+      ---
+      duration_ms: 0.260098
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","limit":2.5}
+    ok 7 - search_memory {"query":"a","limit":2.5}
+      ---
+      duration_ms: 0.431179
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","limit":"5"}
+    ok 8 - search_memory {"query":"a","limit":"5"}
+      ---
+      duration_ms: 0.369517
+      type: 'test'
+      ...
+    # Subtest: search_memory {"query":"a","extra":true}
+    ok 9 - search_memory {"query":"a","extra":true}
+      ---
+      duration_ms: 0.571473
+      type: 'test'
+      ...
+    # Subtest: get_transcript {"url":42}
+    ok 10 - get_transcript {"url":42}
+      ---
+      duration_ms: 0.625822
+      type: 'test'
+      ...
+    # Subtest: get_transcript {"url":"https://youtu.be/x","lang":7}
+    ok 11 - get_transcript {"url":"https://youtu.be/x","lang":7}
+      ---
+      duration_ms: 0.337426
+      type: 'test'
+      ...
+    # Subtest: summarize_document {"docId":"abc"}
+    ok 12 - summarize_document {"docId":"abc"}
+      ---
+      duration_ms: 0.190569
+      type: 'test'
+      ...
+    # Subtest: summarize_document {"docId":-1}
+    ok 13 - summarize_document {"docId":-1}
+      ---
+      duration_ms: 7.356695
+      type: 'test'
+      ...
+    # Subtest: retrieve_chunks {}
+    ok 14 - retrieve_chunks {}
+      ---
+      duration_ms: 0.288633
+      type: 'test'
+      ...
+    # Subtest: retrieve_chunks {"docId":1.5}
+    ok 15 - retrieve_chunks {"docId":1.5}
+      ---
+      duration_ms: 1.591609
+      type: 'test'
+      ...
+    # Subtest: trace_chunk {"chunkId":{"a":1}}
+    ok 16 - trace_chunk {"chunkId":{"a":1}}
+      ---
+      duration_ms: 0.26347
+      type: 'test'
+      ...
+    # Subtest: trace_chunk {}
+    ok 17 - trace_chunk {}
+      ---
+      duration_ms: 0.218981
+      type: 'test'
+      ...
+    # Subtest: arguments that are not an object
+    ok 18 - arguments that are not an object
+      ---
+      duration_ms: 1.450906
+      type: 'test'
+      ...
+    1..18
+ok 16 - invalid arguments return INVALID_ARGUMENTS
+  ---
+  duration_ms: 610.068066
+  type: 'suite'
+  ...
+# Subtest: valid arguments pass validation
+    # Subtest: search_memory limit 1 and 50
+    ok 1 - search_memory limit 1 and 50
+      ---
+      duration_ms: 889.067396
+      type: 'test'
+      ...
+    # Subtest: retrieve_chunks with an integer docId
+    ok 2 - retrieve_chunks with an integer docId
+      ---
+      duration_ms: 0.67247
+      type: 'test'
+      ...
+    1..2
+ok 17 - valid arguments pass validation
+  ---
+  duration_ms: 890.077636
+  type: 'suite'
+  ...
+# Subtest: tool list advertises the limits
+ok 18 - tool list advertises the limits
+  ---
+  duration_ms: 1.677898
+  type: 'test'
+  ...
+# Subtest: over stdio: a bad call returns a clean error and the server keeps serving
+ok 19 - over stdio: a bad call returns a clean error and the server keeps serving
+  ---
+  duration_ms: 990.936431
+  type: 'test'
+  ...
+# Starting Dataset Export for channel: https://www.youtube.com/@x
+# Subtest: single-file outputs
+    # Subtest: article: --output, full path, no silent overwrite, --force
+    ok 1 - article: --output, full path, no silent overwrite, --force
+      ---
+      duration_ms: 8700.854562
+      type: 'test'
+      ...
+    # Subtest: extract: --output, full path, no silent overwrite, --force
+    ok 2 - extract: --output, full path, no silent overwrite, --force
+      ---
+      duration_ms: 5685.637827
+      type: 'test'
+      ...
+    # Subtest: article default output: printed as a full path
+    ok 3 - article default output: printed as a full path
+      ---
+      duration_ms: 2316.542026
+      type: 'test'
+      ...
+    1..3
+ok 20 - single-file outputs
+  ---
+  duration_ms: 16811.15929
+  type: 'suite'
+  ...
+# Subtest: commands that need ingested documents
+    # Subtest: fuse: --output, full path, no silent overwrite, --force
+    ok 1 - fuse: --output, full path, no silent overwrite, --force
+      ---
+      duration_ms: 4629.272114
+      type: 'test'
+      ...
+    # Subtest: graph json: --output, full path, no silent overwrite, --force
+    ok 2 - graph json: --output, full path, no silent overwrite, --force
+      ---
+      duration_ms: 1577.708823
+      type: 'test'
+      ...
+    # Subtest: graph obsidian: --output folder, refuses a non-empty folder without --force
+    ok 3 - graph obsidian: --output folder, refuses a non-empty folder without --force
+      ---
+      duration_ms: 1569.390081
+      type: 'test'
+      ...
+    1..3
+ok 21 - commands that need ingested documents
+  ---
+  duration_ms: 9375.976983
+  type: 'suite'
+  ...
+# Subtest: study: --output folder, full path, refuses a non-empty folder without --force
+ok 22 - study: --output folder, full path, refuses a non-empty folder without --force
+  ---
+  duration_ms: 1564.376834
+  type: 'test'
+  ...
+# Subtest: template: an absolute --dir is used as given and the full path is printed
+ok 23 - template: an absolute --dir is used as given and the full path is printed
+  ---
+  duration_ms: 524.004971
+  type: 'test'
+  ...
+# [1/1] Extracting data for: "Tides one"
+# Starting Dataset Export for channel: https://www.youtube.com/@x
+# [1/1] Extracting data for: "Tides one"
+# Starting Dataset Export for channel: https://www.youtube.com/@x
+# [1/1] Extracting data for: "Tides one"
+# Starting Research Mode for query: "tides"...
+# Searching YouTube for top 1 videos...
+# Subtest: research and dataset (yt-dlp and the extractor stubbed)
+    # Subtest: dataset --output refuses to overwrite without force
+    ok 1 - dataset --output refuses to overwrite without force
+      ---
+      duration_ms: 189.098849
+      type: 'test'
+      ...
+# Found 1 videos. Processing transcripts and metadata...
+# [1/1] Extracting: Tides one
+    # Subtest: research --output folder; refuses a non-empty folder without force
+    ok 2 - research --output folder; refuses a non-empty folder without force
+      ---
+      duration_ms: 607.2808
+      type: 'test'
+      ...
+    1..2
+ok 24 - research and dataset (yt-dlp and the extractor stubbed)
+  ---
+  duration_ms: 947.335497
+  type: 'suite'
+  ...
+# Subtest: FTS query building
+    # Subtest: terms are OR-joined so natural-language questions still match
+    ok 1 - terms are OR-joined so natural-language questions still match
+      ---
+      duration_ms: 7.60933
+      type: 'test'
+      ...
+    # Subtest: FTS5 operators and syntax in user input are quoted, not executed
+    ok 2 - FTS5 operators and syntax in user input are quoted, not executed
+      ---
+      duration_ms: 9.094684
+      type: 'test'
+      ...
+    # Subtest: non-ASCII text is kept (CJK, accents)
+    ok 3 - non-ASCII text is kept (CJK, accents)
+      ---
+      duration_ms: 2.742231
+      type: 'test'
+      ...
+    # Subtest: stopwords are dropped unless the query is only stopwords
+    ok 4 - stopwords are dropped unless the query is only stopwords
+      ---
+      duration_ms: 0.847836
+      type: 'test'
+      ...
+    # Subtest: empty and punctuation-only input give an empty query
+    ok 5 - empty and punctuation-only input give an empty query
+      ---
+      duration_ms: 0.42777
+      type: 'test'
+      ...
+    1..5
+ok 25 - FTS query building
+  ---
+  duration_ms: 24.179893
+  type: 'suite'
+  ...
+# Subtest: Packaging
+    # Subtest: CommonJS require() works (no top-level await in the module graph)
+    ok 1 - CommonJS require() works (no top-level await in the module graph)
+      ---
+      duration_ms: 119.23748
+      type: 'test'
+      ...
+    # Subtest: MCP server reports the package version
+    ok 2 - MCP server reports the package version
+      ---
+      duration_ms: 0.817786
+      type: 'test'
+      ...
+    # Subtest: detection still recognises YouTube and article URLs
+    ok 3 - detection still recognises YouTube and article URLs
+      ---
+      duration_ms: 0.913623
+      type: 'test'
+      ...
+    1..3
+ok 26 - Packaging
+  ---
+  duration_ms: 121.718778
+  type: 'suite'
+  ...
+# Subtest: Templates
+    # Subtest: unknown template type throws without creating a directory
+    ok 1 - unknown template type throws without creating a directory
+      ---
+      duration_ms: 1.572444
+      type: 'test'
+      ...
+    1..1
+ok 27 - Templates
+  ---
+  duration_ms: 2.298573
+  type: 'suite'
+  ...
+# Subtest: Path sanitization
+    # Subtest: a sibling directory sharing the allowed root as a string prefix is refused
+    ok 1 - a sibling directory sharing the allowed root as a string prefix is refused
+      ---
+      duration_ms: 4.050309
+      type: 'test'
+      ...
+    # Subtest: a symlink inside home pointing outside it is refused
+    ok 2 - a symlink inside home pointing outside it is refused
+      ---
+      duration_ms: 1.749353
+      type: 'test'
+      ...
+    # Subtest: paths outside the roots are refused the same way whether or not they exist
+    ok 3 - paths outside the roots are refused the same way whether or not they exist
+      ---
+      duration_ms: 0.864945
+      type: 'test'
+      ...
+    # Subtest: a cloned repo in the temp folder can be ingested via an explicit extra root
+    ok 4 - a cloned repo in the temp folder can be ingested via an explicit extra root
+      ---
+      duration_ms: 1.885767
+      type: 'test'
+      ...
+    # Subtest: hidden folders and credential files are refused
+    ok 5 - hidden folders and credential files are refused
+      ---
+      duration_ms: 3.449228
+      type: 'test'
+      ...
+    1..5
+ok 28 - Path sanitization
+  ---
+  duration_ms: 12.65133
+  type: 'suite'
+  ...
+# Subtest: Article extraction
+    # Subtest: returns articleContent (the field ingestion reads) and metadata
+    ok 1 - returns articleContent (the field ingestion reads) and metadata
+      ---
+      duration_ms: 1951.020436
+      type: 'test'
+      ...
+    # Subtest: DNS failures are reported as such, not as a Playwright error
+    ok 2 - DNS failures are reported as such, not as a Playwright error
+      ---
+      duration_ms: 303.787125
+      type: 'test'
+      ...
+    # Subtest: HTTP 404 is reported with its status
+    ok 3 - HTTP 404 is reported with its status
+      ---
+      duration_ms: 11.337376
+      type: 'test'
+      ...
+    # Subtest: web page ingestion stores chunks (was 0 before)
+    ok 4 - web page ingestion stores chunks (was 0 before)
+      ---
+      duration_ms: 414.281563
+      type: 'test'
+      ...
+    1..4
+ok 29 - Article extraction
+  ---
+  duration_ms: 2694.159987
+  type: 'suite'
+  ...
+# Failed to ingest file <repo>-test-docs-9143/empty.txt: No extractable text in <repo>-test-docs-9143/empty.txt
+# Subtest: Ingestion and hybrid search
+    # Subtest: directory ingest reports per-file errors and stores the rest
+    ok 1 - directory ingest reports per-file errors and stores the rest
+      ---
+      duration_ms: 655.724826
+      type: 'test'
+      ...
+    # Subtest: re-ingesting the same file does not create duplicate documents
+    ok 2 - re-ingesting the same file does not create duplicate documents
+      ---
+      duration_ms: 2.575916
+      type: 'test'
+      ...
+    # Subtest: identical content from another path is reported as duplicate, no orphan row
+    ok 3 - identical content from another path is reported as duplicate, no orphan row
+      ---
+      duration_ms: 1.720629
+      type: 'test'
+      ...
+    # Subtest: BM25 matches multi-word questions (was implicit AND => 0 hits)
+    ok 4 - BM25 matches multi-word questions (was implicit AND => 0 hits)
+      ---
+      duration_ms: 594.987597
+      type: 'test'
+      ...
+# ⚠️  SLOW QUERY DETECTED: "energy" took 1059.2ms
+    # Subtest: hybrid search returns up to `limit` results (no score cutoff)
+    ok 5 - hybrid search returns up to `limit` results (no score cutoff)
+      ---
+      duration_ms: 1069.310467
+      type: 'test'
+      ...
+    # Subtest: top hit is the right document
+    ok 6 - top hit is the right document
+      ---
+      duration_ms: 633.503915
+      type: 'test'
+      ...
+    # Subtest: search cache is invalidated when new content is ingested
+    ok 7 - search cache is invalidated when new content is ingested
+      ---
+      duration_ms: 49.225388
+      type: 'test'
+      ...
+    # Subtest: reranker produces discriminative scores and reorders (was always 1.0)
+    ok 8 - reranker produces discriminative scores and reorders (was always 1.0)
+      ---
+      duration_ms: 50.53543
+      type: 'test'
+      ...
+    # Subtest: re-ingesting an unchanged file is a no-op (no re-embedding, same chunk ids)
+    ok 9 - re-ingesting an unchanged file is a no-op (no re-embedding, same chunk ids)
+      ---
+      duration_ms: 2.426048
+      type: 'test'
+      ...
+    # Subtest: changed file replaces old chunks under the same document id
+    ok 10 - changed file replaces old chunks under the same document id
+      ---
+      duration_ms: 19.99303
+      type: 'test'
+      ...
+    # Subtest: a failure while embedding leaves the previously stored version intact
+    ok 11 - a failure while embedding leaves the previously stored version intact
+      ---
+      duration_ms: 2.152625
+      type: 'test'
+      ...
+    # Subtest: a passage shared by two documents is stored for both
+    ok 12 - a passage shared by two documents is stored for both
+      ---
+      duration_ms: 48.342197
+      type: 'test'
+      ...
+    # Subtest: reranker sheds concurrent requests instead of queueing them all
+    ok 13 - reranker sheds concurrent requests instead of queueing them all
+      ---
+      duration_ms: 44.673069
+      type: 'test'
+      ...
+    # Subtest: vector-only search (empty query) does not call the reranker
+    ok 14 - vector-only search (empty query) does not call the reranker
+      ---
+      duration_ms: 14.910175
+      type: 'test'
+      ...
+    # Subtest: embedBatch returns one normalized 384-d vector per input
+    ok 15 - embedBatch returns one normalized 384-d vector per input
+      ---
+      duration_ms: 16.279271
+      type: 'test'
+      ...
+    1..15
+ok 30 - Ingestion and hybrid search
+  ---
+  duration_ms: 3209.994943
+  type: 'suite'
+  ...
+# Starting Research Mode for query: "tides"...
+# Searching YouTube for top 2 videos...
+# Found 2 videos. Processing transcripts and metadata...
+# [1/2] Extracting: Tides one
+# [2/2] Extracting: Tides two
+# Starting Research Mode for query: "tides"...
+# Searching YouTube for top 2 videos...
+# Found 2 videos. Processing transcripts and metadata...
+# [1/2] Extracting: Tides one
+# [2/2] Extracting: Tides two
+# Subtest: running the same research twice stores each video once, with a content hash
+ok 31 - running the same research twice stores each video once, with a content hash
+  ---
+  duration_ms: 2168.118505
+  type: 'test'
+  ...
+# Subtest: search returns results when a chunk has invalid metadata JSON
+ok 32 - search returns results when a chunk has invalid metadata JSON
+  ---
+  duration_ms: 990.297225
+  type: 'test'
+  ...
+# Subtest: tui prints the database path under VIDILEARN_HOME
+ok 33 - tui prints the database path under VIDILEARN_HOME
+  ---
+  duration_ms: 855.126283
+  type: 'test'
+  ...
+# Subtest: evaluate
+    # Subtest: works from any folder with the default ground truth and honest metric names
+    ok 1 - works from any folder with the default ground truth and honest metric names
+      ---
+      duration_ms: 1747.818943
+      type: 'test'
+      ...
+    # Subtest: --ground-truth with an ingested document scores it
+    ok 2 - --ground-truth with an ingested document scores it
+      ---
+      duration_ms: 4102.467674
+      type: 'test'
+      ...
+    # Subtest: a missing --ground-truth file is a clear error
+    ok 3 - a missing --ground-truth file is a clear error
+      ---
+      duration_ms: 612.233183
+      type: 'test'
+      ...
+    1..3
+ok 34 - evaluate
+  ---
+  duration_ms: 6463.514776
+  type: 'suite'
+  ...
+# Subtest: SSRF: axios article fetch
+    # Subtest: loopback URL is refused and the server is never contacted
+    ok 1 - loopback URL is refused and the server is never contacted
+      ---
+      duration_ms: 228.438365
+      type: 'test'
+      ...
+    # Subtest: loopback in decimal form is refused
+    ok 2 - loopback in decimal form is refused
+      ---
+      duration_ms: 1.330771
+      type: 'test'
+      ...
+    # Subtest: loopback in hex form is refused
+    ok 3 - loopback in hex form is refused
+      ---
+      duration_ms: 2.560174
+      type: 'test'
+      ...
+    # Subtest: loopback in octal-ish form is refused
+    ok 4 - loopback in octal-ish form is refused
+      ---
+      duration_ms: 8.246989
+      type: 'test'
+      ...
+    # Subtest: loopback in IPv6 loopback form is refused
+    ok 5 - loopback in IPv6 loopback form is refused
+      ---
+      duration_ms: 3.208345
+      type: 'test'
+      ...
+    # Subtest: loopback in IPv4-mapped IPv6 form is refused
+    ok 6 - loopback in IPv4-mapped IPv6 form is refused
+      ---
+      duration_ms: 1.247118
+      type: 'test'
+      ...
+    # Subtest: loopback in localhost name form is refused
+    ok 7 - loopback in localhost name form is refused
+      ---
+      duration_ms: 0.979508
+      type: 'test'
+      ...
+    # Subtest: redirect from an allowed host to a private address is refused
+    ok 8 - redirect from an allowed host to a private address is refused
+      ---
+      duration_ms: 56.499218
+      type: 'test'
+      ...
+    # Subtest: redirect to a non-http scheme is refused
+    ok 9 - redirect to a non-http scheme is refused
+      ---
+      duration_ms: 11.645685
+      type: 'test'
+      ...
+    # Subtest: redirect loops stop at the redirect limit
+    ok 10 - redirect loops stop at the redirect limit
+      ---
+      duration_ms: 67.535845
+      type: 'test'
+      ...
+    # Subtest: responses over the size limit are refused
+    ok 11 - responses over the size limit are refused
+      ---
+      duration_ms: 65.8082
+      type: 'test'
+      ...
+    # Subtest: DNS answer is checked at connection time (a name that resolves to a private IP is refused)
+    ok 12 - DNS answer is checked at connection time (a name that resolves to a private IP is refused)
+      ---
+      duration_ms: 4.268802
+      type: 'test'
+      ...
+    # Subtest: DNS rebinding: a later private answer for the same name is refused
+    ok 13 - DNS rebinding: a later private answer for the same name is refused
+      ---
+      duration_ms: 1558.203188
+      type: 'test'
+      ...
+    # Subtest: VIDILEARN_ALLOW_PRIVATE_URLS=1 opts out
+    ok 14 - VIDILEARN_ALLOW_PRIVATE_URLS=1 opts out
+      ---
+      duration_ms: 54.147913
+      type: 'test'
+      ...
+    1..14
+ok 35 - SSRF: axios article fetch
+  ---
+  duration_ms: 3742.758793
+  type: 'suite'
+  ...
+# Subtest: SSRF: address classification
+    # Subtest: reserved ranges are blocked, public addresses are allowed
+    ok 1 - reserved ranges are blocked, public addresses are allowed
+      ---
+      duration_ms: 1.590203
+      type: 'test'
+      ...
+    # Subtest: metadata endpoint URL is refused before any connection
+    ok 2 - metadata endpoint URL is refused before any connection
+      ---
+      duration_ms: 0.685088
+      type: 'test'
+      ...
+    1..2
+ok 36 - SSRF: address classification
+  ---
+  duration_ms: 2.613247
+  type: 'suite'
+  ...
+# Subtest: SSRF: RSS
+    # Subtest: RSS feed on a loopback address is refused
+    ok 1 - RSS feed on a loopback address is refused
+      ---
+      duration_ms: 63.021959
+      type: 'test'
+      ...
+    1..1
+ok 37 - SSRF: RSS
+  ---
+  duration_ms: 63.222221
+  type: 'suite'
+  ...
+# Subtest: SSRF: Playwright
+    # Subtest: Playwright navigation to a loopback address is refused
+    ok 1 - Playwright navigation to a loopback address is refused
+      ---
+      duration_ms: 1.91672
+      type: 'test'
+      ...
+    # Subtest: Playwright sub-requests to private addresses are aborted
+    ok 2 - Playwright sub-requests to private addresses are aborted
+      ---
+      duration_ms: 2353.054743
+      type: 'test'
+      ...
+    1..2
+ok 38 - SSRF: Playwright
+  ---
+  duration_ms: 2356.777828
+  type: 'suite'
+  ...
+# Local transcription requested for /tmp/vidilearn-tempfiles-zniOny/clip.mp3.
+# Subtest: EPUB
+    # Subtest: extracts text and leaves no temp files
+    ok 1 - extracts text and leaves no temp files
+      ---
+      duration_ms: 500.030133
+      type: 'test'
+      ...
+    # Subtest: refuses an entry that escapes the folder
+    ok 2 - refuses an entry that escapes the folder
+      ---
+      duration_ms: 2.174015
+      type: 'test'
+      ...
+    # Subtest: refuses an absolute entry path
+    ok 3 - refuses an absolute entry path
+      ---
+      duration_ms: 0.953466
+      type: 'test'
+      ...
+    # Subtest: refuses a book whose declared size is over the limit
+    ok 4 - refuses a book whose declared size is over the limit
+      ---
+      duration_ms: 1.613989
+      type: 'test'
+      ...
+    1..4
+ok 39 - EPUB
+  ---
+  duration_ms: 506.582735
+  type: 'suite'
+  ...
+# Subtest: audio
+    # Subtest: ffmpeg output goes to an OS temp folder that is removed, even on failure
+    ok 1 - ffmpeg output goes to an OS temp folder that is removed, even on failure
+      ---
+      duration_ms: 58.07257
+      type: 'test'
+      ...
+    1..1
+ok 40 - audio
+  ---
+  duration_ms: 58.408963
+  type: 'suite'
+  ...
+# Subtest: HTTP requests send the vidilearn user agent
+    # Subtest: article extraction
+    ok 1 - article extraction
+      ---
+      duration_ms: 1411.972722
+      type: 'test'
+      ...
+    # Subtest: RSS feed fetch
+    ok 2 - RSS feed fetch
+      ---
+      duration_ms: 89.739724
+      type: 'test'
+      ...
+    1..2
+ok 41 - HTTP requests send the vidilearn user agent
+  ---
+  duration_ms: 1523.127542
+  type: 'suite'
+  ...
+# Subtest: yt-dlp calls
+    # Subtest: metadata: honest user agent, certificates checked
+    ok 1 - metadata: honest user agent, certificates checked
+      ---
+      duration_ms: 96.991112
+      type: 'test'
+      ...
+    # Subtest: playlist: honest user agent, certificates checked
+    ok 2 - playlist: honest user agent, certificates checked
+      ---
+      duration_ms: 53.558669
+      type: 'test'
+      ...
+    1..2
+ok 42 - yt-dlp calls
+  ---
+  duration_ms: 152.700315
+  type: 'suite'
+  ...
+# Subtest: no source file disables certificate checks or claims to be Googlebot
+ok 43 - no source file disables certificate checks or claims to be Googlebot
+  ---
+  duration_ms: 695.32807
+  type: 'test'
+  ...
+1..43
+# tests 127
+# suites 27
+# pass 127
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38568.805937

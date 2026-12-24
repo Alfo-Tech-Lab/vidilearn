@@ -1,0 +1,14 @@
+✔ tui prints the database path under VIDILEARN_HOME (506.1729ms)
+▶ evaluate
+  ✔ works from any folder with the default ground truth and honest metric names (1089.296142ms)
+  ✔ --ground-truth with an ingested document scores it (2616.721046ms)
+  ✔ a missing --ground-truth file is a clear error (517.609412ms)
+✔ evaluate (4224.415961ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4813.395485

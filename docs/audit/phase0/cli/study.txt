@@ -1,0 +1,7 @@
+- Retrieving resource content...
+Generating study guide and quiz cards for: rerank.md
+✔ Study materials generated successfully!
+
+Output location: ~/study_1798104094232_rerank_md
+Anki deck exported as TSV: ~/study_1798104094232_rerank_md/anki_deck.tsv
+Obsidian Study notes: ~/study_1798104094232_rerank_md/obsidian_notes.md

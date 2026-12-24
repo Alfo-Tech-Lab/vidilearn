@@ -1,0 +1,12 @@
+
+==================================================
+          PERFORMANCE SPEC TELEMETRY REPORT
+==================================================
+Throughput:      6680 chunks/min (Target: >500) [PASSED]
+Embedding Lat:   9.0ms
+Search Latency:  74.1ms (Target: <100ms) [PASSED]
+Process RSS:     392.8 MB (peak 392.8 MB)
+JS heap used:    38.9 MB (part of RSS)
+==================================================
+
+CI Telemetry checks passed successfully.

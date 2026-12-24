@@ -1,0 +1,3 @@
+- Full Extract: https://example.com/
+✔ Full Extract Complete: Example Domain
+Saved to: output/2026-12-24/example-domain/example-domain_1798104102186.json

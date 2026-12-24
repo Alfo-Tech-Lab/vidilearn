@@ -7,17 +7,75 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
+  test:
+    name: test (Node ${{ matrix.node }}, npm ${{ matrix.npm }})
+    runs-on: ubuntu-24.04  # Playwright 1.60 does not support ubuntu-latest (26.04) yet
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: '22', npm: 'bundled' }   # npm 10: runs install scripts
+          - { node: '24', npm: 'bundled' }   # npm 11
+          - { node: '26', npm: 'bundled' }
+          - { node: '26', npm: '12' }        # npm 12: blocks unapproved install scripts
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
-    - run: npm install
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps chromium
-    - run: npm test
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - if: matrix.npm != 'bundled'
+        run: npm install -g npm@${{ matrix.npm }}
+      - run: node --version && npm --version
+      # npm ci (not npm install): installs exactly the lockfile. The repo's allowScripts approves
+      # only better-sqlite3's build script.
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Tests that ingest or search skip when the models are not on disk, so download them first
+      # (about 175 MB, cached between runs). The step fails the job if the download fails.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/vidilearn/models
+          key: vidilearn-models-minilm-l6-v2-msmarco-l6-v1
+      - name: Download embedding and reranker models
+        run: |
+          node --input-type=module -e "
+            const { embeddingService } = await import('./src/services/embedding.js');
+            await embeddingService.embed('warm up', null, { chunk: false });
+            const { rerankerService } = await import('./src/services/reranker.js');
+            await rerankerService.init();
+            if (!rerankerService.model) throw new Error('reranker model did not load');
+            process.exit(0);
+          "
+          test -d ~/.cache/vidilearn/models/Xenova/all-MiniLM-L6-v2
+      - run: npm test
+      - run: npm audit --omit=dev
+
+  install-as-user:
+    # What someone installing the published package gets: the packed tarball, in a clean folder,
+    # following the README. The package's own allowScripts does not apply to them.
+    name: user install (npm 12)
+    runs-on: ubuntu-24.04  # Playwright 1.60 does not support ubuntu-latest (26.04) yet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm install -g npm@12
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Local install without approval fails with the documented fix
+        run: |
+          mkdir "$RUNNER_TEMP/local" && cd "$RUNNER_TEMP/local" && npm init -y
+          npm install "$RUNNER_TEMP"/vidilearn-*.tgz
+          if npx vidilearn metrics > out.txt 2>&1; then cat out.txt; echo "expected a failure"; exit 1; fi
+          cat out.txt
+          grep -q "npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3" out.txt
+      - name: Local install after the README fix works
+        run: |
+          cd "$RUNNER_TEMP/local"
+          npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3
+          npx vidilearn doctor
+      - name: Global install with --allow-scripts works
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/global" --allow-scripts=better-sqlite3 "$RUNNER_TEMP"/vidilearn-*.tgz
+          "$RUNNER_TEMP/global/bin/vidilearn" doctor

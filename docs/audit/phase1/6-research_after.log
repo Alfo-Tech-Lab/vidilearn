@@ -1,0 +1,19 @@
+Starting Research Mode for query: "tides"...
+Searching YouTube for top 2 videos...
+Found 2 videos. Processing transcripts and metadata...
+[1/2] Extracting: Tides one
+[2/2] Extracting: Tides two
+Starting Research Mode for query: "tides"...
+Searching YouTube for top 2 videos...
+Found 2 videos. Processing transcripts and metadata...
+[1/2] Extracting: Tides one
+[2/2] Extracting: Tides two
+✔ running the same research twice stores each video once, with a content hash (835.899859ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 995.113735

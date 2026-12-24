@@ -1,0 +1,12 @@
+- Fetching real transcript segments...
+✔ Analyzing 6 real transcript segments...
+Analyzing 6 transcript segments for pacing and keyword density...
+
+Top Viral Clips & Hooks:
+
+[Clip #1] ⏱  00:01 - 00:07 (7s)
+Intensity: 3 | Confidence: 0.6
+Transcript: "All right, so here we are, in front of the
+elephants the cool thing about these guys is that they
+have really..."
+Deep link: https://www.youtube.com/watch?v=jNQXAC9IVRw&t=1s

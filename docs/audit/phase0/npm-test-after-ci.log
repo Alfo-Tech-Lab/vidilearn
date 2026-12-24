@@ -1,0 +1,60 @@
+npm notice run vidilearn@3.0.1 test
+npm notice run node --test "tests/**/*.test.js"
+<repo>/node_modules/bindings/bindings.js:126
+  err = new Error(
+        ^
+
+Error: Could not locate the bindings file. Tried:
+ → <repo>/node_modules/better-sqlite3/build/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/build/Debug/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/build/Release/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/out/Debug/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/Debug/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/out/Release/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/Release/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/build/default/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/compiled/26.15.0/linux/x64/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/addon-build/release/install-root/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/addon-build/debug/install-root/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/addon-build/default/install-root/better_sqlite3.node
+ → <repo>/node_modules/better-sqlite3/lib/binding/node-v147-linux-x64/better_sqlite3.node
+    at bindings (<repo>/node_modules/bindings/bindings.js:126:9)
+    at new Database (<repo>/node_modules/better-sqlite3/lib/database.js:48:64)
+    at new DBService (file://<repo>/src/services/db.js:56:15)
+    at file://<repo>/src/services/db.js:606:26
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)
+    at node:internal/modules/esm/loader:698:42 {
+  tries: [
+    '<repo>/node_modules/better-sqlite3/build/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/build/Debug/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/build/Release/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/out/Debug/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/Debug/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/out/Release/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/Release/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/build/default/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/compiled/26.15.0/linux/x64/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/addon-build/release/install-root/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/addon-build/debug/install-root/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/addon-build/default/install-root/better_sqlite3.node',
+    '<repo>/node_modules/better-sqlite3/lib/binding/node-v147-linux-x64/better_sqlite3.node'
+  ]
+}
+
+Node.js v26.15.0
+✖ tests/regression.test.js (777.191367ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.863103
+
+✖ failing tests:
+
+test at tests/regression.test.js:1:1
+✖ tests/regression.test.js (777.191367ms)
+  'test failed'

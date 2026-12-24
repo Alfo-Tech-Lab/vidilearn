@@ -1,22 +1,23 @@
 import fs from 'fs';
 import path from 'path';
 import TurndownService from 'turndown';
+import { resolveOutputFile, writeOutputFile } from './output.js';
 
 /**
  * Storage Service
  * Handles file saving and organization
  */
 export const storageService = {
-  async save(data, format = 'json', baseRoot = './output') {
+  /**
+   * Saves an extraction. `output` is an exact file path; without it the file goes to
+   * ./output/<date>/<title>/<title>_<timestamp>.<format>. Returns the absolute path. An existing
+   * file is never replaced unless `force`.
+   */
+  async save(data, format = 'json', baseRoot = './output', { output, force = false } = {}) {
     const date = new Date().toISOString().split('T')[0];
     const shortTitle = this.sanitize(data.title || 'untitled');
-    
-    const targetPath = path.join(baseRoot, date, shortTitle);
-    if (!fs.existsSync(targetPath)) fs.mkdirSync(targetPath, { recursive: true });
-    
-    const timestamp = Date.now();
-    const fileName = `${shortTitle}_${timestamp}.${format}`;
-    const filePath = path.join(targetPath, fileName);
+    const defaultPath = path.join(baseRoot, date, shortTitle, `${shortTitle}_${Date.now()}.${format}`);
+    const filePath = resolveOutputFile(output, defaultPath, { force });
     
     let content;
     switch (format.toLowerCase()) {
@@ -34,8 +35,7 @@ export const storageService = {
         content = JSON.stringify(data);
     }
     
-    fs.writeFileSync(filePath, content);
-    return filePath;
+    return writeOutputFile(filePath, content, { force });
   },
 
   sanitize(text) {

@@ -1,0 +1,16 @@
+- Checking channel uploads...
+Checking YouTube channel uploads: https://www.youtube.com/@YouTube
+Found 3 new videos to ingest out of the last 3 uploads.
+Ingesting new upload: "YouTube - Videos"...
+Failed to ingest video "YouTube - Videos": YouTube Extraction Failed: metadata unavailable (yt-dlp: Command failed with exit code 1: /usr/bin/yt-dlp https://www.youtube.com/watch?v=UCBR8-60-B28hp2BmDPdntcQ --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+ERROR: [youtube] UCBR8-60-B2: This video is unavailable
+null; oEmbed: Request failed with status code 400)
+Ingesting new upload: "YouTube - Live"...
+Failed to ingest video "YouTube - Live": YouTube Extraction Failed: metadata unavailable (yt-dlp: Command failed with exit code 1: /usr/bin/yt-dlp https://www.youtube.com/watch?v=UCBR8-60-B28hp2BmDPdntcQ --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+ERROR: [youtube] UCBR8-60-B2: This video is unavailable
+null; oEmbed: Request failed with status code 400)
+Ingesting new upload: "YouTube - Shorts"...
+Failed to ingest video "YouTube - Shorts": YouTube Extraction Failed: metadata unavailable (yt-dlp: Command failed with exit code 1: /usr/bin/yt-dlp https://www.youtube.com/watch?v=UCBR8-60-B28hp2BmDPdntcQ --user-agent vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn) --dump-single-json --no-warnings
+ERROR: [youtube] UCBR8-60-B2: This video is unavailable
+null; oEmbed: Request failed with status code 400)
+✔ No new uploads to ingest.

@@ -1,0 +1,23 @@
+✖ search returns results when a chunk has invalid metadata JSON (59.376019ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.834407
+
+✖ failing tests:
+
+test at tests/search-robustness.test.js:11:1
+✖ search returns results when a chunk has invalid metadata JSON (59.376019ms)
+  SyntaxError [Error]: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+      at JSON.parse (<anonymous>)
+      at file://<repo>/src/services/db.js:518:65
+      at Set.forEach (<anonymous>)
+      at file://<repo>/src/services/db.js:499:14
+      at DBService.search (file://<repo>/src/services/db.js:548:7)
+      at TestContext.<anonymous> (file://<repo>/tests/search-robustness.test.js:24:35)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)

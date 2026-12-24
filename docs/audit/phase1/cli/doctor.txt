@@ -1,0 +1,20 @@
+- Running Vidilearn Doctor diagnostics...
+
+=== DEPENDENCIES ===
+[better-sqlite3 native module] : OK loaded
+[onnxruntime-node (embeddings)] : OK loaded
+[yt-dlp (YouTube subtitles, playlists, search)] : OK /usr/bin/yt-dlp
+- Checking database...
+✔ Diagnostics complete.
+
+=== VIDILEARN INFRASTRUCTURE HEALTH REPORT ===
+[Database Connection] : HEALTHY
+[Total Documents]     : 5
+[Total Vector Chunks] : 5
+[Corrupted Chunks]    : 0 (PASSED)
+[Missing Embeddings]  : 0 (PASSED)
+[Duplicate Documents] : 0 (PASSED)
+[Search Latency Test] : 463.62ms (Target: <100ms) - FAILED
+[Active Node Heap]    : 30.61 MB
+================================================
+

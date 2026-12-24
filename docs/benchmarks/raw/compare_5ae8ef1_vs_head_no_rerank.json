@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "file": "scifact_5ae8ef1_no_rerank.json",
+    "label": "no_rerank",
+    "commit": null,
+    "valid": true
+  },
+  "candidate": {
+    "file": "scifact_head_no_rerank.json",
+    "label": "no_rerank",
+    "commit": "139d74fa82bc7e137a6db9ca9f3515858b9f13e5",
+    "valid": true
+  },
+  "metrics": {
+    "ndcg10": {
+      "baseline": 0.688,
+      "candidate": 0.688,
+      "n": 300,
+      "mean_diff": 0,
+      "ci95_t": [
+        0,
+        0
+      ],
+      "ci95_bootstrap": [
+        0,
+        0
+      ],
+      "p_randomization": 1,
+      "queries_better": 0,
+      "queries_worse": 0,
+      "queries_equal": 300
+    },
+    "recall10": {
+      "baseline": 0.836,
+      "candidate": 0.836,
+      "n": 300,
+      "mean_diff": 0,
+      "ci95_t": [
+        0,
+        0
+      ],
+      "ci95_bootstrap": [
+        0,
+        0
+      ],
+      "p_randomization": 1,
+      "queries_better": 0,
+      "queries_worse": 0,
+      "queries_equal": 300
+    },
+    "recall100": {
+      "baseline": 0.9353,
+      "candidate": 0.9353,
+      "n": 300,
+      "mean_diff": 0,
+      "ci95_t": [
+        0,
+        0
+      ],
+      "ci95_bootstrap": [
+        0,
+        0
+      ],
+      "p_randomization": 1,
+      "queries_better": 0,
+      "queries_worse": 0,
+      "queries_equal": 300
+    },
+    "mrr10": {
+      "baseline": 0.6505,
+      "candidate": 0.6505,
+      "n": 300,
+      "mean_diff": 0,
+      "ci95_t": [
+        0,
+        0
+      ],
+      "ci95_bootstrap": [
+        0,
+        0
+      ],
+      "p_randomization": 1,
+      "queries_better": 0,
+      "queries_worse": 0,
+      "queries_equal": 300
+    }
+  }
+}

@@ -1,0 +1,7 @@
+- Ingesting target: <workdir>/fx
+✔ Ingestion Complete: Processed 3 document(s).
+
+Ingested Documents Summary:
+- rerank (md: 1 chunks)
+- rrf (md: 1 chunks)
+- sqlite (md: 1 chunks)

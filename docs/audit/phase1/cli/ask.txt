@@ -1,0 +1,19 @@
+- Searching local memory...
+✔ Retrieved 5 relevant context chunk(s).
+
+Relevant Context:
+
+[1] Source: rrf (md)
+# Reciprocal Rank Fusion Reciprocal rank fusion combines ranked lists from BM25 keyword search and dense vector search. Each document gets 1/(k + rank) from every list, with k = 60.
+
+[2] Source: sqlite (md)
+# SQLite FTS5 FTS5 is a SQLite virtual table module for full-text search. It ranks matches with the BM25 function.
+
+[3] Source: rerank (md)
+# Cross-encoder reranking A cross-encoder reads the query and passage together and outputs a relevance logit. It is slower than a bi-encoder but more accurate for the top candidates.
+
+[4] Source: Example Domain (article)
+This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.
+
+[5] Source: Me at the zoo (youtube)
+All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!

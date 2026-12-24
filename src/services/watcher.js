@@ -1,4 +1,4 @@
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
@@ -10,7 +10,7 @@ export const watcherService = {
     
     let playlistData;
     try {
-      playlistData = await ytDlp(channelUrl, {
+      playlistData = await (await deps.getYtDlp())(channelUrl, {
         dumpSingleJson: true,
         flatPlaylist: true,
         noCheckCertificates: true,

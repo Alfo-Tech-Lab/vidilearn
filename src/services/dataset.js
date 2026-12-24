@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { embeddingService } from './embedding.js';
 
@@ -10,7 +10,7 @@ export const datasetService = {
     
     let playlistData;
     try {
-      playlistData = await ytDlp(channelUrl, {
+      playlistData = await (await deps.getYtDlp())(channelUrl, {
         dumpSingleJson: true,
         flatPlaylist: true,
         noCheckCertificates: true,

@@ -188,18 +188,28 @@ Paired significance against 2.0.3 (10,000 bootstrap resamples, plus a paired t-t
 
 Requires **Node.js 22.22+, 24.15+ or 26+**.
 
-```bash
-npm install -g vidilearn
-# or run without installing
-npx vidilearn --help
-```
-
-npm 11 and newer can block dependency install scripts. If vidilearn reports a missing native binding, approve and rebuild them:
+vidilearn needs one dependency install script: **better-sqlite3** builds or downloads its native SQLite module. npm 12 blocks dependency install scripts unless you approve them, and a package cannot approve them for you, so pass the approval when you install:
 
 ```bash
-npm install-scripts approve better-sqlite3 onnxruntime-node protobufjs
-npm rebuild better-sqlite3 onnxruntime-node protobufjs
+# Global CLI
+npm install -g --allow-scripts=better-sqlite3 vidilearn
+
+# Inside a project
+npm install vidilearn
+npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3
+
+# One-off run with npx (also the form to use in MCP client configs)
+npx -y --allow-scripts=better-sqlite3 vidilearn --help
 ```
+
+The other blocked scripts are not needed:
+- `onnxruntime-node` only downloads optional CUDA libraries on Linux x64; the CPU runtime ships in the package.
+- `protobufjs` only prints a version warning.
+- `yt-dlp-exec` downloads an unpinned yt-dlp binary; see below.
+
+If the native module is missing, vidilearn prints this fix instead of a stack trace, and `vidilearn doctor` lists every missing dependency.
+
+**yt-dlp (optional).** YouTube subtitles, playlists, channels and search use [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation). Install it with `pipx install yt-dlp` or your package manager, or set `VIDILEARN_YTDLP_PATH`. vidilearn finds it on `PATH`. Plain `ingest` of a YouTube URL works without it: it uses captions and oEmbed metadata.
 
 The two models (about 175 MB) download on first use into `~/.cache/vidilearn/models`; after that vidilearn works offline.
 
@@ -222,6 +232,7 @@ The two models (about 175 MB) download on first use into `~/.cache/vidilearn/mod
 | `VIDILEARN_TELEMETRY` | unset | `0` stops recording embedding timings in the local database |
 | `VIDILEARN_ALLOW_PRIVATE_URLS` | unset | `1` allows fetching loopback, private and link-local addresses (refused by default, see Security) |
 | `VIDILEARN_MAX_FETCH_BYTES` | `10485760` | Largest web page or feed vidilearn will download (bytes) |
+| `VIDILEARN_YTDLP_PATH` | found on `PATH` | yt-dlp executable for YouTube subtitles, playlists, channels and search |
 | `VIDILEARN_BROWSER_PATH` | unset | Chromium executable for the optional Playwright fallback |
 | `VIDILEARN_DEBUG` | unset | `1` writes debug events to stderr |
 
@@ -258,7 +269,7 @@ vidilearn ships a Model Context Protocol server over stdio, so coding agents can
   "mcpServers": {
     "vidilearn": {
       "command": "npx",
-      "args": ["-y", "vidilearn", "mcp-server"]
+      "args": ["-y", "--allow-scripts=better-sqlite3", "vidilearn", "mcp-server"]
     }
   }
 }

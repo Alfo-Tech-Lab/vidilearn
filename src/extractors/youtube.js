@@ -5,7 +5,9 @@ import axios from 'axios';
 // blocked by npm's install-script policy). Load it lazily and fall back to YouTube oEmbed.
 let ytDlpPromise = null;
 async function getYtDlp() {
-  if (!ytDlpPromise) ytDlpPromise = import('yt-dlp-exec').then((m) => m.default || m);
+  if (!ytDlpPromise) {
+    ytDlpPromise = import('../services/deps.js').then(({ deps }) => deps.getYtDlp()).catch((err) => { ytDlpPromise = null; throw err; });
+  }
   return ytDlpPromise;
 }
 

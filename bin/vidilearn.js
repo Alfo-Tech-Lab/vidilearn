@@ -680,6 +680,23 @@ program
   .description('Check embeddings consistency, database health, corrupted chunks, and system diagnostics')
   .action(async () => {
     const spinner = ora('Running Vidilearn Doctor diagnostics...').start();
+    // Dependencies first: if a required one is missing, report it with the fix and stop before
+    // touching the database (which would only fail with the same cause).
+    const { deps } = await import('../src/services/deps.js');
+    const depResults = await deps.checkAll();
+    spinner.stop();
+    console.log(chalk.bold('\n=== DEPENDENCIES ==='));
+    for (const d of depResults) {
+      const mark = d.ok ? chalk.green('OK') : (d.required ? chalk.red('MISSING') : chalk.yellow('MISSING'));
+      console.log(`[${d.name}] : ${d.ok ? mark + ' ' + d.detail : d.detail.replace(/^MISSING/, mark)}`);
+      if (!d.ok && d.fix) console.log(chalk.dim(d.fix.split('\n').map(l => '    ' + l).join('\n')));
+    }
+    if (depResults.some(d => d.required && !d.ok)) {
+      console.log(chalk.red('\nA required dependency is missing; database checks skipped.\n'));
+      process.exitCode = 1;
+      return;
+    }
+    spinner.start('Checking database...');
     try {
       const health = dbService.getDbHealthStatus();
       
@@ -1049,4 +1066,12 @@ program
     await startMcpServer();
   });
 
-program.parse();
+// One place for errors no command handled itself: print the message (with its fix, for a missing
+// dependency) and exit 1, instead of a Node stack trace. --debug keeps the stack.
+function reportFatal(err) {
+  if (process.argv.includes('--debug')) console.error(err);
+  else console.error(chalk.red(`Error: ${err?.message || err}`));
+  process.exitCode = 1;
+}
+process.on('unhandledRejection', reportFatal);
+program.parseAsync().catch(reportFatal);

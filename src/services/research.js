@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import ytDlp from 'yt-dlp-exec';
+import { deps } from './deps.js';
 import { youtubeExtractor } from '../extractors/youtube.js';
 import { dbService } from './db.js';
 import { ingestionService } from './ingestion.js';
@@ -21,7 +21,7 @@ export const researchService = {
     const searchUrl = `ytsearch${limit}:${query}`;
     console.log(`Searching YouTube for top ${limit} videos...`);
     
-    const searchResults = await ytDlp(searchUrl, {
+    const searchResults = await (await deps.getYtDlp())(searchUrl, {
       dumpSingleJson: true,
       flatPlaylist: true,
       noCheckCertificates: true,

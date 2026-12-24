@@ -72,5 +72,11 @@
   },
   "optionalDependencies": {
     "playwright": "^1.40.1"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "onnxruntime-node": false,
+    "protobufjs": false,
+    "yt-dlp-exec": false
   }
 }

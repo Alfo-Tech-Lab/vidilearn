@@ -1,4 +1,5 @@
 import Database from 'better-sqlite3';
+import { isNativeBindingError, nativeBindingError } from './deps.js';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
@@ -53,7 +54,13 @@ export function buildFtsQuery(query) {
 
 class DBService {
   constructor() {
-    this.db = new Database(DB_PATH);
+    try {
+      this.db = new Database(DB_PATH);
+    } catch (err) {
+      // npm 12 blocks better-sqlite3's build script unless it is approved: say so, with the fix.
+      if (isNativeBindingError(err)) throw nativeBindingError(err);
+      throw err;
+    }
     
     // SQLite performance tuning
     this.db.pragma('journal_mode = WAL');
@@ -603,5 +610,21 @@ class DBService {
   }
 }
 
-export const dbService = new DBService();
+// Opened on first use rather than at import, so `vidilearn --help`, `doctor` and modules that never
+// touch the database still work when the native module is missing (and the error can be shown
+// once, cleanly, by the command that needs it).
+let dbInstance = null;
+function getDb() {
+  if (!dbInstance) dbInstance = new DBService();
+  return dbInstance;
+}
+export const dbService = new Proxy({}, {
+  get(_t, prop) {
+    const inst = getDb();
+    const value = inst[prop];
+    return typeof value === 'function' ? value.bind(inst) : value;
+  },
+  set(_t, prop, value) { getDb()[prop] = value; return true; },
+  has(_t, prop) { return prop in getDb(); },
+});
 export { searchCache, performanceMonitor };

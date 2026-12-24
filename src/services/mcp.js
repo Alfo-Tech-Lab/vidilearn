@@ -24,6 +24,106 @@ function routeConsoleToStderr() {
   console.warn = toErr;
 }
 
+// Tool schemas are strict, and handleToolCall validates every call against them before running
+// it, so a bad argument gets a specific INVALID_ARGUMENTS error instead of a crash.
+const docId = { type: "integer", minimum: 1, description: "Document ID in database" };
+export const TOOLS = [
+  {
+    name: "search_memory",
+    description: "Hybrid keyword and semantic vector search in local memory",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", minLength: 1, maxLength: 2000, description: "Search query" },
+        limit: { type: "integer", minimum: 1, maximum: 50, description: "Number of results, 1 to 50 (default 5)" },
+      },
+      required: ["query"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_transcript",
+    description: "Extract YouTube transcript text only",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", minLength: 1, maxLength: 2048, description: "YouTube video URL" },
+        lang: { type: "string", minLength: 2, maxLength: 16, description: "Language code (default: en)" },
+      },
+      required: ["url"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "summarize_document",
+    description: "Generate summary of a document in local memory",
+    inputSchema: { type: "object", properties: { docId }, required: ["docId"], additionalProperties: false },
+  },
+  {
+    name: "list_documents",
+    description: "List all ingested documents in local memory",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "retrieve_chunks",
+    description: "Retrieve all raw chunks belonging to a document ID",
+    inputSchema: { type: "object", properties: { docId }, required: ["docId"], additionalProperties: false },
+  },
+  {
+    name: "trace_chunk",
+    description: "Trace chunk details by chunk UUID or ID",
+    inputSchema: {
+      type: "object",
+      properties: { chunkId: { type: "string", minLength: 1, maxLength: 200, description: "Chunk UUID or database row ID" } },
+      required: ["chunkId"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "validate_retrieval",
+    description: "Run diagnostic checks on database dimensions and vector collapses",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "audit_vectors",
+    description: "Audit database hashes for duplicate vectors and anomalies",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+];
+
+/** Checks args against a tool's inputSchema (the subset these schemas use). Returns an error message or null. */
+export function validateArgs(schema, args) {
+  if (args === null || typeof args !== "object" || Array.isArray(args)) return "arguments must be an object";
+  for (const key of schema.required || []) {
+    if (args[key] === undefined) return `${key} is required`;
+  }
+  for (const [key, value] of Object.entries(args)) {
+    const rule = schema.properties[key];
+    if (!rule) {
+      if (schema.additionalProperties === false) return `${key} is not a known argument (expected: ${Object.keys(schema.properties).join(", ") || "none"})`;
+      continue;
+    }
+    if (value === undefined) continue;
+    if (rule.type === "string") {
+      if (typeof value !== "string") return `${key} must be a string`;
+      if (rule.minLength !== undefined && value.length < rule.minLength) return `${key} must be at least ${rule.minLength} characters`;
+      if (rule.maxLength !== undefined && value.length > rule.maxLength) return `${key} must be at most ${rule.maxLength} characters`;
+    } else if (rule.type === "integer") {
+      const range = rule.maximum !== undefined ? `from ${rule.minimum} to ${rule.maximum}` : `of at least ${rule.minimum}`;
+      if (typeof value !== "number" || !Number.isInteger(value)) return `${key} must be an integer ${range}`;
+      if ((rule.minimum !== undefined && value < rule.minimum) || (rule.maximum !== undefined && value > rule.maximum)) return `${key} must be an integer ${range}`;
+    }
+  }
+  return null;
+}
+
+function invalidArguments(message) {
+  return {
+    content: [{ type: "text", text: JSON.stringify({ error: { code: "INVALID_ARGUMENTS", message } }, null, 2) }],
+    isError: true,
+  };
+}
+
 export async function startMcpServer() {
   routeConsoleToStderr();
   const server = new Server(
@@ -38,93 +138,7 @@ export async function startMcpServer() {
     }
   );
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => {
-    return {
-      tools: [
-        {
-          name: "search_memory",
-          description: "Hybrid keyword and semantic vector search in local memory",
-          inputSchema: {
-            type: "object",
-            properties: {
-              query: { type: "string", description: "Search query" },
-              limit: { type: "number", description: "Limit number of results (default 5)" },
-            },
-            required: ["query"],
-          },
-        },
-        {
-          name: "get_transcript",
-          description: "Extract YouTube transcript text only",
-          inputSchema: {
-            type: "object",
-            properties: {
-              url: { type: "string", description: "YouTube video URL" },
-              lang: { type: "string", description: "Language code (default: en)" },
-            },
-            required: ["url"],
-          },
-        },
-        {
-          name: "summarize_document",
-          description: "Generate summary of a document in local memory",
-          inputSchema: {
-            type: "object",
-            properties: {
-              docId: { type: "number", description: "Document ID in database" },
-            },
-            required: ["docId"],
-          },
-        },
-        {
-          name: "list_documents",
-          description: "List all ingested documents in local memory",
-          inputSchema: {
-            type: "object",
-            properties: {},
-          },
-        },
-        {
-          name: "retrieve_chunks",
-          description: "Retrieve all raw chunks belonging to a document ID",
-          inputSchema: {
-            type: "object",
-            properties: {
-              docId: { type: "number", description: "Document ID in database" },
-            },
-            required: ["docId"],
-          },
-        },
-        {
-          name: "trace_chunk",
-          description: "Trace chunk details by chunk UUID or ID",
-          inputSchema: {
-            type: "object",
-            properties: {
-              chunkId: { type: "string", description: "Chunk UUID or database row ID" }
-            },
-            required: ["chunkId"]
-          }
-        },
-        {
-          name: "validate_retrieval",
-          description: "Run diagnostic checks on database dimensions and vector collapses",
-          inputSchema: {
-            type: "object",
-            properties: {}
-          }
-        },
-        {
-          name: "audit_vectors",
-          description: "Audit database hashes for duplicate vectors and anomalies",
-          inputSchema: {
-            type: "object",
-            properties: {}
-          }
-        }
-      ],
-    };
-  });
+  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request) =>
     handleToolCall(request.params.name, request.params.arguments ?? {}));
@@ -136,6 +150,11 @@ export async function startMcpServer() {
 
 /** Runs one MCP tool call and returns the MCP result object. Exported for tests. */
 export async function handleToolCall(name, args = {}) {
+  const tool = TOOLS.find((t) => t.name === name);
+  if (tool) {
+    const problem = validateArgs(tool.inputSchema, args);
+    if (problem) return invalidArguments(problem);
+  }
 
   try {
     if (name === "search_memory") {

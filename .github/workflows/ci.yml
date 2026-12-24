@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, 'upgrade/**' ]  # upgrade/* PRs are stacked on each other
 
 jobs:
   test:

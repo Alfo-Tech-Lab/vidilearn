@@ -52,6 +52,14 @@ export function buildFtsQuery(query) {
   return terms.join(' OR ');
 }
 
+// Chunk metadata is stored as JSON text. A row with invalid JSON (see `audit`) must not make
+// every search throw, so it is returned as an empty object.
+function parseChunkMetadata(raw) {
+  if (raw && typeof raw === 'object') return raw;
+  if (!raw) return {};
+  try { return JSON.parse(raw); } catch { return {}; }
+}
+
 class DBService {
   constructor() {
     try {
@@ -515,7 +523,7 @@ class DBService {
           document_id: rawData.document_id,
           text: rawData.text,
           chunk_index: rawData.chunk_index,
-          metadata: typeof rawData.metadata === 'string' ? JSON.parse(rawData.metadata || '{}') : rawData.metadata || {},
+          metadata: parseChunkMetadata(rawData.metadata),
           title: rawData.title,
           url: rawData.url,
           source_type: rawData.source_type,

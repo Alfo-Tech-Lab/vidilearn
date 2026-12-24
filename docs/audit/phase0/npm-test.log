@@ -1,0 +1,60 @@
+npm notice run vidilearn@3.0.1 test
+npm notice run node --test "tests/**/*.test.js"
+▶ FTS query building
+  ✔ terms are OR-joined so natural-language questions still match (3.084585ms)
+  ✔ FTS5 operators and syntax in user input are quoted, not executed (0.801042ms)
+  ✔ non-ASCII text is kept (CJK, accents) (1.949129ms)
+  ✔ stopwords are dropped unless the query is only stopwords (0.167114ms)
+  ✔ empty and punctuation-only input give an empty query (0.168919ms)
+✔ FTS query building (8.016735ms)
+▶ Packaging
+  ✔ CommonJS require() works (no top-level await in the module graph) (126.877986ms)
+  ✔ MCP server reports the package version (0.862529ms)
+  ✔ detection still recognises YouTube and article URLs (0.368583ms)
+✔ Packaging (128.634551ms)
+▶ Templates
+  ✔ unknown template type throws without creating a directory (0.831344ms)
+✔ Templates (1.162732ms)
+▶ Path sanitization
+  ✔ a sibling directory sharing the allowed root as a string prefix is refused (1.753862ms)
+  ✔ a symlink inside home pointing outside it is refused (0.751565ms)
+  ✔ paths outside the roots are refused the same way whether or not they exist (0.431277ms)
+  ✔ a cloned repo in the temp folder can be ingested via an explicit extra root (0.766379ms)
+  ✔ hidden folders and credential files are refused (1.590956ms)
+✔ Path sanitization (5.746077ms)
+▶ Article extraction
+  ✔ returns articleContent (the field ingestion reads) and metadata (1126.100357ms)
+  ✔ DNS failures are reported as such, not as a Playwright error (463.908022ms)
+  ✔ HTTP 404 is reported with its status (5.101727ms)
+  ✔ web page ingestion stores chunks (was 0 before) (228.374625ms)
+✔ Article extraction (1829.232994ms)
+Failed to ingest file <repo>-test-docs-13829/empty.txt: No extractable text in <repo>-test-docs-13829/empty.txt
+▶ Ingestion and hybrid search
+  ✔ directory ingest reports per-file errors and stores the rest (353.640628ms)
+  ✔ re-ingesting the same file does not create duplicate documents (1.392365ms)
+  ✔ identical content from another path is reported as duplicate, no orphan row (1.205831ms)
+  ✔ BM25 matches multi-word questions (was implicit AND => 0 hits) (943.552473ms)
+  ✔ hybrid search returns up to `limit` results (no score cutoff) (506.549044ms)
+  ✔ top hit is the right document (278.462899ms)
+  ✔ search cache is invalidated when new content is ingested (22.367201ms)
+  ✔ reranker produces discriminative scores and reorders (was always 1.0) (26.857572ms)
+  ✔ re-ingesting an unchanged file is a no-op (no re-embedding, same chunk ids) (2.077372ms)
+  ✔ changed file replaces old chunks under the same document id (10.578708ms)
+  ✔ a failure while embedding leaves the previously stored version intact (1.341187ms)
+  ✔ a passage shared by two documents is stored for both (28.809095ms)
+  ✔ reranker sheds concurrent requests instead of queueing them all (13.914311ms)
+  ✔ vector-only search (empty query) does not call the reranker (7.327267ms)
+  ✔ embedBatch returns one normalized 384-d vector per input (8.813885ms)
+✔ Ingestion and hybrid search (2209.992324ms)
+ℹ tests 33
+ℹ suites 6
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6512.912794
+
+real	0m7.489s
+user	0m5.978s
+sys	0m0.641s

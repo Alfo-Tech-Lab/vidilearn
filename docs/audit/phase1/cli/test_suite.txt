@@ -1,0 +1,15 @@
+- Executing mass test-suite...
+Loading test suite cases from: <workdir>/cases...
+Running test [undefined] Category: undefined - URL: undefined
+Test [undefined] failed: Cannot read properties of undefined (reading 'hasTranscript')
+
+==================================================
+            GOLDEN BENCHMARK RESULTS
+==================================================
+Total Cases:  1
+Passed:       0 (0.0%)
+Failed:       1
+Avg Latency:  0ms
+Total Time:   0.00s
+==================================================
+

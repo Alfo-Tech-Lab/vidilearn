@@ -1,0 +1,409 @@
+▶ invalid arguments return INVALID_ARGUMENTS
+  ✖ search_memory {"query":123,"limit":"x"} (786.593564ms)
+  ✖ search_memory {} (8.331805ms)
+  ✖ search_memory {"query":""} (0.632372ms)
+  ✖ search_memory {"query":"a","limit":0} (22.917713ms)
+  ✖ search_memory {"query":"a","limit":51} (9.396185ms)
+  ✖ search_memory {"query":"a","limit":100000} (9.525934ms)
+  ✖ search_memory {"query":"a","limit":2.5} (9.17098ms)
+  ✖ search_memory {"query":"a","limit":"5"} (8.331296ms)
+  ✖ search_memory {"query":"a","extra":true} (8.052466ms)
+  ✖ get_transcript {"url":42} (1.479425ms)
+  ✖ get_transcript {"url":"https://youtu.be/x","lang":7} (0.929479ms)
+  ✖ summarize_document {"docId":"abc"} (0.454837ms)
+  ✖ summarize_document {"docId":-1} (0.336332ms)
+  ✖ retrieve_chunks {} (0.373422ms)
+  ✖ retrieve_chunks {"docId":1.5} (0.317985ms)
+  ✖ trace_chunk {"chunkId":{"a":1}} (0.4567ms)
+  ✖ trace_chunk {} (0.448051ms)
+  ✖ arguments that are not an object (0.720688ms)
+✖ invalid arguments return INVALID_ARGUMENTS (872.251175ms)
+▶ valid arguments pass validation
+  ✔ search_memory limit 1 and 50 (23.523009ms)
+  ✔ retrieve_chunks with an integer docId (0.626241ms)
+✔ valid arguments pass validation (24.675771ms)
+✖ tool list advertises the limits (0.475013ms)
+✖ over stdio: a bad call returns a clean error and the server keeps serving (1140.349241ms)
+ℹ tests 22
+ℹ suites 2
+ℹ pass 2
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2140.041145
+
+✖ failing tests:
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":123,"limit":"x"} (786.593564ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"FATAL_ERROR","message":"text.replace is not a function"}}
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {} (8.331805ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"FATAL_ERROR","message":"Cannot read properties of undefined (reading 'embedding')"}}
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":""} (0.632372ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"FATAL_ERROR","message":"Cannot read properties of undefined (reading 'embedding')"}}
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","limit":0} (22.917713ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","limit":51} (9.396185ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","limit":100000} (9.525934ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","limit":2.5} (9.17098ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","limit":"5"} (8.331296ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ search_memory {"query":"a","extra":true} (8.052466ms)
+  AssertionError [ERR_ASSERTION]: {"results":[]}
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ get_transcript {"url":42} (1.479425ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"TRANSCRIPT_NOT_FOUND","message":"No subtitles available for this video."}}
+  + actual - expected
+  
+  + 'TRANSCRIPT_NOT_FOUND'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'TRANSCRIPT_NOT_FOUND',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ get_transcript {"url":"https://youtu.be/x","lang":7} (0.929479ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"TRANSCRIPT_NOT_FOUND","message":"No subtitles available for this video."}}
+  + actual - expected
+  
+  + 'TRANSCRIPT_NOT_FOUND'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'TRANSCRIPT_NOT_FOUND',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ summarize_document {"docId":"abc"} (0.454837ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"DOCUMENT_NOT_FOUND","message":"No document chunks found for ID: abc"}}
+  + actual - expected
+  
+  + 'DOCUMENT_NOT_FOUND'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'DOCUMENT_NOT_FOUND',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ summarize_document {"docId":-1} (0.336332ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"DOCUMENT_NOT_FOUND","message":"No document chunks found for ID: -1"}}
+  + actual - expected
+  
+  + 'DOCUMENT_NOT_FOUND'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'DOCUMENT_NOT_FOUND',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ retrieve_chunks {} (0.373422ms)
+  AssertionError [ERR_ASSERTION]: []
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ retrieve_chunks {"docId":1.5} (0.317985ms)
+  AssertionError [ERR_ASSERTION]: []
+  
+  false !== true
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:19:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ trace_chunk {"chunkId":{"a":1}} (0.4567ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"FATAL_ERROR","message":"You cannot specify named parameters in two different objects"}}
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:45:5
+✖ trace_chunk {} (0.448051ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"CHUNK_NOT_FOUND","message":"No chunk found matching ID or UUID: undefined"}}
+  + actual - expected
+  
+  + 'CHUNK_NOT_FOUND'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:45:57)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'CHUNK_NOT_FOUND',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:47:3
+✖ arguments that are not an object (0.720688ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"FATAL_ERROR","message":"Cannot read properties of undefined (reading 'embedding')"}}
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at assertInvalid (file://<repo>/tests/mcp-validation.test.js:20:10)
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:47:56)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mcp-validation.test.js:64:1
+✖ tool list advertises the limits (0.475013ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'find')
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:66:24)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests/mcp-validation.test.js:71:1
+✖ over stdio: a bad call returns a clean error and the server keeps serving (1140.349241ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'FATAL_ERROR'
+  - 'INVALID_ARGUMENTS'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/mcp-validation.test.js:83:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'FATAL_ERROR',
+    expected: 'INVALID_ARGUMENTS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

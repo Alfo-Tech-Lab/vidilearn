@@ -50,6 +50,20 @@ program
   .option('--json', 'Output all results as raw JSON, silencing user-facing spinners')
   .option('--ci', 'Non-interactive automated execution mode');
 
+// Deprecated in 3.1.0, removed in 4.0. They keep working; each run prints one warning on stderr.
+// See docs/audit/phase1/BROKEN-COMMANDS.md for why.
+const DEPRECATED = {
+  watch: 'for a channel URL it lists the channel tabs, not its videos, so it usually ingests nothing',
+  dataset: 'for a channel URL it lists the channel tabs, not its videos, so it usually exports 0 records',
+  live: 'it replays a finished video\'s captions; it does not follow live streams',
+  'test-suite': 'use npm test and the upcoming evaluation instead',
+  stress: 'it only chunks a fixed string; it does not exercise embedding or the database',
+};
+program.hook('preAction', (_root, cmd) => {
+  const why = DEPRECATED[cmd.name()];
+  if (why) process.stderr.write(`Warning: \`vidilearn ${cmd.name()}\` is deprecated and will be removed in 4.0: ${why}.\n`);
+});
+
 // Helper for running extractors with a spinner
 async function runTask(name, url, taskFn, options = {}) {
   const isSilent = program.opts().json || program.opts().ci;
@@ -337,7 +351,7 @@ program
 // 6. Watch command (Autonomous Channel Watcher)
 program
   .command('watch')
-  .description('Monitor a channel for new video uploads and auto-ingest them')
+  .description('[deprecated] Monitor a channel for new video uploads and auto-ingest them')
   .argument('<channelUrl>', 'YouTube channel URL')
   .option('-l, --limit <n>', 'Check depth limit of recent uploads', '5')
   .option('-p, --provider <type>', 'Embedding provider', 'transformers')
@@ -538,7 +552,7 @@ program
 // 11. Dataset command (Channel -> Dataset Export)
 program
   .command('dataset')
-  .description('Compile recent channel transcripts and topics into fine-tuning ready JSON dataset')
+  .description('[deprecated] Compile recent channel transcripts and topics into fine-tuning ready JSON dataset')
   .argument('<channelUrl>', 'YouTube channel URL')
   .option('-l, --limit <number>', 'Number of uploads to scrape', '5')
   .option('-o, --output <file>', 'JSON output file (default: ./dataset_<timestamp>_channel.json)')
@@ -597,7 +611,7 @@ program
 // 14. Live command (Real-time stream mode)
 program
   .command('live')
-  .description('Simulate real-time subtitle scraping and rolling intelligence summaries for a live video url')
+  .description('[deprecated] Simulate real-time subtitle scraping and rolling intelligence summaries for a live video url')
   .argument('<url>', 'YouTube stream/video URL')
   .action(async (url) => {
     await liveService.runLiveStream(url);
@@ -606,7 +620,7 @@ program
 // 15. Mass testing test-suite
 program
   .command('test-suite')
-  .description('Execute mass automated test validation suite over a directory of JSON cases')
+  .description('[deprecated] Execute mass automated test validation suite over a directory of JSON cases')
   .argument('<datasetDir>', 'Directory path containing test cases JSON')
   .action(async (datasetDir) => {
     const spinner = ora('Executing mass test-suite...').start();
@@ -622,7 +636,7 @@ program
 // 16. Stress test memory leak profile
 program
   .command('stress')
-  .description('Profile RAM memory leaks running constant chunk ingestion and tokenizer parsing loops')
+  .description('[deprecated] Profile RAM memory leaks running constant chunk ingestion and tokenizer parsing loops')
   .option('--hours <n>', 'Duration threshold to run the stress test', '1')
   .action(async (options) => {
     const spinner = ora('Initializing memory profile test...').start();

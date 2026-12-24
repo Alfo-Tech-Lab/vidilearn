@@ -1,0 +1,34 @@
+▶ invalid arguments return INVALID_ARGUMENTS
+  ✔ search_memory {"query":123,"limit":"x"} (347.96577ms)
+  ✔ search_memory {} (0.532579ms)
+  ✔ search_memory {"query":""} (0.373534ms)
+  ✔ search_memory {"query":"a","limit":0} (0.368376ms)
+  ✔ search_memory {"query":"a","limit":51} (0.328821ms)
+  ✔ search_memory {"query":"a","limit":100000} (0.259068ms)
+  ✔ search_memory {"query":"a","limit":2.5} (0.202524ms)
+  ✔ search_memory {"query":"a","limit":"5"} (0.297991ms)
+  ✔ search_memory {"query":"a","extra":true} (0.339597ms)
+  ✔ get_transcript {"url":42} (0.395483ms)
+  ✔ get_transcript {"url":"https://youtu.be/x","lang":7} (0.218976ms)
+  ✔ summarize_document {"docId":"abc"} (0.132807ms)
+  ✔ summarize_document {"docId":-1} (0.125739ms)
+  ✔ retrieve_chunks {} (0.111795ms)
+  ✔ retrieve_chunks {"docId":1.5} (0.106224ms)
+  ✔ trace_chunk {"chunkId":{"a":1}} (0.108864ms)
+  ✔ trace_chunk {} (0.12323ms)
+  ✔ arguments that are not an object (0.187639ms)
+✔ invalid arguments return INVALID_ARGUMENTS (355.322721ms)
+▶ valid arguments pass validation
+  ✔ search_memory limit 1 and 50 (470.286322ms)
+  ✔ retrieve_chunks with an integer docId (0.574136ms)
+✔ valid arguments pass validation (471.200195ms)
+✔ tool list advertises the limits (1.342735ms)
+✔ over stdio: a bad call returns a clean error and the server keeps serving (600.320923ms)
+ℹ tests 22
+ℹ suites 2
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1537.500692

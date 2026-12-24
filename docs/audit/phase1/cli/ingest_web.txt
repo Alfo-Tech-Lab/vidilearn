@@ -1,0 +1,5 @@
+- Ingesting target: https://example.com/
+✔ Ingestion Complete: Processed 1 document(s).
+
+Ingested Documents Summary:
+- Example Domain (article: 1 chunks)

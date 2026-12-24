@@ -1,0 +1,15 @@
+
+=== VECTOR CHUNKS PARAMETERS INSPECTOR ===
+Total Chunks: 5
+Average Chunk Size: 161.2 characters (approx 40 tokens)
+Overlap Threshold:  100 characters (sliding window overlap)
+-------------------------------------------
+
+1. [chunk_1] UUID: 8ae54dea-dcb6-432d-9702-6a60c6641d35 (Index: 0) - Length: 182 chars
+2. [chunk_2] UUID: f29d2d88-4af5-44d7-b630-a98e9ae902ba (Index: 0) - Length: 181 chars
+3. [chunk_3] UUID: b10ab363-f49f-479b-b70f-08868db1248c (Index: 0) - Length: 114 chars
+4. [chunk_4] UUID: 4288889b-d847-46cf-bc9e-165c451229f8 (Index: 0) - Length: 156 chars
+5. [chunk_5] UUID: 1c3de2a3-34de-4d8c-af17-201f67946dc5 (Index: 0) - Length: 173 chars
+
+===========================================
+

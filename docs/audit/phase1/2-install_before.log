@@ -1,0 +1,298 @@
+▶ missing better-sqlite3 native binding
+  ✖ --help still works (2681.572734ms)
+  ✖ `metrics` prints one clear error with the exact fix and exits 1 (733.833945ms)
+  ✖ `search` prints one clear error with the exact fix and exits 1 (741.12211ms)
+  ✖ `ingest` prints one clear error with the exact fix and exits 1 (736.010984ms)
+  ✖ doctor reports the missing module with the fix instead of crashing (718.209611ms)
+✖ missing better-sqlite3 native binding (5613.527291ms)
+▶ yt-dlp binary
+  ✖ a missing yt-dlp gives one clear error with the fix (722.416446ms)
+  ✖ VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such (0.945173ms)
+  ✖ yt-dlp on PATH is found (0.582593ms)
+  ✖ doctor reports yt-dlp status (543.176637ms)
+✖ yt-dlp binary (1268.756862ms)
+ℹ tests 9
+ℹ suites 2
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6990.879206
+
+✖ failing tests:
+
+test at tests/install.test.js:26:3
+✖ --help still works (2681.572734ms)
+  AssertionError [ERR_ASSERTION]: 
+  file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3
+      throw new Error('Could not locate the bindings file. Tried:\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');
+            ^
+  
+  Error: Could not locate the bindings file. Tried:
+   → /x/node_modules/better-sqlite3/build/better_sqlite3.node
+      at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)
+      at new DBService (file://<repo>/src/services/db.js:56:15)
+      at file://<repo>/src/services/db.js:606:26
+      at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+      at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)
+      at node:internal/modules/esm/loader:698:42
+  
+  Node.js v26.15.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:33:5
+✖ `metrics` prints one clear error with the exact fix and exits 1 (733.833945ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/. Input:
+  
+  '\n' +
+    'file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n' +
+    "    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n" +
+    '          ^\n' +
+    '\n' +
+    'Error: Could not locate the bindings file. Tried:\n' +
+    ' → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n' +
+    '    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n' +
+    '    at new DBService (file://<repo>/src/services/db.js:56:15)\n' +
+    '    at file://<repo>/src/services/db.js:606:26\n' +
+    '    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n' +
+    '    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n' +
+    '    at node:internal/modules/esm/loader:698:42\n' +
+    '\n' +
+    'Node.js v26.15.0\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:37:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nfile://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n          ^\n\nError: Could not locate the bindings file. Tried:\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n    at new DBService (file://<repo>/src/services/db.js:56:15)\n    at file://<repo>/src/services/db.js:606:26\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:698:42\n\nNode.js v26.15.0\n",
+    expected: /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:33:5
+✖ `search` prints one clear error with the exact fix and exits 1 (741.12211ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/. Input:
+  
+  '\n' +
+    'file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n' +
+    "    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n" +
+    '          ^\n' +
+    '\n' +
+    'Error: Could not locate the bindings file. Tried:\n' +
+    ' → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n' +
+    '    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n' +
+    '    at new DBService (file://<repo>/src/services/db.js:56:15)\n' +
+    '    at file://<repo>/src/services/db.js:606:26\n' +
+    '    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n' +
+    '    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n' +
+    '    at node:internal/modules/esm/loader:698:42\n' +
+    '\n' +
+    'Node.js v26.15.0\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:37:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nfile://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n          ^\n\nError: Could not locate the bindings file. Tried:\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n    at new DBService (file://<repo>/src/services/db.js:56:15)\n    at file://<repo>/src/services/db.js:606:26\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:698:42\n\nNode.js v26.15.0\n",
+    expected: /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:33:5
+✖ `ingest` prints one clear error with the exact fix and exits 1 (736.010984ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/. Input:
+  
+  '\n' +
+    'file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n' +
+    "    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n" +
+    '          ^\n' +
+    '\n' +
+    'Error: Could not locate the bindings file. Tried:\n' +
+    ' → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n' +
+    '    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n' +
+    '    at new DBService (file://<repo>/src/services/db.js:56:15)\n' +
+    '    at file://<repo>/src/services/db.js:606:26\n' +
+    '    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n' +
+    '    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n' +
+    '    at node:internal/modules/esm/loader:698:42\n' +
+    '\n' +
+    'Node.js v26.15.0\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:37:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nfile://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n          ^\n\nError: Could not locate the bindings file. Tried:\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n    at new DBService (file://<repo>/src/services/db.js:56:15)\n    at file://<repo>/src/services/db.js:606:26\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:698:42\n\nNode.js v26.15.0\n",
+    expected: /npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:43:3
+✖ doctor reports the missing module with the fix instead of crashing (718.209611ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /better-sqlite3.*MISSING/i. Input:
+  
+  '\n' +
+    'file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n' +
+    "    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n" +
+    '          ^\n' +
+    '\n' +
+    'Error: Could not locate the bindings file. Tried:\n' +
+    ' → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n' +
+    '    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n' +
+    '    at new DBService (file://<repo>/src/services/db.js:56:15)\n' +
+    '    at file://<repo>/src/services/db.js:606:26\n' +
+    '    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n' +
+    '    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n' +
+    '    at node:internal/modules/esm/loader:698:42\n' +
+    '\n' +
+    'Node.js v26.15.0\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:46:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "\nfile://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3\n    throw new Error('Could not locate the bindings file. Tried:\\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node');\n          ^\n\nError: Could not locate the bindings file. Tried:\n → /x/node_modules/better-sqlite3/build/better_sqlite3.node\n    at new Database (file://<repo>/tests/fixtures/missing-native/fake-better-sqlite3.mjs:3:11)\n    at new DBService (file://<repo>/src/services/db.js:56:15)\n    at file://<repo>/src/services/db.js:606:26\n    at #evaluateSync (node:internal/modules/esm/module_job:702:24)\n    at ModuleJobSync.run (node:internal/modules/esm/module_job:687:25)\n    at node:internal/modules/esm/loader:698:42\n\nNode.js v26.15.0\n",
+    expected: /better-sqlite3.*MISSING/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:55:3
+✖ a missing yt-dlp gives one clear error with the fix (722.416446ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /yt-dlp is not installed/. Input:
+  
+  '\n' +
+    '- Subtitles: https://www.youtube.com/watch?v=jNQXAC9IVRw\n' +
+    '✖ Subtitles Failed: Command failed with ENOENT: <repo>/node_modules/yt-dlp-exec/bin/yt-dlp https://www.youtube.com/watch?v=jNQXAC9IVRw --dump-single-json --no-check-certificates --no-warnings --add-header referer:youtube.com --add-header user-agent:googlebot\n' +
+    'spawn <repo>/node_modules/yt-dlp-exec/bin/yt-dlp ENOENT\n'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:58:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at node:internal/test_runner/test:1948:71
+      at node:internal/per_context/primordials:505:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:479:3)
+      at node:internal/per_context/primordials:505:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\n- Subtitles: https://www.youtube.com/watch?v=jNQXAC9IVRw\n✖ Subtitles Failed: Command failed with ENOENT: <repo>/node_modules/yt-dlp-exec/bin/yt-dlp https://www.youtube.com/watch?v=jNQXAC9IVRw --dump-single-json --no-check-certificates --no-warnings --add-header referer:youtube.com --add-header user-agent:googlebot\nspawn <repo>/node_modules/yt-dlp-exec/bin/yt-dlp ENOENT\n',
+    expected: /yt-dlp is not installed/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install.test.js:63:3
+✖ VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such (0.945173ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/deps.js' imported from <repo>/tests/install.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/deps.js'
+  }
+
+test at tests/install.test.js:68:3
+✖ yt-dlp on PATH is found (0.582593ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '<repo>/src/services/deps.js' imported from <repo>/tests/install.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://<repo>/src/services/deps.js'
+  }
+
+test at tests/install.test.js:78:3
+✖ doctor reports yt-dlp status (543.176637ms)
+  AssertionError [ERR_ASSERTION]: 
+  === VIDILEARN INFRASTRUCTURE HEALTH REPORT ===
+  [Database Connection] : HEALTHY
+  [Total Documents]     : 0
+  [Total Vector Chunks] : 0
+  [Corrupted Chunks]    : 0 (PASSED)
+  [Missing Embeddings]  : 0 (PASSED)
+  [Duplicate Documents] : 0 (PASSED)
+  [Search Latency Test] : 3.18ms (Target: <100ms) - PASSED
+  [Active Node Heap]    : 22.85 MB
+  ================================================
+  
+  
+  - Running Vidilearn Doctor diagnostics...
+  ✔ Diagnostics complete.
+  
+      at TestContext.<anonymous> (file://<repo>/tests/install.test.js:80:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '\n=== VIDILEARN INFRASTRUCTURE HEALTH REPORT ===\n[Database Connection] : HEALTHY\n[Total Documents]     : 0\n[Total Vector Chunks] : 0\n[Corrupted Chunks]    : 0 (PASSED)\n[Missing Embeddings]  : 0 (PASSED)\n[Duplicate Documents] : 0 (PASSED)\n[Search Latency Test] : 3.18ms (Target: <100ms) - PASSED\n[Active Node Heap]    : 22.85 MB\n================================================\n\n\n- Running Vidilearn Doctor diagnostics...\n✔ Diagnostics complete.\n',
+    expected: /yt-dlp.*(MISSING|not found)/i,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,34 @@
+Starting Dataset Export for channel: https://www.youtube.com/@x
+▶ single-file outputs
+  ✔ article: --output, full path, no silent overwrite, --force (2962.145621ms)
+  ✔ extract: --output, full path, no silent overwrite, --force (2966.072508ms)
+  ✔ article default output: printed as a full path (1207.235314ms)
+✔ single-file outputs (7189.666633ms)
+▶ commands that need ingested documents
+  ✔ fuse: --output, full path, no silent overwrite, --force (4164.154919ms)
+  ✔ graph json: --output, full path, no silent overwrite, --force (1588.467934ms)
+  ✔ graph obsidian: --output folder, refuses a non-empty folder without --force (1584.083321ms)
+✔ commands that need ingested documents (8457.290554ms)
+✔ study: --output folder, full path, refuses a non-empty folder without --force (1586.241461ms)
+✔ template: an absolute --dir is used as given and the full path is printed (511.90312ms)
+[1/1] Extracting data for: "Tides one"
+Starting Dataset Export for channel: https://www.youtube.com/@x
+[1/1] Extracting data for: "Tides one"
+Starting Dataset Export for channel: https://www.youtube.com/@x
+[1/1] Extracting data for: "Tides one"
+Starting Research Mode for query: "tides"...
+Searching YouTube for top 1 videos...
+▶ research and dataset (yt-dlp and the extractor stubbed)
+  ✔ dataset --output refuses to overwrite without force (186.002298ms)
+Found 1 videos. Processing transcripts and metadata...
+[1/1] Extracting: Tides one
+  ✔ research --output folder; refuses a non-empty folder without force (542.264556ms)
+✔ research and dataset (yt-dlp and the extractor stubbed) (862.481567ms)
+ℹ tests 10
+ℹ suites 3
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18807.974379

@@ -1,0 +1,27 @@
+rag-test is deprecated: it checks 3 fixed queries against videos you may not have ingested. It will be replaced by a proper evaluation; use `vidilearn evaluate` for retrieval metrics.
+Ground truth: <repo>/datasets/ground_truth/rag_ground_truth.json
+
+Evaluating 3 Ground Truth queries...
+
+Query: "What are the design patterns for AI agents?"
+- Top Retrieved: "Example Domain" (Score: 0.02)
+- Document Match : FAILED
+- Keyword Matches: 0/4 ()
+
+Query: "How do compound AI systems differ from monolithic models?"
+- Top Retrieved: "rerank" (Score: 0.02)
+- Document Match : FAILED
+- Keyword Matches: 0/4 ()
+
+Query: "What is a large language model?"
+- Top Retrieved: "sqlite" (Score: 0.02)
+- Document Match : FAILED
+- Keyword Matches: 0/4 ()
+
+==================================================
+            RAG-TEST (deprecated) RESULT
+==================================================
+Pass rate: 0.0% (0/3)
+Status   : FAILED
+==================================================
+

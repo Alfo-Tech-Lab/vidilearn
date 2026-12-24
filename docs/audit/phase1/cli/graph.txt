@@ -1,0 +1,18 @@
+- Generating knowledge graph...
+Analyzing 5 ingested sources to generate knowledge graph...
+✔ Graph generated.
+
+graph TD
+  doc_5["Me at the zoo"]
+  doc_4["Example Domain"]
+  doc_1["rerank"]
+  doc_2["rrf"]
+  ent_reciprocal(("Reciprocal"))
+  doc_3["sqlite"]
+  ent_sqlite(("SQLite"))
+  ent_fts5(("FTS5"))
+  doc_2 -->|"mentions"| ent_reciprocal
+  doc_3 -->|"mentions"| ent_sqlite
+  doc_3 -->|"mentions"| ent_fts5
+  ent_sqlite -->|"relates_to"| ent_fts5
+

@@ -1,0 +1,252 @@
+Starting Dataset Export for channel: https://www.youtube.com/@x
+▶ single-file outputs
+  ✖ article: --output, full path, no silent overwrite, --force (495.453135ms)
+  ✖ extract: --output, full path, no silent overwrite, --force (499.631461ms)
+  ✖ article default output: printed as a full path (1214.308236ms)
+✖ single-file outputs (2263.809869ms)
+▶ commands that need ingested documents
+  ✖ fuse: --output, full path, no silent overwrite, --force (2784.585937ms)
+  ✖ graph json: --output, full path, no silent overwrite, --force (1038.836449ms)
+  ✖ graph obsidian: --output folder, refuses a non-empty folder without --force (509.317259ms)
+✖ commands that need ingested documents (5450.270041ms)
+✖ study: --output folder, full path, refuses a non-empty folder without --force (531.695166ms)
+✖ template: an absolute --dir is used as given and the full path is printed (509.471391ms)
+[1/1] Extracting data for: "Tides one"
+Starting Dataset Export for channel: https://www.youtube.com/@x
+[1/1] Extracting data for: "Tides one"
+Starting Research Mode for query: "tides"...
+Searching YouTube for top 1 videos...
+▶ research and dataset (yt-dlp and the extractor stubbed)
+  ✖ dataset --output refuses to overwrite without force (136.109425ms)
+Found 1 videos. Processing transcripts and metadata...
+[1/1] Extracting: Tides one
+  ✖ research --output folder; refuses a non-empty folder without force (871.062756ms)
+✖ research and dataset (yt-dlp and the extractor stubbed) (1142.158831ms)
+ℹ tests 10
+ℹ suites 3
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10111.517084
+
+✖ failing tests:
+
+test at tests/output.test.js:25:3
+✖ article: --output, full path, no silent overwrite, --force (495.453135ms)
+  AssertionError [ERR_ASSERTION]: 
+  error: unknown option '--output'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:29:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:25:3
+✖ extract: --output, full path, no silent overwrite, --force (499.631461ms)
+  AssertionError [ERR_ASSERTION]: 
+  error: unknown option '--output'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:29:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:62:3
+✖ article default output: printed as a full path (1214.308236ms)
+  AssertionError [ERR_ASSERTION]: Saved to: output/2026-12-24/output-test/output-test_1798107096432.md
+  
+  - Article Extract: http://127.0.0.1:45055/a
+  ✔ Article Extract Complete: Output test
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:66:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:25:3
+✖ fuse: --output, full path, no silent overwrite, --force (2784.585937ms)
+  AssertionError [ERR_ASSERTION]: Fusing local memory knowledge for topic: "tidal energy"...
+  Retrieved 1 chunks across 1 unique sources.
+  Sources breakdown: { md: 1 }
+  Fused report saved to: /tmp/vidilearn-output-Hywme0/o-dCmZ7g/out.dat
+  
+  - Fusing resources for "tidal energy"...
+  ✔ Knowledge Fusion complete!
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:35:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:25:3
+✖ graph json: --output, full path, no silent overwrite, --force (1038.836449ms)
+  AssertionError [ERR_ASSERTION]: Analyzing 1 ingested sources to generate knowledge graph...
+  
+  - Generating knowledge graph...
+  ✔ Graph saved to /tmp/vidilearn-output-Hywme0/o-a24vhI/out.dat
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:35:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:81:3
+✖ graph obsidian: --output folder, refuses a non-empty folder without --force (509.317259ms)
+  AssertionError [ERR_ASSERTION]: Analyzing 1 ingested sources to generate knowledge graph...
+  
+  - Generating knowledge graph...
+  ✔ Obsidian vault folder created at: /tmp/vidilearn-output-Hywme0/vidilearn_obsidian_vault
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:85:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:94:1
+✖ study: --output folder, full path, refuses a non-empty folder without --force (531.695166ms)
+  AssertionError [ERR_ASSERTION]: 
+  error: unknown option '--output'
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:99:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Suite.postRun (node:internal/test_runner/test:1587:19)
+      at Suite.run (node:internal/test_runner/test:1966:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:108:1
+✖ template: an absolute --dir is used as given and the full path is printed (509.471391ms)
+  AssertionError [ERR_ASSERTION]: Created at: /tmp/tmp/vidilearn-output-Hywme0/tpl-dest/vidilearn_template_rag
+  
+  - Bootstrapping rag template...
+  ✔ Template bootstrapped successfully!
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:112:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:129:3
+✖ dataset --output refuses to overwrite without force (136.109425ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file://<repo>/tests/output.test.js:134:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /already exists/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/output.test.js:140:3
+✖ research --output folder; refuses a non-empty folder without force (871.062756ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '<repo>/research_1798107103232_tides'
+  - '/tmp/vidilearn-output-Hywme0/research-out'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/output.test.js:144:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<repo>/research_1798107103232_tides',
+    expected: '/tmp/vidilearn-output-Hywme0/research-out',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

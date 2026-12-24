@@ -1,4 +1,6 @@
 *.log
+# Audit evidence logs are part of the record (sanitised: <repo>, <workdir>, ~)
+!docs/audit/**/*.log
 .DS_Store
 .cache/
 .env

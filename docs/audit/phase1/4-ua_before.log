@@ -1,0 +1,129 @@
+▶ HTTP requests send the vidilearn user agent
+  ✖ article extraction (821.085249ms)
+  ✖ RSS feed fetch (68.514954ms)
+✖ HTTP requests send the vidilearn user agent (896.670811ms)
+▶ yt-dlp calls
+  ✖ metadata: honest user agent, certificates checked (69.511769ms)
+  ✖ playlist: honest user agent, certificates checked (50.312628ms)
+✖ yt-dlp calls (121.271296ms)
+✖ no source file disables certificate checks or claims to be Googlebot (3.356593ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1158.823398
+
+✖ failing tests:
+
+test at tests/useragent.test.js:34:3
+✖ article extraction (821.085249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+  - 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/useragent.test.js:38:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    expected: 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/useragent.test.js:41:3
+✖ RSS feed fetch (68.514954ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'axios/1.22.0'
+  - 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/useragent.test.js:45:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'axios/1.22.0',
+    expected: 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/useragent.test.js:60:3
+✖ metadata: honest user agent, certificates checked (69.511769ms)
+  AssertionError [ERR_ASSERTION]: ["https://www.youtube.com/watch?v=jNQXAC9IVRw","--dump-single-json","--no-check-certificates","--no-warnings","--add-header","referer:youtube.com","--add-header","user-agent:googlebot"]
+      at TestContext.<anonymous> (file://<repo>/tests/useragent.test.js:64:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/useragent.test.js:69:3
+✖ playlist: honest user agent, certificates checked (50.312628ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://www.youtube.com/playlist?list=PL123'
+  - 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/useragent.test.js:73:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://www.youtube.com/playlist?list=PL123',
+    expected: 'vidilearn/3.0.1 (+https://github.com/Alfo-Tech-Lab/vidilearn)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/useragent.test.js:78:1
+✖ no source file disables certificate checks or claims to be Googlebot (3.356593ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'src/extractors/article.js: Googlebot',
+  +   'src/extractors/youtube.js: TLS',
+  +   'src/extractors/youtube.js: Googlebot',
+  +   'src/services/dataset.js: TLS',
+  +   'src/services/research.js: TLS',
+  +   'src/services/watcher.js: TLS'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://<repo>/tests/useragent.test.js:92:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Suite.postRun (node:internal/test_runner/test:1587:19)
+      at Suite.run (node:internal/test_runner/test:1966:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'src/extractors/article.js: Googlebot', 'src/extractors/youtube.js: TLS', 'src/extractors/youtube.js: Googlebot', 'src/services/dataset.js: TLS', 'src/services/research.js: TLS', 'src/services/watcher.js: TLS' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

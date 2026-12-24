@@ -1,0 +1,113 @@
+npm notice run vidilearn@3.0.1 test
+npm notice run node --test "tests/**/*.test.js"
+▶ 1.2 live-test (simulated telemetry) is removed
+  ✔ the command no longer exists (1671.044123ms)
+  ✔ no random numbers are printed as measurements anywhere in testing.js (0.508709ms)
+✔ 1.2 live-test (simulated telemetry) is removed (1673.781888ms)
+▶ 1.3 metadata corruption is computed, not hard-coded
+  ✔ MCP audit_vectors counts invalid metadata and orphan chunks (582.192394ms)
+  ✔ CLI audit prints the computed count (1160.454797ms)
+✔ 1.3 metadata corruption is computed, not hard-coded (1843.239096ms)
+▶ 1.4 fusion without an LLM is extractive and labelled
+  ✔ no invented consensus; quoted passages with their sources (4730.563384ms)
+✔ 1.4 fusion without an LLM is extractive and labelled (4730.919246ms)
+▶ 1.5 rag-test is honest about what it measures
+  ✔ reports a pass rate (not "Precision"), says it is deprecated, exits 1 on failure (1814.963556ms)
+✔ 1.5 rag-test is honest about what it measures (1815.358389ms)
+▶ benchmark memory figure
+  ✔ reports process RSS and labels heap separately (2253.15528ms)
+✔ benchmark memory figure (2253.412624ms)
+▶ missing better-sqlite3 native binding
+  ✔ --help still works (865.179902ms)
+  ✔ `metrics` prints one clear error with the exact fix and exits 1 (859.219195ms)
+  ✔ `search` prints one clear error with the exact fix and exits 1 (1972.241531ms)
+  ✔ `ingest` prints one clear error with the exact fix and exits 1 (1149.510559ms)
+  ✔ doctor reports the missing module with the fix instead of crashing (1269.092ms)
+✔ missing better-sqlite3 native binding (6118.464305ms)
+▶ yt-dlp binary
+  ✔ a missing yt-dlp gives one clear error with the fix (858.577021ms)
+  ✔ VIDILEARN_YTDLP_PATH pointing at a missing file is reported as such (4.409564ms)
+  ✔ yt-dlp on PATH is found (0.906736ms)
+  ✔ doctor reports yt-dlp status (1018.30399ms)
+✔ yt-dlp binary (1883.09816ms)
+▶ FTS query building
+  ✔ terms are OR-joined so natural-language questions still match (3.480024ms)
+  ✔ FTS5 operators and syntax in user input are quoted, not executed (11.889128ms)
+  ✔ non-ASCII text is kept (CJK, accents) (3.389029ms)
+  ✔ stopwords are dropped unless the query is only stopwords (0.363233ms)
+  ✔ empty and punctuation-only input give an empty query (0.328587ms)
+✔ FTS query building (23.089829ms)
+▶ Packaging
+  ✔ CommonJS require() works (no top-level await in the module graph) (90.868778ms)
+  ✔ MCP server reports the package version (0.811053ms)
+  ✔ detection still recognises YouTube and article URLs (0.947759ms)
+✔ Packaging (93.439298ms)
+▶ Templates
+  ✔ unknown template type throws without creating a directory (2.180913ms)
+✔ Templates (2.810606ms)
+▶ Path sanitization
+  ✔ a sibling directory sharing the allowed root as a string prefix is refused (3.604971ms)
+  ✔ a symlink inside home pointing outside it is refused (1.428275ms)
+  ✔ paths outside the roots are refused the same way whether or not they exist (0.947517ms)
+  ✔ a cloned repo in the temp folder can be ingested via an explicit extra root (2.505372ms)
+  ✔ hidden folders and credential files are refused (3.584419ms)
+✔ Path sanitization (13.008444ms)
+▶ Article extraction
+  ✔ returns articleContent (the field ingestion reads) and metadata (1241.510869ms)
+  ✔ DNS failures are reported as such, not as a Playwright error (12.008994ms)
+  ✔ HTTP 404 is reported with its status (11.282261ms)
+  ✔ web page ingestion stores chunks (was 0 before) (252.195801ms)
+✔ Article extraction (1525.741069ms)
+Failed to ingest file <repo>-test-docs-24183/empty.txt: No extractable text in <repo>-test-docs-24183/empty.txt
+▶ Ingestion and hybrid search
+  ✔ directory ingest reports per-file errors and stores the rest (815.780517ms)
+  ✔ re-ingesting the same file does not create duplicate documents (2.788986ms)
+  ✔ identical content from another path is reported as duplicate, no orphan row (2.243775ms)
+  ✔ BM25 matches multi-word questions (was implicit AND => 0 hits) (568.235839ms)
+  ✔ hybrid search returns up to `limit` results (no score cutoff) (1002.286628ms)
+  ✔ top hit is the right document (605.368826ms)
+  ✔ search cache is invalidated when new content is ingested (50.24389ms)
+  ✔ reranker produces discriminative scores and reorders (was always 1.0) (59.153347ms)
+  ✔ re-ingesting an unchanged file is a no-op (no re-embedding, same chunk ids) (2.989915ms)
+  ✔ changed file replaces old chunks under the same document id (31.860795ms)
+  ✔ a failure while embedding leaves the previously stored version intact (4.066655ms)
+  ✔ a passage shared by two documents is stored for both (39.958307ms)
+  ✔ reranker sheds concurrent requests instead of queueing them all (43.664233ms)
+  ✔ vector-only search (empty query) does not call the reranker (19.762832ms)
+  ✔ embedBatch returns one normalized 384-d vector per input (21.862417ms)
+✔ Ingestion and hybrid search (3275.806392ms)
+▶ SSRF: axios article fetch
+  ✔ loopback URL is refused and the server is never contacted (183.781326ms)
+  ✔ loopback in decimal form is refused (2.447293ms)
+  ✔ loopback in hex form is refused (2.567281ms)
+  ✔ loopback in octal-ish form is refused (2.518538ms)
+  ✔ loopback in IPv6 loopback form is refused (16.682884ms)
+  ✔ loopback in IPv4-mapped IPv6 form is refused (1.604093ms)
+  ✔ loopback in localhost name form is refused (1.438739ms)
+  ✔ redirect from an allowed host to a private address is refused (80.970292ms)
+  ✔ redirect to a non-http scheme is refused (8.090994ms)
+  ✔ redirect loops stop at the redirect limit (28.457167ms)
+  ✔ responses over the size limit are refused (76.762858ms)
+  ✔ DNS answer is checked at connection time (a name that resolves to a private IP is refused) (6.196403ms)
+  ✔ DNS rebinding: a later private answer for the same name is refused (1024.191631ms)
+  ✔ VIDILEARN_ALLOW_PRIVATE_URLS=1 opts out (29.259718ms)
+✔ SSRF: axios article fetch (1479.106595ms)
+▶ SSRF: address classification
+  ✔ reserved ranges are blocked, public addresses are allowed (0.932682ms)
+  ✔ metadata endpoint URL is refused before any connection (0.391315ms)
+✔ SSRF: address classification (1.574493ms)
+▶ SSRF: RSS
+  ✔ RSS feed on a loopback address is refused (39.756613ms)
+✔ SSRF: RSS (39.918321ms)
+▶ SSRF: Playwright
+  ✔ Playwright navigation to a loopback address is refused (1.32891ms)
+  ✔ Playwright sub-requests to private addresses are aborted (1485.431965ms)
+✔ SSRF: Playwright (1487.156236ms)
+ℹ tests 68
+ℹ suites 17
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12451.634869
